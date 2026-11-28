@@ -125,9 +125,7 @@
       pointer-events: none;
     }
 
-    body.light-theme .fixed-app-background {
-      background-image: radial-gradient(rgba(30, 41, 59, 0.08) 1px, transparent 1px);
-    }
+    body.light-theme .fixed-app-background { background-image: radial-gradient(rgba(30, 41, 59, 0.08) 1px, transparent 1px); }
 
     .cursor-aura { display: none; }
 
@@ -156,10 +154,7 @@
       animation: floatBlobs 18s ease-in-out infinite alternate;
     }
 
-    @media (min-width: 1025px) {
-      .bg-blob { filter: blur(95px); opacity: 0.45; }
-    }
-
+    @media (min-width: 1025px) { .bg-blob { filter: blur(95px); opacity: 0.45; } }
     body.light-theme .bg-blob { opacity: 0.22; }
 
     .blob-1 { width: 340px; height: 340px; background: radial-gradient(circle, #00e599 0%, transparent 70%); top: -80px; left: 5%; }
@@ -261,10 +256,7 @@
         border: 1px solid rgba(255, 255, 255, 0.06);
       }
 
-      body.light-theme .desktop-nav {
-        background: rgba(15, 23, 42, 0.04);
-        border-color: rgba(15, 23, 42, 0.08);
-      }
+      body.light-theme .desktop-nav { background: rgba(15, 23, 42, 0.04); border-color: rgba(15, 23, 42, 0.08); }
 
       .desktop-nav-pill {
         position: absolute;
@@ -318,13 +310,13 @@
       white-space: nowrap;
     }
 
-    .ios-btn-tap, .btn-small, .btn-action, .share-copy-btn, .read-reviews-btn, .theme-toggle-btn, .nav-btn, .rank-item, .upload-zone, .filter-chip, .upvote-btn, .share-icon-btn, .preset-btn, .whatsapp-btn, .avatar-style-card, .hall-balance-pill, .cabinet-subtab-btn {
+    .ios-btn-tap, .btn-small, .btn-action, .share-copy-btn, .read-reviews-btn, .theme-toggle-btn, .nav-btn, .rank-item, .upload-zone, .filter-chip, .upvote-btn, .share-icon-btn, .preset-btn, .whatsapp-btn, .avatar-style-card, .hall-balance-pill, .cabinet-subtab-btn, .scroll-top-btn {
       cursor: pointer;
       touch-action: manipulation;
       transition: transform 0.2s var(--spring-ease), opacity 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
-    .ios-btn-tap:active, .btn-small:active, .btn-action:active, .share-copy-btn:active, .read-reviews-btn:active, .theme-toggle-btn:active, .nav-btn:active, .rank-item:active, .upload-zone:active, .filter-chip:active, .upvote-btn:active, .share-icon-btn:active, .preset-btn:active, .whatsapp-btn:active, .avatar-style-card:active, .hall-balance-pill:active, .cabinet-subtab-btn:active {
+    .ios-btn-tap:active, .btn-small:active, .btn-action:active, .share-copy-btn:active, .read-reviews-btn:active, .theme-toggle-btn:active, .nav-btn:active, .rank-item:active, .upload-zone:active, .filter-chip:active, .upvote-btn:active, .share-icon-btn:active, .preset-btn:active, .whatsapp-btn:active, .avatar-style-card:active, .hall-balance-pill:active, .cabinet-subtab-btn:active, .scroll-top-btn:active {
       transform: scale(0.95) !important;
     }
 
@@ -365,11 +357,7 @@
       color: var(--text-sub);
     }
 
-    .btn-small:disabled {
-      opacity: 0.48;
-      cursor: not-allowed;
-      transform: none !important;
-    }
+    .btn-small:disabled { opacity: 0.48; cursor: not-allowed; transform: none !important; }
 
     body.light-theme .btn-small {
       background: linear-gradient(180deg, #059669 0%, #047857 100%);
@@ -397,10 +385,7 @@
       border: 1px solid rgba(0, 180, 216, 0.28);
     }
 
-    body.light-theme .read-reviews-btn {
-      background: rgba(2, 132, 199, 0.11);
-      border-color: rgba(2, 132, 199, 0.26);
-    }
+    body.light-theme .read-reviews-btn { background: rgba(2, 132, 199, 0.11); border-color: rgba(2, 132, 199, 0.26); }
 
     .upvote-btn {
       min-height: 36px;
@@ -416,16 +401,8 @@
       border-radius: 12px;
     }
 
-    .upvote-btn.liked {
-      color: var(--emerald);
-      background: rgba(0, 229, 153, 0.14);
-      border-color: rgba(0, 229, 153, 0.45);
-    }
-
-    body.light-theme .upvote-btn.liked {
-      background: rgba(5, 150, 105, 0.14);
-      border-color: rgba(5, 150, 105, 0.35);
-    }
+    .upvote-btn.liked { color: var(--emerald); background: rgba(0, 229, 153, 0.14); border-color: rgba(0, 229, 153, 0.45); }
+    body.light-theme .upvote-btn.liked { background: rgba(5, 150, 105, 0.14); border-color: rgba(5, 150, 105, 0.35); }
 
     .share-icon-btn {
       min-height: 36px;
@@ -549,9 +526,7 @@
     .page-header-actions { display: flex; align-items: center; gap: 8px; }
     .feed-toolbar { display: flex; flex-direction: column; gap: 10px; margin-bottom: 18px; }
 
-    @media (min-width: 720px) {
-      .feed-toolbar { flex-direction: row; align-items: center; justify-content: space-between; }
-    }
+    @media (min-width: 720px) { .feed-toolbar { flex-direction: row; align-items: center; justify-content: space-between; } }
 
     .filter-chips { display: flex; align-items: center; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px; -webkit-overflow-scrolling: touch; }
     .filter-chips::-webkit-scrollbar { display: none; }
@@ -574,10 +549,7 @@
     body.light-theme .filter-chip.active { background: rgba(5, 150, 105, 0.13); border-color: rgba(5, 150, 105, 0.35); }
 
     .feed-controls-right { display: flex; align-items: center; gap: 8px; width: 100%; }
-
-    @media (min-width: 720px) {
-      .feed-controls-right { width: auto; flex: 1; justify-content: flex-end; }
-    }
+    @media (min-width: 720px) { .feed-controls-right { width: auto; flex: 1; justify-content: flex-end; } }
 
     .sort-select {
       height: 42px;
@@ -614,7 +586,6 @@
     @media (max-width: 719px) { .feed-search-wrap { max-width: none; } }
 
     .feed-search-wrap:focus-within { border-color: var(--emerald); box-shadow: 0 0 0 3px rgba(0, 229, 153, 0.14); }
-
     .feed-search-icon { width: 16px; height: 16px; flex-shrink: 0; color: var(--text-sub); display: flex; align-items: center; justify-content: center; }
 
     .feed-search-wrap input {
@@ -632,10 +603,8 @@
     .feed-search-wrap input:focus { box-shadow: none !important; }
 
     .page-header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
-
     h1 { font-size: 25px; font-weight: 800; letter-spacing: -0.5px; color: var(--text-main); }
     @media (min-width: 768px) { h1 { font-size: 32px; } }
-
     p.subtitle { font-size: 14px; color: var(--text-sub); margin-top: 4px; }
 
     .presets-bar {
@@ -674,7 +643,33 @@
     @media (min-width: 640px) { .feed-grid { grid-template-columns: repeat(2, 1fr); gap: 18px; } }
 
     .scoring-layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
-    @media (min-width: 820px) { .scoring-layout { grid-template-columns: 1fr 1.05fr; gap: 20px; align-items: start; } }
+
+    /* ПЛАВНАЯ ФИКСАЦИЯ ПЛАШКИ ИТОГОВОГО БАЛЛА ПРИ СКРОЛЛЕ */
+    .scoring-sticky-panel {
+      position: sticky;
+      top: 66px;
+      z-index: 40;
+      background: var(--nav-bg);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border-radius: 22px;
+      padding: 6px;
+      border: 1px solid var(--glass-border);
+      box-shadow: 0 12px 28px var(--shadow-color);
+    }
+
+    @media (min-width: 820px) {
+      .scoring-layout { grid-template-columns: 1fr 1.05fr; gap: 20px; align-items: start; }
+      .scoring-sticky-panel {
+        top: 84px;
+        background: transparent;
+        backdrop-filter: none;
+        -webkit-backdrop-filter: none;
+        border: none;
+        box-shadow: none;
+        padding: 0;
+      }
+    }
 
     .profile-layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
     @media (min-width: 820px) { .profile-layout { grid-template-columns: 0.92fr 1.08fr; gap: 20px; align-items: start; } }
@@ -732,10 +727,6 @@
       border: 1px solid var(--tag-border);
       color: var(--text-sub);
     }
-
-    .status-chip.pending { color: var(--gold); border-color: rgba(255, 183, 3, 0.35); background: rgba(255, 183, 3, 0.12); }
-    .status-chip.approved { color: var(--emerald); border-color: rgba(0, 229, 153, 0.35); background: rgba(0, 229, 153, 0.12); }
-    .status-chip.rejected { color: #ef4444; border-color: rgba(239, 68, 68, 0.35); background: rgba(239, 68, 68, 0.12); }
 
     .cabinet-diag-footer {
       margin-top: 12px;
@@ -1046,27 +1037,27 @@
       border: 1px solid rgba(0, 229, 153, 0.35);
       border-top-color: var(--glass-border-top);
       border-radius: 18px;
-      padding: 14px 16px;
-      margin-bottom: 14px;
+      padding: 12px 16px;
+      margin-bottom: 10px;
     }
 
     .target-label-styled { font-size: 12px; font-weight: 600; color: var(--text-sub); display: block; }
 
     .score-banner {
-      background: var(--glass-bg);
+      background: var(--glass-bg-elevated);
       border: 1px solid var(--glass-border);
       border-top-color: var(--glass-border-top);
-      border-radius: 20px;
-      padding: 18px 20px;
+      border-radius: 18px;
+      padding: 14px 18px;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      margin-bottom: 14px;
+      margin-bottom: 10px;
       transition: border-color 0.3s ease, box-shadow 0.3s ease;
     }
 
     .big-num {
-      font-size: 40px;
+      font-size: 38px;
       font-weight: 900;
       letter-spacing: -1px;
       background: var(--grad-main);
@@ -1142,6 +1133,47 @@
     .rank-title { font-size: 15px; font-weight: 700; }
     .rank-cat { font-size: 12px; color: var(--text-sub); }
     .rank-score { font-size: 18px; font-weight: 800; color: var(--emerald); }
+
+    /* КНОПКА МГНОВЕННОГО СКРОЛЛА НАВЕРХ */
+    .scroll-top-btn {
+      position: fixed;
+      right: max(16px, env(safe-area-inset-right, 16px));
+      bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      background: var(--nav-bg);
+      backdrop-filter: blur(18px) saturate(160%);
+      -webkit-backdrop-filter: blur(18px) saturate(160%);
+      border: 1px solid var(--glass-border);
+      border-top-color: var(--glass-border-top);
+      color: var(--emerald);
+      font-size: 18px;
+      font-weight: 900;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      z-index: 950;
+      box-shadow: 0 10px 24px var(--shadow-color);
+      opacity: 0;
+      visibility: hidden;
+      transform: translateY(12px);
+      pointer-events: none;
+    }
+
+    .scroll-top-btn.visible {
+      opacity: 1;
+      visibility: visible;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+
+    @media (min-width: 1025px) {
+      .scroll-top-btn {
+        right: 28px;
+        bottom: 28px;
+      }
+    }
 
     .bottom-nav {
       position: fixed;
@@ -1383,16 +1415,16 @@
     <div class="page-header">
       <div>
         <h1 id="t_score_title" class="selectable-text">Rate Project</h1>
-        <p class="subtitle">1 review per project — counted regardless of moderation status</p>
+        <p class="subtitle">Score across 4 criteria from 1 to 10 (+15 XP & HALL Points)</p>
       </div>
     </div>
 
     <div class="scoring-layout">
-      <div>
+      <div class="scoring-sticky-panel">
         <div class="scoring-target-badge">
           <div>
             <span class="target-label-styled">Currently rating</span>
-            <h3 id="scoringTargetName" class="selectable-text" style="font-size:18px; font-weight:800; margin-top:2px;">Open Hall</h3>
+            <h3 id="scoringTargetName" class="selectable-text" style="font-size:17px; font-weight:800; margin-top:2px;">Open Hall</h3>
           </div>
           <div style="display:flex; gap:8px;">
             <button type="button" class="share-icon-btn" onclick="shareProjectLink(activeProject)" title="Share link">
@@ -1406,8 +1438,8 @@
 
         <div class="score-banner" id="scoreBannerBox">
           <div>
-            <span style="font-size:12px; color:var(--text-sub); display:block; margin-bottom:2px;">Community Verdict</span>
-            <div id="verdict" style="font-size:16px; font-weight:700; color:var(--cyan);">Community Approved</div>
+            <span style="font-size:12px; color:var(--text-sub); display:block; margin-bottom:2px;">Live Score</span>
+            <div id="verdict" style="font-size:15px; font-weight:700; color:var(--cyan);">Community Approved</div>
           </div>
           <div style="display:flex; align-items:baseline; gap:4px;">
             <div id="totalScore" class="big-num">7.0</div>
@@ -1415,7 +1447,7 @@
           </div>
         </div>
 
-        <div class="presets-bar">
+        <div class="presets-bar" style="margin-bottom:0;">
           <span class="presets-label">Quick preset:</span>
           <div class="presets-buttons">
             <button type="button" class="preset-btn" onclick="applyScorePreset(5)">5.0</button>
@@ -1620,7 +1652,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
             <div>
               <h3 style="margin-bottom:2px;">Reviews Studio</h3>
-              <p style="margin-bottom:0; font-size:12px;">Counted reviews remain locked against re-rating regardless of moderation status</p>
+              <p style="margin-bottom:0; font-size:12px;">Counted reviews remain locked against re-rating once submitted</p>
             </div>
             <button type="button" class="share-icon-btn" onclick="refreshCabinetData()" title="Refresh reviews">↻</button>
           </div>
@@ -1642,6 +1674,9 @@
     </div>
   </section>
 </div>
+
+<!-- КНОПКА МГНОВЕННОГО СКРОЛЛА НАВЕРХ -->
+<button type="button" id="scrollTopBtn" class="scroll-top-btn" onclick="scrollToTopInstant()" title="Scroll to top" aria-label="Scroll to top">↑</button>
 
 <!-- НИЖНЯЯ ПАНЕЛЬ ДЛЯ ТЕЛЕФОНОВ И ПЛАНШЕТОВ -->
 <nav class="bottom-nav" aria-label="Mobile and Tablet Navigation">
@@ -1869,15 +1904,15 @@
   let cabinetIncomingReviewsMap = {};
   let lastServerSyncMeta = 'Not synced yet';
 
-  function normalizeModerationBadge(rawStatus) {
-    const st = String(rawStatus || 'pending').toLowerCase();
-    if (st === 'approved' || st === 'published') {
-      return { cls: 'approved', label: '✅ Approved' };
-    }
-    if (st === 'rejected' || st === 'declined') {
-      return { cls: 'rejected', label: '❌ Rejected' };
-    }
-    return { cls: 'pending', label: '⏳ Pending moderation' };
+  // Кнопка мгновенного скролла наверх
+  const scrollTopBtn = document.getElementById('scrollTopBtn');
+  window.addEventListener('scroll', () => {
+    if (!scrollTopBtn) return;
+    scrollTopBtn.classList.toggle('visible', window.scrollY > 360);
+  }, { passive: true });
+
+  function scrollToTopInstant() {
+    window.scrollTo({ top: 0, behavior: 'auto' });
   }
 
   function isSpammyText(text) {
@@ -2053,7 +2088,6 @@
         const crit = resolveReviewCriteria(r);
         const projName = r.project || r.project_name || 'Project';
         const safeProj = escapeHtml(projName);
-        const modBadge = normalizeModerationBadge(r.status || r.moderation_status);
         const commentHtml = r.comment
           ? `<div class="review-comment-text" style="font-size:13px; color:var(--text-main); line-height:1.45; margin-bottom:8px;">“${escapeHtml(r.comment)}”</div>`
           : `<div style="font-size:12px; color:var(--text-sub); font-style:italic; margin-bottom:8px;">No text note left</div>`;
@@ -2062,10 +2096,7 @@
           <div class="card" style="margin-bottom:12px; padding:14px 16px;">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
               <div>
-                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                  <h4 class="selectable-text" style="font-size:15px; font-weight:800;">${safeProj}</h4>
-                  <span class="status-chip ${modBadge.cls}">${modBadge.label}</span>
-                </div>
+                <h4 class="selectable-text" style="font-size:15px; font-weight:800;">${safeProj}</h4>
                 <span style="font-size:11px; color:var(--cyan); font-weight:700;">${escapeHtml(r.verdict || 'Counted')} • ${formatReviewDate(r.created_at)}</span>
               </div>
               <span style="font-size:16px; font-weight:900; color:var(--emerald);">${r.score} / 10</span>
@@ -2074,7 +2105,7 @@
             ${commentHtml}
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
               <button type="button" class="read-reviews-btn ios-btn-tap" onclick="openReviews(${JSON.stringify(projName)})">All Reviews →</button>
-              <span class="status-chip">🔒 Re-rating locked</span>
+              <span class="status-chip">🔒 Counted</span>
             </div>
           </div>
         `;
@@ -2097,23 +2128,18 @@
       const avgText = stat && stat.total_votes > 0 ? `${stat.avg_score} / 10` : 'No votes yet';
       const votesText = stat && stat.total_votes > 0 ? `${stat.total_votes} votes` : '0 votes';
       const incomingList = cabinetIncomingReviewsMap[pName] || [];
-      const modBadge = normalizeModerationBadge(proj.status);
 
       let reviewsListHtml = '';
       if (incomingList.length > 0) {
         reviewsListHtml = incomingList.map(rev => {
           const revCrit = resolveReviewCriteria(rev);
           const author = rev.author_name || rev.guestName || 'Reviewer';
-          const revMod = normalizeModerationBadge(rev.status || rev.moderation_status);
           return `
             <div class="incoming-review-item">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
-                <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;">
-                  <div class="author-badge" style="padding:2px 9px 2px 3px; min-height:28px;">
-                    <div class="author-avatar-svg" style="width:20px; height:20px;">${renderAvatarSvg(author, 'sigil')}</div>
-                    <span class="author-name-text selectable-text">${escapeHtml(author)}</span>
-                  </div>
-                  <span class="status-chip ${revMod.cls}">${revMod.label}</span>
+                <div class="author-badge" style="padding:2px 9px 2px 3px; min-height:28px;">
+                  <div class="author-avatar-svg" style="width:20px; height:20px;">${renderAvatarSvg(author, 'sigil')}</div>
+                  <span class="author-name-text selectable-text">${escapeHtml(author)}</span>
                 </div>
                 <span style="font-size:13px; font-weight:900; color:var(--emerald);">${rev.score} / 10</span>
               </div>
@@ -2131,10 +2157,7 @@
         <div class="card" style="margin-bottom:12px; padding:14px 16px;">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
             <div>
-              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                <h4 class="selectable-text" style="font-size:15px; font-weight:800;">${safeName}</h4>
-                <span class="status-chip ${modBadge.cls}">${modBadge.label}</span>
-              </div>
+              <h4 class="selectable-text" style="font-size:15px; font-weight:800;">${safeName}</h4>
               <span style="font-size:11px; color:var(--text-sub); font-weight:700;">${votesText} • ${isProjectBoosted(pName) ? '⚡ Boosted' : 'Standard'}</span>
             </div>
             <span class="score-pill">★ ${avgText}</span>
@@ -2176,7 +2199,6 @@
     cabinetGivenReviews = mergeUniqueReviews(srvReviews, localGivenReviews);
     cabinetMyProjects = mergeUniqueProjects(srvProjects, localSubmittedProjects);
 
-    // Любая рецензия пользователя в системе (approved / pending / rejected) считается и закрывает повторную оценку
     cabinetGivenReviews.forEach(r => {
       const pName = r.project || r.project_name;
       if (pName) {
@@ -2184,7 +2206,6 @@
           score: r.score,
           criteria: r.criteria || (ratedProjectsMap[pName]?.criteria || null),
           comment: r.comment || (ratedProjectsMap[pName]?.comment || ''),
-          status: r.status || r.moderation_status || (ratedProjectsMap[pName]?.status || 'counted'),
           ts: ratedProjectsMap[pName]?.ts || Date.now()
         };
       }
@@ -3059,38 +3080,29 @@
       }
 
       if (type === 'projects') {
-        body.innerHTML = items.map(p => {
-          const modBadge = normalizeModerationBadge(p.status);
-          return `
-            <div class="card" style="margin-bottom:10px; padding:14px;">
-              <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-                <h4 class="selectable-text" style="font-size:15px; font-weight:800;">${escapeHtml(p.name)}</h4>
-                <span class="status-chip ${modBadge.cls}">${modBadge.label}</span>
-              </div>
-              <p style="font-size:13px; color:var(--text-sub); margin-bottom:8px;">${escapeHtml(p.description)}</p>
-              <div style="font-size:11px; color:var(--text-sub);">${formatReviewDate(p.created_at)}</div>
+        body.innerHTML = items.map(p => `
+          <div class="card" style="margin-bottom:10px; padding:14px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
+              <h4 class="selectable-text" style="font-size:15px; font-weight:800;">${escapeHtml(p.name)}</h4>
+              <span class="status-chip">Submitted</span>
             </div>
-          `;
-        }).join('');
+            <p style="font-size:13px; color:var(--text-sub); margin-bottom:8px;">${escapeHtml(p.description)}</p>
+            <div style="font-size:11px; color:var(--text-sub);">${formatReviewDate(p.created_at)}</div>
+          </div>
+        `).join('');
       } else {
-        body.innerHTML = items.map(r => {
-          const modBadge = normalizeModerationBadge(r.status || r.moderation_status);
-          return `
-            <div class="card" style="margin-bottom:10px; padding:14px;">
-              <div style="display:flex; justify-content:space-between; margin-bottom:6px; gap:8px;">
-                <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
-                  <h4 class="selectable-text" style="font-size:15px; font-weight:800;">${escapeHtml(r.project || r.project_name)}</h4>
-                  <span class="status-chip ${modBadge.cls}">${modBadge.label}</span>
-                </div>
-                <span style="font-size:14px; font-weight:800; color:var(--emerald);">${r.score} / 10</span>
-              </div>
-              <div style="font-size:11px; color:var(--cyan); margin-bottom:6px; font-weight:700;">${escapeHtml(r.verdict || '')}</div>
-              ${renderCriteriaBreakdownHtml(resolveReviewCriteria(r))}
-              <p class="review-comment-text" style="font-size:13px; color:var(--text-main); margin-bottom:6px;">${escapeHtml(r.comment || 'No comment')}</p>
-              <div style="font-size:11px; color:var(--text-sub);">${formatReviewDate(r.created_at)}</div>
+        body.innerHTML = items.map(r => `
+          <div class="card" style="margin-bottom:10px; padding:14px;">
+            <div style="display:flex; justify-content:space-between; margin-bottom:6px; gap:8px;">
+              <h4 class="selectable-text" style="font-size:15px; font-weight:800;">${escapeHtml(r.project || r.project_name)}</h4>
+              <span style="font-size:14px; font-weight:800; color:var(--emerald);">${r.score} / 10</span>
             </div>
-          `;
-        }).join('');
+            <div style="font-size:11px; color:var(--cyan); margin-bottom:6px; font-weight:700;">${escapeHtml(r.verdict || '')}</div>
+            ${renderCriteriaBreakdownHtml(resolveReviewCriteria(r))}
+            <p class="review-comment-text" style="font-size:13px; color:var(--text-main); margin-bottom:6px;">${escapeHtml(r.comment || 'No comment')}</p>
+            <div style="font-size:11px; color:var(--text-sub);">${formatReviewDate(r.created_at)}</div>
+          </div>
+        `).join('');
       }
     } catch (e) {
       body.innerHTML = '<p style="color:#ef4444;">Failed to load activity.</p>';
@@ -3321,7 +3333,7 @@
       updateDesktopNavPill();
     }
 
-    window.scrollTo({ top: 0, behavior: 'smooth' });
+    window.scrollTo({ top: 0, behavior: 'auto' });
 
     if (targetTab === 'top') fetchLeaderboard();
     if (targetTab === 'profile') fetchProfile();
@@ -3361,11 +3373,10 @@
     if (!banner) return;
 
     if (existing) {
-      const modInfo = normalizeModerationBadge(existing.status).label;
-      banner.textContent = `🔒 Your review for "${projName}" (${existing.score}/10 • ${modInfo}) is already counted. Submitting another review is blocked regardless of moderation.`;
+      banner.textContent = `🔒 "${projName}" is already rated (${existing.score}/10). Submitting another rating for this project is locked.`;
       banner.classList.add('visible');
       submitBtn.disabled = true;
-      submitBtn.textContent = `Review Counted (${existing.score}/10)`;
+      submitBtn.textContent = `Rated (${existing.score}/10)`;
       configureShareActions(projName, existing.score);
     } else {
       banner.textContent = '';
@@ -3457,7 +3468,7 @@
     if (isSubmitting) return;
 
     if (ratedProjectsMap[activeProject]) {
-      showToast(`Review for "${activeProject}" is already counted.`);
+      showToast(`"${activeProject}" is already rated.`);
       syncAlreadyRatedUi(activeProject);
       return;
     }
@@ -3465,7 +3476,7 @@
     const now = Date.now();
     if (now - lastSubmitTimestamp < 20000) {
       const waitSec = Math.ceil((20000 - (now - lastSubmitTimestamp)) / 1000);
-      showToast(`Anti-spam cooldown: wait ${waitSec}s before next rating.`);
+      showToast(`Please wait ${waitSec}s before submitting another rating.`);
       return;
     }
 
@@ -3512,19 +3523,15 @@
         body: JSON.stringify(payload)
       });
 
-      const respData = await res.json().catch(() => ({}));
-      const returnedStatus = respData?.review?.status || respData?.status || 'pending';
-
       if (res.status === 409) {
         ratedProjectsMap[activeProject] = {
           score: scoreVal,
           criteria: criteriaSnapshot,
           comment: commentText,
-          status: returnedStatus,
           ts: Date.now()
         };
         localStorage.setItem('openhall_rated_projects_map', JSON.stringify(ratedProjectsMap));
-        showToast(`Already counted for "${activeProject}". Re-rating is blocked.`);
+        showToast(`Already rated "${activeProject}".`);
         syncAlreadyRatedUi(activeProject);
         fetchProfile();
         return;
@@ -3537,7 +3544,6 @@
         score: scoreVal,
         criteria: criteriaSnapshot,
         comment: commentText,
-        status: returnedStatus,
         ts: Date.now()
       };
       localStorage.setItem('openhall_rated_projects_map', JSON.stringify(ratedProjectsMap));
@@ -3552,7 +3558,6 @@
         criteria: criteriaSnapshot,
         verdict: verdictVal,
         comment: commentText,
-        status: returnedStatus,
         created_at: new Date().toISOString()
       });
       localStorage.setItem('openhall_local_given_reviews', JSON.stringify(localGivenReviews.slice(0, 50)));
@@ -3567,7 +3572,7 @@
       }
       saveRewardsState(state);
 
-      showToast(`Review counted (+${earnedPoints} HALL). Re-rating locked.`);
+      showToast(`Rating saved! +${earnedPoints} HALL Points`);
       syncAlreadyRatedUi(activeProject);
       renderFeedList();
       fetchProfile();
@@ -3646,7 +3651,6 @@
         localSubmittedProjects.unshift({
           name,
           description,
-          status: 'pending',
           submitted_by: guestUser.guestId,
           author_name: guestUser.guestName,
           created_at: new Date().toISOString()
@@ -3657,7 +3661,7 @@
         state.hallPoints = (state.hallPoints || 0) + 40;
         saveRewardsState(state);
 
-        showToast(`"${name}" submitted! +40 HALL Points earned`);
+        showToast(`"${name}" published! +40 HALL Points`);
         nameEl.value = '';
         descEl.value = '';
         updateProjDescCounter();
