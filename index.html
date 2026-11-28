@@ -99,7 +99,6 @@
       transition: background-color 0.35s ease, color 0.35s ease;
     }
 
-    /* Разрешаем выделение только там, где текст может пригодиться */
     input, textarea, .selectable-text, .card p, .review-comment-text {
       user-select: text;
       -webkit-user-select: text;
@@ -827,6 +826,13 @@
       color: var(--cyan);
     }
 
+    .rank-progress-note {
+      font-size: 12px;
+      color: var(--text-sub);
+      margin-top: 10px;
+      font-weight: 600;
+    }
+
     .skeleton-line {
       height: 14px;
       border-radius: 8px;
@@ -1509,9 +1515,9 @@
 
     <div class="feed-toolbar">
       <div class="filter-chips">
-        <button type="button" class="filter-chip active" onclick="setFeedFilter('all', this)">🔥 All Ideas</button>
-        <button type="button" class="filter-chip" onclick="setFeedFilter('media', this)">🖼️ With Screenshots</button>
-        <button type="button" class="filter-chip" onclick="setFeedFilter('liked', this)">💚 My Upvotes</button>
+        <button type="button" class="filter-chip active" data-filter="all" onclick="setFeedFilter('all', this)">🔥 All Ideas</button>
+        <button type="button" class="filter-chip" data-filter="media" onclick="setFeedFilter('media', this)">🖼️ With Screenshots</button>
+        <button type="button" class="filter-chip" data-filter="liked" onclick="setFeedFilter('liked', this)">💚 My Upvotes</button>
       </div>
       <div class="feed-controls-right">
         <select id="feedSortSelect" class="sort-select" onchange="renderFeedList()" aria-label="Sort projects">
@@ -1650,6 +1656,7 @@
             <span class="tag ios-btn-tap" id="t_stat_reviews" onclick="openMyContentModal('reviews')">Ratings: —</span>
             <span class="tag ios-btn-tap" id="t_stat_projects" onclick="openMyContentModal('projects')">Submitted: —</span>
           </div>
+          <div id="rankProgressNote" class="rank-progress-note">Rate 3 projects to unlock Bronze Rank</div>
         </div>
 
         <div class="card">
@@ -1764,6 +1771,7 @@
   const guestUser = getOrCreateGuestIdentity();
 
   let allProjectsData = [];
+  let leaderboardData = [];
   let scoresMap = {};
   let currentFeedFilter = 'all';
   let likedProjects = JSON.parse(localStorage.getItem('openhall_liked_projects') || '[]');
@@ -1771,6 +1779,8 @@
   let currentTab = 'feed';
   let activeProject = 'Open Hall';
   let uploadedScreenshots = [];
+  let lastCardTapTime = 0;
+  let lastCardTapName = '';
 
   const cursorAura = document.getElementById('cursorAura');
   if (window.matchMedia('(hover: hover) and (min-width: 1025px)').matches) {
@@ -1822,8 +1832,15 @@
 
   applyTheme(currentTheme);
 
+  function getProjectByIndex(idx) {
+    const num = Number(idx);
+    if (!Number.isInteger(num) || num < 0 || num >= allProjectsData.length) return null;
+    return allProjectsData[num];
+  }
+
   async function shareProjectLink(projName, scoreVal = null, event = null) {
     if (event) event.stopPropagation();
+    if (!projName) return;
     const baseUrl = window.location.origin + window.location.pathname;
     const directUrl = `${baseUrl}?project=${encodeURIComponent(projName)}`;
     const shareText = scoreVal
@@ -1846,8 +1863,9 @@
   }
 
   function syncUpvoteUiForProject(projectName, isLiked) {
-    document.querySelectorAll(`#feed-list .card[data-project-name]`).forEach(card => {
-      if (card.dataset.projectName === projectName) {
+    document.querySelectorAll(`#feed-list .card[data-project-idx]`).forEach(card => {
+      const proj = getProjectByIndex(card.dataset.projectIdx);
+      if (proj && proj.name === projectName) {
         const btn = card.querySelector('.upvote-btn');
         if (btn) {
           btn.classList.toggle('liked', isLiked);
@@ -1858,6 +1876,7 @@
   }
 
   function setUpvote(projectName, cardEl = null, anchorEl = null, clientX = null, clientY = null) {
+    if (!projectName) return;
     const alreadyLiked = likedProjects.includes(projectName);
     if (!alreadyLiked) {
       likedProjects.push(projectName);
@@ -1875,12 +1894,16 @@
     }
   }
 
-  function toggleUpvote(projectName, btnEl, event) {
+  function toggleUpvoteByIndex(idx, btnEl, event) {
     if (event) event.stopPropagation();
-    const idx = likedProjects.indexOf(projectName);
+    const proj = getProjectByIndex(idx);
+    if (!proj) return;
+    const projectName = proj.name;
+
+    const existingIdx = likedProjects.indexOf(projectName);
     const card = btnEl ? btnEl.closest('.card') : null;
 
-    if (idx === -1) {
+    if (existingIdx === -1) {
       likedProjects.push(projectName);
       if (btnEl) {
         btnEl.classList.add('liked');
@@ -1888,7 +1911,7 @@
       }
       if (card && btnEl) spawnHeartBurst(card, btnEl);
     } else {
-      likedProjects.splice(idx, 1);
+      likedProjects.splice(existingIdx, 1);
       if (btnEl) {
         btnEl.classList.remove('liked');
         btnEl.innerHTML = '🤍';
@@ -1921,13 +1944,22 @@
     setTimeout(() => heart.remove(), 750);
   }
 
-  document.addEventListener('dblclick', (e) => {
-    const card = e.target.closest('#feed-list .card[data-project-name]');
-    if (!card || e.target.closest('button, .author-badge, .read-reviews-btn, .screenshots-carousel')) return;
+  // Надёжный двойной клик/тап на карточках ленты
+  document.addEventListener('click', (e) => {
+    const card = e.target.closest('#feed-list .card[data-project-idx]');
+    if (!card || e.target.closest('button, .author-badge, .read-reviews-btn, .screenshots-carousel, input, textarea, select')) return;
 
-    const projName = card.dataset.projectName;
-    if (projName) {
-      setUpvote(projName, card, null, e.clientX, e.clientY);
+    const proj = getProjectByIndex(card.dataset.projectIdx);
+    if (!proj) return;
+
+    const now = Date.now();
+    if (lastCardTapName === proj.name && (now - lastCardTapTime) < 330) {
+      lastCardTapTime = 0;
+      lastCardTapName = '';
+      setUpvote(proj.name, card, null, e.clientX, e.clientY);
+    } else {
+      lastCardTapTime = now;
+      lastCardTapName = proj.name;
     }
   });
 
@@ -1980,10 +2012,11 @@
     }
 
     const filesToProcess = files.slice(0, remainingSlots);
-    for (const file of filesToProcess) {
-      const compressed = await compressImageFile(file);
-      if (compressed) uploadedScreenshots.push(compressed);
-    }
+    showToast('Compressing screenshots...');
+    const compressedList = await Promise.all(filesToProcess.map(file => compressImageFile(file)));
+    compressedList.forEach(item => {
+      if (item) uploadedScreenshots.push(item);
+    });
 
     event.target.value = '';
     renderUploadGallery();
@@ -2058,6 +2091,18 @@
     return div.innerHTML;
   }
 
+  function resetFeedFilters() {
+    currentFeedFilter = 'all';
+    document.querySelectorAll('.filter-chip').forEach(c => {
+      c.classList.toggle('active', c.dataset.filter === 'all');
+    });
+    const searchEl = document.getElementById('feedSearchInput');
+    if (searchEl) searchEl.value = '';
+    const sortEl = document.getElementById('feedSortSelect');
+    if (sortEl) sortEl.value = 'default';
+    renderFeedList();
+  }
+
   function setFeedFilter(filter, btnEl) {
     currentFeedFilter = filter;
     document.querySelectorAll('.filter-chip').forEach(c => c.classList.remove('active'));
@@ -2070,46 +2115,50 @@
     const searchVal = (document.getElementById('feedSearchInput')?.value || '').trim().toLowerCase();
     const sortMode = document.getElementById('feedSortSelect')?.value || 'default';
 
-    let projects = [...allProjectsData];
+    let indexedProjects = allProjectsData.map((proj, idx) => ({ proj, idx }));
 
     if (currentFeedFilter === 'media') {
-      projects = projects.filter(p => getProjectScreenshotsList(p).length > 0);
+      indexedProjects = indexedProjects.filter(({ proj }) => getProjectScreenshotsList(proj).length > 0);
     } else if (currentFeedFilter === 'liked') {
-      projects = projects.filter(p => likedProjects.includes(p.name));
+      indexedProjects = indexedProjects.filter(({ proj }) => likedProjects.includes(proj.name));
     }
 
     if (searchVal) {
-      projects = projects.filter(p =>
-        (p.name || '').toLowerCase().includes(searchVal) ||
-        (p.description || '').toLowerCase().includes(searchVal) ||
-        (p.author_name || '').toLowerCase().includes(searchVal)
+      indexedProjects = indexedProjects.filter(({ proj }) =>
+        (proj.name || '').toLowerCase().includes(searchVal) ||
+        (proj.description || '').toLowerCase().includes(searchVal) ||
+        (proj.author_name || '').toLowerCase().includes(searchVal)
       );
     }
 
     if (sortMode === 'top_score') {
-      projects.sort((a, b) => {
-        const sa = scoresMap[a.name]?.avg_score || 0;
-        const sb = scoresMap[b.name]?.avg_score || 0;
+      indexedProjects.sort((a, b) => {
+        const sa = scoresMap[a.proj.name]?.avg_score || 0;
+        const sb = scoresMap[b.proj.name]?.avg_score || 0;
         return sb - sa;
       });
     } else if (sortMode === 'most_votes') {
-      projects.sort((a, b) => {
-        const va = scoresMap[a.name]?.total_votes || 0;
-        const vb = scoresMap[b.name]?.total_votes || 0;
+      indexedProjects.sort((a, b) => {
+        const va = scoresMap[a.proj.name]?.total_votes || 0;
+        const vb = scoresMap[b.proj.name]?.total_votes || 0;
         return vb - va;
       });
     }
 
-    if (!projects || projects.length === 0) {
-      feedContainer.innerHTML = `<div class="card"><p>No matching ideas found. Try another filter or drop your own idea!</p></div>`;
+    if (!indexedProjects || indexedProjects.length === 0) {
+      feedContainer.innerHTML = `
+        <div class="card">
+          <p>No matching ideas found.</p>
+          <button type="button" class="btn-small ios-btn-tap" style="align-self:flex-start;" onclick="resetFeedFilters()">Reset filters</button>
+        </div>
+      `;
       return;
     }
 
-    feedContainer.innerHTML = projects.map((p, index) => {
+    feedContainer.innerHTML = indexedProjects.map(({ proj: p, idx: originalIdx }, renderIdx) => {
       const safeDisplayName = escapeHtml(p.name);
-      const safeOriginalNameJs = escapeHtml(p.name).replace(/'/g, "\\'");
       const isLiked = likedProjects.includes(p.name);
-      const delay = Math.min(index * 50, 350);
+      const delay = Math.min(renderIdx * 50, 350);
       const stat = scoresMap[p.name];
 
       const authorBadgeHtml = p.submitted_by ? `
@@ -2127,7 +2176,7 @@
       const carouselHtml = buildCarouselHtml(screens, safeDisplayName);
 
       return `
-        <article class="card" data-project-name="${safeDisplayName}" style="animation-delay:${delay}ms">
+        <article class="card" data-project-idx="${originalIdx}" style="animation-delay:${delay}ms">
           <div class="card-top-meta">
             ${authorBadgeHtml}
             ${scoreBadgeHtml}
@@ -2137,15 +2186,15 @@
           ${carouselHtml}
           <div class="card-footer">
             <div class="card-actions-left">
-              <button type="button" class="upvote-btn ${isLiked ? 'liked' : ''}" onclick="toggleUpvote('${safeOriginalNameJs}', this, event)">
+              <button type="button" class="upvote-btn ${isLiked ? 'liked' : ''}" onclick="toggleUpvoteByIndex(${originalIdx}, this, event)">
                 ${isLiked ? '💚' : '🤍'}
               </button>
-              <span class="read-reviews-btn ios-btn-tap" onclick="openReviews('${safeOriginalNameJs}')">Reviews →</span>
-              <button type="button" class="share-icon-btn" onclick="shareProjectLink('${safeOriginalNameJs}', null, event)" title="Share link">
+              <span class="read-reviews-btn ios-btn-tap" onclick="openReviewsByIndex(${originalIdx})">Reviews →</span>
+              <button type="button" class="share-icon-btn" onclick="shareProjectByIndex(${originalIdx}, event)" title="Share link">
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
               </button>
             </div>
-            <button type="button" class="btn-small ios-btn-tap" onclick="startScoring('${safeOriginalNameJs}')">Rate</button>
+            <button type="button" class="btn-small ios-btn-tap" onclick="startScoringByIndex(${originalIdx})">Rate</button>
           </div>
         </article>
       `;
@@ -2155,9 +2204,24 @@
     const sharedProj = urlParams.get('project');
     if (sharedProj && !window._sharedHandled) {
       window._sharedHandled = true;
-      const found = allProjectsData.find(item => item.name.toLowerCase() === sharedProj.toLowerCase());
-      if (found) startScoring(found.name);
+      const foundIdx = allProjectsData.findIndex(item => item.name.toLowerCase() === sharedProj.toLowerCase());
+      if (foundIdx !== -1) startScoringByIndex(foundIdx);
     }
+  }
+
+  function startScoringByIndex(idx) {
+    const proj = getProjectByIndex(idx);
+    if (proj) startScoring(proj.name);
+  }
+
+  function openReviewsByIndex(idx) {
+    const proj = getProjectByIndex(idx);
+    if (proj) openReviews(proj.name);
+  }
+
+  function shareProjectByIndex(idx, event) {
+    const proj = getProjectByIndex(idx);
+    if (proj) shareProjectLink(proj.name, null, event);
   }
 
   async function fetchFeed(retryCount = 0) {
@@ -2173,8 +2237,9 @@
 
       if (lbRes && lbRes.ok) {
         const lbItems = await lbRes.json();
+        leaderboardData = lbItems || [];
         scoresMap = {};
-        (lbItems || []).forEach(item => {
+        leaderboardData.forEach(item => {
           scoresMap[item.project_name] = {
             avg_score: item.avg_score,
             total_votes: item.total_votes
@@ -2202,8 +2267,9 @@
     try {
       const res = await fetch(`${API_URL}/api/leaderboard`);
       const items = await res.json();
+      leaderboardData = items || [];
 
-      if (!items || items.length === 0) {
+      if (!leaderboardData.length) {
         listContainer.innerHTML = `
           <div class="rank-item">
             <div class="rank-info">
@@ -2215,13 +2281,12 @@
         return;
       }
 
-      listContainer.innerHTML = items.map((item, index) => {
+      listContainer.innerHTML = leaderboardData.map((item, index) => {
         const medal = index === 0 ? '🥇' : (index === 1 ? '🥈' : (index === 2 ? '🥉' : String(index + 1).padStart(2, '0')));
         const safeDisplayName = escapeHtml(item.project_name);
-        const safeOriginalNameJs = escapeHtml(item.project_name).replace(/'/g, "\\'");
         const delay = Math.min(index * 50, 360);
         return `
-          <div class="rank-item ios-btn-tap" style="animation-delay:${delay}ms" onclick="openReviews('${safeOriginalNameJs}')">
+          <div class="rank-item ios-btn-tap" data-lb-idx="${index}" style="animation-delay:${delay}ms" onclick="openLeaderboardReviewsByIndex(${index})">
             <span class="rank-num">${medal}</span>
             <div class="rank-info">
               <div class="rank-title selectable-text">${safeDisplayName}</div>
@@ -2241,6 +2306,11 @@
         </div>
       `;
     }
+  }
+
+  function openLeaderboardReviewsByIndex(idx) {
+    const item = leaderboardData[idx];
+    if (item && item.project_name) openReviews(item.project_name);
   }
 
   async function openMyContentModal(type) {
@@ -2429,6 +2499,26 @@
 
   let profileStats = { reviews_count: null, projects_submitted: null };
 
+  function updateRankProgressText(count) {
+    const noteEl = document.getElementById('rankProgressNote');
+    if (!noteEl) return;
+    if (count === null || count === undefined) {
+      noteEl.textContent = 'Rate 3 projects to unlock Bronze Rank';
+      return;
+    }
+    if (count < 3) {
+      noteEl.textContent = `${count} / 3 ratings to Bronze Rank`;
+    } else if (count < 9) {
+      noteEl.textContent = `${count} / 9 ratings to Silver Rank`;
+    } else if (count < 17) {
+      noteEl.textContent = `${count} / 17 ratings to Gold Rank`;
+    } else if (count < 37) {
+      noteEl.textContent = `${count} / 37 ratings to Emerald Rank`;
+    } else {
+      noteEl.textContent = `Max rank unlocked (${count} ratings)`;
+    }
+  }
+
   function renderProfileStats() {
     const r = profileStats.reviews_count;
     const p = profileStats.projects_submitted;
@@ -2436,6 +2526,7 @@
     const projEl = document.getElementById('t_stat_projects');
     if (revEl) revEl.textContent = `Ratings: ${r === null ? '—' : r}`;
     if (projEl) projEl.textContent = `Submitted: ${p === null ? '—' : p}`;
+    updateRankProgressText(r);
   }
 
   async function fetchProfile() {
@@ -2603,6 +2694,16 @@
   const shareBtn = document.getElementById('shareBtn');
   const scoreBannerBox = document.getElementById('scoreBannerBox');
 
+  function resetScoringForm(defaultVal = 7) {
+    sliders.forEach(item => {
+      item.el.value = defaultVal;
+    });
+    const commentEl = document.getElementById('comment');
+    if (commentEl) commentEl.value = '';
+    shareBtn.style.display = 'none';
+    calculate();
+  }
+
   function calculate() {
     let sum = 0;
     sliders.forEach(item => {
@@ -2699,8 +2800,9 @@
       showToast(`Rating for "${activeProject}" sent for review!`);
       shareBtn.style.display = 'block';
       shareBtn.textContent = `Share Rating (${scoreVal}/10) for "${activeProject}"`;
+      fetchProfile();
     } catch (err) {
-      showToast("Failed to save rating. Check your connection.");
+      showToast("Server may be waking up. Your note is saved — try again in a moment.");
     } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = `Submit Rating for "${activeProject}"`;
@@ -2756,10 +2858,11 @@
         nameEl.value = '';
         descEl.value = '';
         clearAllScreenshots();
+        fetchProfile();
         switchTab('feed');
       }
     } catch (err) {
-      showToast('Submission failed. Please try again.');
+      showToast('Submission failed. Your text is safe — please try again.');
     } finally {
       submitProjBtn.disabled = false;
       submitProjBtn.textContent = 'Publish Project';
@@ -2768,9 +2871,14 @@
   });
 
   function startScoring(projName) {
+    const isDifferentProject = activeProject !== projName;
     activeProject = projName;
     document.getElementById('scoringTargetName').textContent = activeProject;
     document.getElementById('t_score_title').textContent = activeProject;
+
+    if (isDifferentProject) {
+      resetScoringForm(7);
+    }
 
     const projObj = allProjectsData.find(p => p.name === projName);
     const carouselBox = document.getElementById('scoringCarouselBox');
@@ -2792,7 +2900,6 @@
       carouselBox.innerHTML = '';
     }
 
-    shareBtn.style.display = 'none';
     const sBtn = document.getElementById('submitBtn');
     if (sBtn) sBtn.textContent = `Submit Rating for "${activeProject}"`;
     switchTab('scoring');
