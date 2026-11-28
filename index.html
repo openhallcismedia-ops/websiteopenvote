@@ -354,13 +354,13 @@
       }
     }
 
-    .ios-btn-tap, .btn-small, .btn-action, .btn-secondary, .read-reviews-btn, .theme-toggle-btn, .nav-btn, .rank-item, .upload-zone, .filter-chip, .upvote-btn, .share-icon-btn {
+    .ios-btn-tap, .btn-small, .btn-action, .btn-secondary, .read-reviews-btn, .theme-toggle-btn, .nav-btn, .rank-item, .upload-zone, .filter-chip, .upvote-btn, .share-icon-btn, .preset-btn, .whatsapp-btn {
       cursor: pointer;
       touch-action: manipulation;
       transition: transform 0.2s var(--spring-ease), opacity 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
-    .ios-btn-tap:active, .btn-small:active, .btn-action:active, .btn-secondary:active, .read-reviews-btn:active, .theme-toggle-btn:active, .nav-btn:active, .rank-item:active, .upload-zone:active, .filter-chip:active, .upvote-btn:active, .share-icon-btn:active {
+    .ios-btn-tap:active, .btn-small:active, .btn-action:active, .btn-secondary:active, .read-reviews-btn:active, .theme-toggle-btn:active, .nav-btn:active, .rank-item:active, .upload-zone:active, .filter-chip:active, .upvote-btn:active, .share-icon-btn:active, .preset-btn:active, .whatsapp-btn:active {
       transform: scale(0.95) !important;
     }
 
@@ -463,6 +463,48 @@
       border-color: var(--glass-border-top);
     }
 
+    .share-actions-row {
+      display: none;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .share-actions-row.visible {
+      display: flex;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      width: auto;
+      margin-top: 0;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .whatsapp-btn {
+      min-height: 44px;
+      padding: 12px 16px;
+      border-radius: 15px;
+      background: rgba(37, 211, 102, 0.15);
+      border: 1px solid rgba(37, 211, 102, 0.45);
+      color: #22c55e;
+      font-size: 13px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      text-decoration: none;
+      flex-shrink: 0;
+    }
+
+    body.light-theme .whatsapp-btn {
+      background: rgba(22, 163, 74, 0.14);
+      color: #15803d;
+      border-color: rgba(22, 163, 74, 0.38);
+    }
+
     .btn-action {
       width: 100%;
       min-height: 48px;
@@ -483,20 +525,6 @@
       color: #051018;
     }
 
-    .btn-secondary {
-      width: 100%;
-      min-height: 44px;
-      padding: 12px 18px;
-      border-radius: 15px;
-      background: var(--glass-bg-elevated);
-      border: 1px solid rgba(0, 229, 153, 0.38);
-      color: var(--emerald);
-      font-size: 14px;
-      font-weight: 700;
-      margin-top: 10px;
-      display: none;
-    }
-
     .tab-view {
       display: none;
     }
@@ -509,6 +537,12 @@
     @keyframes tabSpringIn {
       0% { opacity: 0; transform: translateY(10px); }
       100% { opacity: 1; transform: translateY(0); }
+    }
+
+    .page-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
     }
 
     .feed-toolbar {
@@ -682,6 +716,60 @@
       font-size: 14px;
       color: var(--text-sub);
       margin-top: 4px;
+    }
+
+    .presets-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 16px;
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .presets-label {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .presets-buttons {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .preset-btn {
+      min-height: 32px;
+      padding: 5px 11px;
+      border-radius: 10px;
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .preset-btn:hover {
+      border-color: var(--emerald);
+      color: var(--emerald);
+    }
+
+    .field-meta-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .char-counter {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
     }
 
     .feed-grid {
@@ -1510,7 +1598,10 @@
         <h1>Discover & Rate</h1>
         <p class="subtitle">Real people rating bold ideas, apps, and creative projects from 1 to 10</p>
       </div>
-      <button type="button" class="btn-small ios-btn-tap" onclick="switchTab('profile')">+ Drop Idea</button>
+      <div class="page-header-actions">
+        <button type="button" class="share-icon-btn" onclick="refreshFeedManual()" title="Refresh feed">↻</button>
+        <button type="button" class="btn-small ios-btn-tap" onclick="switchTab('profile')">+ Drop Idea</button>
+      </div>
     </div>
 
     <div class="feed-toolbar">
@@ -1579,6 +1670,16 @@
             <div style="font-size:16px; color:var(--text-sub); font-weight:600;">/ 10</div>
           </div>
         </div>
+
+        <div class="presets-bar">
+          <span class="presets-label">Quick preset:</span>
+          <div class="presets-buttons">
+            <button type="button" class="preset-btn" onclick="applyScorePreset(5)">5.0</button>
+            <button type="button" class="preset-btn" onclick="applyScorePreset(8)">8.0</button>
+            <button type="button" class="preset-btn" onclick="applyScorePreset(9)">9.0</button>
+            <button type="button" class="preset-btn" onclick="applyScorePreset(10)">10</button>
+          </div>
+        </div>
       </div>
 
       <div>
@@ -1607,12 +1708,18 @@
         </div>
 
         <div class="card">
-          <label for="comment" style="display:block; font-size:14px; font-weight:700; margin-bottom:8px;">Review note (optional)</label>
-          <textarea id="comment" placeholder="What stands out, and what could be improved?"></textarea>
+          <div class="field-meta-row">
+            <label for="comment" style="font-size:14px; font-weight:700;">Review note (optional)</label>
+            <span id="commentCounter" class="char-counter">0 / 280</span>
+          </div>
+          <textarea id="comment" maxlength="280" placeholder="What stands out, and what could be improved?" oninput="updateCommentCounter()"></textarea>
         </div>
 
         <button type="button" class="btn-action ios-btn-tap" id="submitBtn">Submit Rating</button>
-        <button type="button" class="btn-secondary ios-btn-tap" id="shareBtn">Share Rating Link</button>
+        <div id="shareActionsRow" class="share-actions-row">
+          <button type="button" class="btn-secondary ios-btn-tap" id="shareBtn">Copy Link</button>
+          <a id="whatsappShareLink" class="whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        </div>
       </div>
     </div>
   </section>
@@ -1674,8 +1781,11 @@
           <p>Want honest ratings and feedback from real people? Submit your app, website, or concept to the showcase.</p>
           <label for="newProjName" style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">Project Name</label>
           <input type="text" id="newProjName" maxlength="80" placeholder="e.g. Pulse Habit Tracker" style="margin-bottom:12px;">
-          <label for="newProjDesc" style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">Description</label>
-          <textarea id="newProjDesc" maxlength="500" placeholder="A couple of sentences explaining what it does and why it's cool..." style="margin-bottom:12px;"></textarea>
+          <div class="field-meta-row">
+            <label for="newProjDesc" style="font-size:13px; font-weight:700;">Description</label>
+            <span id="projDescCounter" class="char-counter">0 / 500</span>
+          </div>
+          <textarea id="newProjDesc" maxlength="500" placeholder="A couple of sentences explaining what it does and why it's cool..." style="margin-bottom:12px;" oninput="updateProjDescCounter()"></textarea>
           
           <label style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">Screenshots (up to 3)</label>
           <input type="file" id="screenshotInput" accept="image/*" multiple style="display:none;" onchange="handleScreenshotSelect(event)">
@@ -1832,20 +1942,43 @@
 
   applyTheme(currentTheme);
 
-  function getProjectByIndex(idx) {
-    const num = Number(idx);
-    if (!Number.isInteger(num) || num < 0 || num >= allProjectsData.length) return null;
-    return allProjectsData[num];
+  function updateCommentCounter() {
+    const el = document.getElementById('comment');
+    const counter = document.getElementById('commentCounter');
+    if (el && counter) counter.textContent = `${el.value.length} / 280`;
   }
 
-  async function shareProjectLink(projName, scoreVal = null, event = null) {
-    if (event) event.stopPropagation();
-    if (!projName) return;
+  function updateProjDescCounter() {
+    const el = document.getElementById('newProjDesc');
+    const counter = document.getElementById('projDescCounter');
+    if (el && counter) counter.textContent = `${el.value.length} / 500`;
+  }
+
+  function buildShareUrlAndText(projName, scoreVal = null) {
     const baseUrl = window.location.origin + window.location.pathname;
     const directUrl = `${baseUrl}?project=${encodeURIComponent(projName)}`;
     const shareText = scoreVal
       ? `I rated "${projName}" ${scoreVal}/10 on Open Hall! Do you agree? Vote here: ${directUrl}`
       : `Check out "${projName}" on Open Hall and rate it from 1 to 10: ${directUrl}`;
+    return { directUrl, shareText };
+  }
+
+  function configureShareActions(projName, scoreVal = null) {
+    const row = document.getElementById('shareActionsRow');
+    const waLink = document.getElementById('whatsappShareLink');
+    if (!row) return;
+    const { directUrl, shareText } = buildShareUrlAndText(projName, scoreVal);
+    if (waLink) {
+      waLink.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
+    }
+    shareBtn.textContent = scoreVal ? `Copy Link (${scoreVal}/10)` : 'Copy Link';
+    row.classList.add('visible');
+  }
+
+  async function shareProjectLink(projName, scoreVal = null, event = null) {
+    if (event) event.stopPropagation();
+    if (!projName) return;
+    const { directUrl, shareText } = buildShareUrlAndText(projName, scoreVal);
 
     if (navigator.share) {
       try {
@@ -1860,6 +1993,12 @@
     } catch (e) {
       showToast(directUrl);
     }
+  }
+
+  function getProjectByIndex(idx) {
+    const num = Number(idx);
+    if (!Number.isInteger(num) || num < 0 || num >= allProjectsData.length) return null;
+    return allProjectsData[num];
   }
 
   function syncUpvoteUiForProject(projectName, isLiked) {
@@ -1944,7 +2083,6 @@
     setTimeout(() => heart.remove(), 750);
   }
 
-  // Надёжный двойной клик/тап на карточках ленты
   document.addEventListener('click', (e) => {
     const card = e.target.closest('#feed-list .card[data-project-idx]');
     if (!card || e.target.closest('button, .author-badge, .read-reviews-btn, .screenshots-carousel, input, textarea, select')) return;
@@ -2222,6 +2360,11 @@
   function shareProjectByIndex(idx, event) {
     const proj = getProjectByIndex(idx);
     if (proj) shareProjectLink(proj.name, null, event);
+  }
+
+  function refreshFeedManual() {
+    showToast('Refreshing feed...');
+    fetchFeed(0);
   }
 
   async function fetchFeed(retryCount = 0) {
@@ -2694,13 +2837,22 @@
   const shareBtn = document.getElementById('shareBtn');
   const scoreBannerBox = document.getElementById('scoreBannerBox');
 
+  function applyScorePreset(presetVal) {
+    const clamped = Math.min(Math.max(Number(presetVal), 1), 10);
+    sliders.forEach(item => {
+      item.el.value = clamped;
+    });
+    calculate();
+  }
+
   function resetScoringForm(defaultVal = 7) {
     sliders.forEach(item => {
       item.el.value = defaultVal;
     });
     const commentEl = document.getElementById('comment');
     if (commentEl) commentEl.value = '';
-    shareBtn.style.display = 'none';
+    updateCommentCounter();
+    document.getElementById('shareActionsRow')?.classList.remove('visible');
     calculate();
   }
 
@@ -2798,8 +2950,7 @@
       if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
 
       showToast(`Rating for "${activeProject}" sent for review!`);
-      shareBtn.style.display = 'block';
-      shareBtn.textContent = `Share Rating (${scoreVal}/10) for "${activeProject}"`;
+      configureShareActions(activeProject, scoreVal);
       fetchProfile();
     } catch (err) {
       showToast("Server may be waking up. Your note is saved — try again in a moment.");
@@ -2857,6 +3008,7 @@
         showToast(`"${name}" submitted! It will appear once approved.`);
         nameEl.value = '';
         descEl.value = '';
+        updateProjDescCounter();
         clearAllScreenshots();
         fetchProfile();
         switchTab('feed');
@@ -2906,6 +3058,8 @@
   }
 
   calculate();
+  updateCommentCounter();
+  updateProjDescCounter();
   renderProfileStats();
   setTimeout(updateDesktopNavPill, 50);
   fetchFeed();
