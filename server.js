@@ -1,7 +1,22 @@
-// --- АНТИ-СПАМ И ЗАЩИТА ОТ НАКРУТКИ (вставить в server.js / index.js на Render) ---
+// --- АНТИ-СПАМ, УЧЁТ РЕЦЕНЗИЙ БЕЗ УЧЁТА МОДЕРАЦИИ И ЗАЩИТА ОТ НАКРУТКИ ---
 
-const rateBuckets = new Map(); // ключ -> массив timestamp'ов
-const voteRegistry = new Set(); // `${projectLower}::guest::${guestId}` и `${projectLower}::ip::${ip}`
+const rateBuckets = new Map();   // key -> number[]
+const countedVotes = new Set();  // `${projectLower}::guest::${guestId}` и `${projectLower}::ip::${ip}`
+
+// Если у вас есть массив или БД, замените эти заглушки на свои реальные запросы:
+// Например, если проекты и отзывы хранятся в памяти/файле/БД:
+const projectsStore = global.__openhallProjects || [];
+const reviewsStore = global.__openhallReviews || [];
+global.__openhallProjects = projectsStore;
+global.__openhallReviews = reviewsStore;
+
+// При старте сервера помечаем все существующие отзывы (любого статуса) как уже засчитанные
+for (const r of reviewsStore) {
+  const pKey = String(r.project || '').trim().toLowerCase();
+  if (!pKey) continue;
+  if (r.guest_id) countedVotes.add(`${pKey}::guest::${String(r.guest_id).trim()}`);
+  if (r.ip_address) countedVotes.add(`${pKey}::ip::${String(r.ip_address).trim()}`);
+}
 
 function getClientIp(req) {
   const forwarded = req.headers['x-forwarded-for'];
@@ -37,6 +52,31 @@ function isSpamPayload(text) {
   return false;
 }
 
+function hasCountedReview(project, guestId, ip) {
+  const pKey = String(project || '').trim().toLowerCase();
+  const gKey = `${pKey}::guest::${String(guestId || '').trim()}`;
+  const iKey = `${pKey}::ip::${String(ip || '').trim()}`;
+
+  if (countedVotes.has(gKey) || (ip && ip !== 'unknown' && countedVotes.has(iKey))) {
+    return true;
+  }
+
+  // Проверяем по всем отзывам в хранилище, независимо от статуса (pending / approved / rejected)
+  return reviewsStore.some(r => {
+    const sameProj = String(r.project || '').trim().toLowerCase() === pKey;
+    if (!sameProj) return false;
+    const sameGuest = guestId && String(r.guest_id || '').trim() === String(guestId).trim();
+    const sameIp = ip && ip !== 'unknown' && String(r.ip_address || '').trim() === String(ip).trim();
+    return Boolean(sameGuest || sameIp);
+  });
+}
+
+function markReviewCounted(project, guestId, ip) {
+  const pKey = String(project || '').trim().toLowerCase();
+  if (guestId) countedVotes.add(`${pKey}::guest::${String(guestId).trim()}`);
+  if (ip && ip !== 'unknown') countedVotes.add(`${pKey}::ip::${String(ip).trim()}`);
+}
+
 // Периодическая очистка старых записей rate limit (раз в 15 минут)
 setInterval(() => {
   const now = Date.now();
@@ -47,7 +87,7 @@ setInterval(() => {
   }
 }, 15 * 60 * 1000);
 
-// --- ПРИМЕР ИНТЕГРАЦИИ В POST /api/review ---
+// --- POST /api/review ---
 app.post('/api/review', async (req, res) => {
   try {
     const ip = getClientIp(req);
@@ -67,7 +107,14 @@ app.post('/api/review', async (req, res) => {
       return res.status(400).json({ error: 'Spam content detected' });
     }
 
-    // 1. Защита от частых запросов: не чаще 1 раза в 15 сек и не более 15 в час
+    // Сначала проверяем, не засчитана ли уже рецензия по этому проекту (независимо от модерации)
+    if (hasCountedReview(project, guestId, ip)) {
+      return res.status(409).json({
+        error: 'Review already counted for this project regardless of moderation status',
+        alreadyCounted: true
+      });
+    }
+
     const burstCheck = checkRateLimit(`rev_burst:${ip}`, 1, 15 * 1000);
     if (!burstCheck.allowed) {
       return res.status(429).json({ error: `Too fast. Wait ${burstCheck.retryAfterSec}s` });
@@ -77,24 +124,11 @@ app.post('/api/review', async (req, res) => {
       return res.status(429).json({ error: 'Hourly rating limit reached' });
     }
 
-    // 2. Защита от накрутки одного проекта с одного guestId или IP
-    const projKey = project.toLowerCase();
-    const guestVoteKey = `${projKey}::guest::${guestId}`;
-    const ipVoteKey = `${projKey}::ip::${ip}`;
+    // Фиксируем как засчитанную сразу и навсегда (даже если позже модерация отклонит)
+    markReviewCounted(project, guestId, ip);
 
-    if (voteRegistry.has(guestVoteKey) || voteRegistry.has(ipVoteKey)) {
-      return res.status(409).json({ error: 'You have already rated this project' });
-    }
-
-    // Если у вас подключена БД (PostgreSQL / Mongo / SQLite), дополнительно проверьте в таблице reviews:
-    // const existing = await db.query('SELECT 1 FROM reviews WHERE project = $1 AND (guest_id = $2 OR ip_address = $3)', [project, guestId, ip]);
-    // if (existing.rows.length > 0) return res.status(409).json({ error: 'Already rated' });
-
-    voteRegistry.add(guestVoteKey);
-    voteRegistry.add(ipVoteKey);
-
-    // Сохранение отзыва в вашу БД / массив (обязательно сохраняйте criteria и guest_id)
     const newReview = {
+      id: `rev_${Date.now()}_${Math.floor(Math.random() * 10000)}`,
       guest_id: guestId,
       author_name: guestName,
       project,
@@ -102,18 +136,26 @@ app.post('/api/review', async (req, res) => {
       criteria,
       verdict,
       comment,
+      status: 'pending', // засчитывается сразу, но остаётся в очереди модерации
+      counted: true,
       ip_address: ip,
       created_at: new Date().toISOString()
     };
 
-    // await saveReviewToDb(newReview);
-    return res.status(201).json({ ok: true, review: newReview });
+    reviewsStore.unshift(newReview);
+
+    return res.status(201).json({
+      ok: true,
+      counted: true,
+      status: newReview.status,
+      review: newReview
+    });
   } catch (err) {
     return res.status(500).json({ error: 'Server error' });
   }
 });
 
-// --- ПРИМЕР ИНТЕГРАЦИИ В POST /api/projects ---
+// --- POST /api/projects ---
 app.post('/api/projects', async (req, res) => {
   try {
     const ip = getClientIp(req);
@@ -121,6 +163,8 @@ app.post('/api/projects', async (req, res) => {
     const guestName = String(req.body.guestName || 'Creator').trim().slice(0, 30);
     const name = String(req.body.name || '').trim().slice(0, 80);
     const description = String(req.body.description || '').trim().slice(0, 500);
+    const screenshots = Array.isArray(req.body.screenshots) ? req.body.screenshots.slice(0, 3) : [];
+    const screenshot = req.body.screenshot || screenshots[0] || null;
 
     if (!guestId || !name || description.length < 15) {
       return res.status(400).json({ error: 'Project name and description (15+ chars) required' });
@@ -130,7 +174,11 @@ app.post('/api/projects', async (req, res) => {
       return res.status(400).json({ error: 'Spam content detected' });
     }
 
-    // Максимум 3 новых проекта в час с одного IP и не чаще 1 раза в 30 секунд
+    const exists = projectsStore.some(p => String(p.name || '').trim().toLowerCase() === name.toLowerCase());
+    if (exists) {
+      return res.status(409).json({ error: 'A project with this name already exists' });
+    }
+
     const burstCheck = checkRateLimit(`proj_burst:${ip}`, 1, 30 * 1000);
     if (!burstCheck.allowed) {
       return res.status(429).json({ error: `Wait ${burstCheck.retryAfterSec}s before next submission` });
@@ -140,8 +188,21 @@ app.post('/api/projects', async (req, res) => {
       return res.status(429).json({ error: 'Hourly project submission limit reached' });
     }
 
-    // Далее ваша текущая логика проверки дубликата названия (409) и сохранения проекта
-    // ...
+    const newProject = {
+      id: `proj_${Date.now()}_${Math.floor(Math.random() * 10000)}`,
+      submitted_by: guestId,
+      author_name: guestName,
+      name,
+      description,
+      screenshots,
+      screenshot,
+      status: 'pending',
+      ip_address: ip,
+      created_at: new Date().toISOString()
+    };
+
+    projectsStore.unshift(newProject);
+    return res.status(201).json({ ok: true, project: newProject });
   } catch (err) {
     return res.status(500).json({ error: 'Server error' });
   }
