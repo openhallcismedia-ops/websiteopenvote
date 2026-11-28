@@ -39,7 +39,6 @@
       --smooth-ease: cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    /* ПРИГЛУШЁННАЯ СВЕТЛАЯ ТЕМА (SOFT SLATE / MIST) */
     html.light-theme, body.light-theme {
       --bg: #d9e2ec;
       --glass-bg: rgba(244, 247, 251, 0.74);
@@ -95,7 +94,15 @@
       align-items: center;
       position: relative;
       overflow-x: hidden;
+      user-select: none;
+      -webkit-user-select: none;
       transition: background-color 0.35s ease, color 0.35s ease;
+    }
+
+    /* Разрешаем выделение только там, где текст может пригодиться */
+    input, textarea, .selectable-text, .card p, .review-comment-text {
+      user-select: text;
+      -webkit-user-select: text;
     }
 
     @media (min-width: 1025px) {
@@ -1534,7 +1541,7 @@
   <section id="tab-scoring" class="tab-view">
     <div class="page-header">
       <div>
-        <h1 id="t_score_title">Rate Project</h1>
+        <h1 id="t_score_title" class="selectable-text">Rate Project</h1>
         <p class="subtitle">Score across 4 simple criteria from 1 to 10</p>
       </div>
     </div>
@@ -1544,7 +1551,7 @@
         <div class="scoring-target-badge">
           <div>
             <span class="target-label-styled">Currently rating</span>
-            <h3 id="scoringTargetName" style="font-size:18px; font-weight:800; margin-top:2px;">Open Hall</h3>
+            <h3 id="scoringTargetName" class="selectable-text" style="font-size:18px; font-weight:800; margin-top:2px;">Open Hall</h3>
           </div>
           <div style="display:flex; gap:8px;">
             <button type="button" class="share-icon-btn" onclick="shareProjectLink(activeProject)" title="Share link">
@@ -1633,7 +1640,7 @@
                 👤
               </div>
               <div>
-                <h3 id="user_display_name" style="font-size:18px; margin-bottom:2px;">Guest Member</h3>
+                <h3 id="user_display_name" class="selectable-text" style="font-size:18px; margin-bottom:2px;">Guest Member</h3>
                 <span class="badge" id="profileStatusBadge" style="margin-top:2px; display:inline-block; padding:4px 10px; font-size:10px;">No Rank</span>
               </div>
             </div>
@@ -1706,7 +1713,7 @@
 <div id="reviews-modal" class="app-modal-overlay" onclick="if(event.target === this) closeReviews()">
   <div class="app-modal-sheet">
     <div class="app-modal-header">
-      <h3 id="reviewsModalTitle" style="font-size:17px; font-weight:800;">Reviews</h3>
+      <h3 id="reviewsModalTitle" class="selectable-text" style="font-size:17px; font-weight:800;">Reviews</h3>
       <div class="app-modal-header-actions">
         <button type="button" class="btn-small ios-btn-tap" id="modalRateNowBtn" style="min-height:32px; padding:5px 12px; font-size:12px;">Rate</button>
         <button type="button" class="app-modal-close ios-btn-tap" onclick="closeReviews()">&times;</button>
@@ -1729,7 +1736,7 @@
 <div id="user-profile-modal" class="app-modal-overlay" onclick="if(event.target === this) closeUserProfileModal()">
   <div class="app-modal-sheet">
     <div class="app-modal-header">
-      <h3 id="userProfileModalTitle">Member Profile</h3>
+      <h3 id="userProfileModalTitle" class="selectable-text">Member Profile</h3>
       <button type="button" class="app-modal-close ios-btn-tap" onclick="closeUserProfileModal()">&times;</button>
     </div>
     <div id="user-profile-modal-body" class="app-modal-body"></div>
@@ -1838,26 +1845,68 @@
     }
   }
 
+  function syncUpvoteUiForProject(projectName, isLiked) {
+    document.querySelectorAll(`#feed-list .card[data-project-name]`).forEach(card => {
+      if (card.dataset.projectName === projectName) {
+        const btn = card.querySelector('.upvote-btn');
+        if (btn) {
+          btn.classList.toggle('liked', isLiked);
+          btn.innerHTML = isLiked ? '💚' : '🤍';
+        }
+      }
+    });
+  }
+
+  function setUpvote(projectName, cardEl = null, anchorEl = null, clientX = null, clientY = null) {
+    const alreadyLiked = likedProjects.includes(projectName);
+    if (!alreadyLiked) {
+      likedProjects.push(projectName);
+      localStorage.setItem('openhall_liked_projects', JSON.stringify(likedProjects));
+      syncUpvoteUiForProject(projectName, true);
+      showToast(`Upvoted "${projectName}"!`);
+    }
+
+    if (cardEl) {
+      if (clientX !== null && clientY !== null) {
+        spawnHeartAtPoint(cardEl, clientX, clientY);
+      } else if (anchorEl) {
+        spawnHeartBurst(cardEl, anchorEl);
+      }
+    }
+  }
+
   function toggleUpvote(projectName, btnEl, event) {
     if (event) event.stopPropagation();
     const idx = likedProjects.indexOf(projectName);
+    const card = btnEl ? btnEl.closest('.card') : null;
+
     if (idx === -1) {
       likedProjects.push(projectName);
       if (btnEl) {
         btnEl.classList.add('liked');
-        btnEl.innerHTML = '💚 Upvoted';
+        btnEl.innerHTML = '💚';
       }
-      const card = btnEl ? btnEl.closest('.card') : null;
-      if (card) spawnHeartBurst(card, btnEl);
+      if (card && btnEl) spawnHeartBurst(card, btnEl);
     } else {
       likedProjects.splice(idx, 1);
       if (btnEl) {
         btnEl.classList.remove('liked');
-        btnEl.innerHTML = '🤍 Upvote';
+        btnEl.innerHTML = '🤍';
       }
     }
     localStorage.setItem('openhall_liked_projects', JSON.stringify(likedProjects));
     if (currentFeedFilter === 'liked') renderFeedList();
+  }
+
+  function spawnHeartAtPoint(card, clientX, clientY) {
+    const cardRect = card.getBoundingClientRect();
+    const heart = document.createElement('div');
+    heart.className = 'reaction-heart';
+    heart.textContent = '💚';
+    heart.style.left = (clientX - cardRect.left) + 'px';
+    heart.style.top = (clientY - cardRect.top) + 'px';
+    card.appendChild(heart);
+    setTimeout(() => heart.remove(), 750);
   }
 
   function spawnHeartBurst(card, anchorEl) {
@@ -1873,17 +1922,13 @@
   }
 
   document.addEventListener('dblclick', (e) => {
-    const card = e.target.closest('#feed-list .card');
+    const card = e.target.closest('#feed-list .card[data-project-name]');
     if (!card || e.target.closest('button, .author-badge, .read-reviews-btn, .screenshots-carousel')) return;
 
-    const rect = card.getBoundingClientRect();
-    const heart = document.createElement('div');
-    heart.className = 'reaction-heart';
-    heart.textContent = '💚';
-    heart.style.left = (e.clientX - rect.left) + 'px';
-    heart.style.top = (e.clientY - rect.top) + 'px';
-    card.appendChild(heart);
-    setTimeout(() => heart.remove(), 750);
+    const projName = card.dataset.projectName;
+    if (projName) {
+      setUpvote(projName, card, null, e.clientX, e.clientY);
+    }
   });
 
   function openLightbox(src) {
@@ -2070,7 +2115,7 @@
       const authorBadgeHtml = p.submitted_by ? `
         <div class="author-badge ios-btn-tap" onclick="openUserProfile('${escapeHtml(p.submitted_by)}')">
           <div class="author-avatar-bubble">👤</div>
-          <span class="author-name-text">${escapeHtml(p.author_name || 'Creator')}</span>
+          <span class="author-name-text selectable-text">${escapeHtml(p.author_name || 'Creator')}</span>
         </div>
       ` : '<div></div>';
 
@@ -2082,12 +2127,12 @@
       const carouselHtml = buildCarouselHtml(screens, safeDisplayName);
 
       return `
-        <article class="card" style="animation-delay:${delay}ms">
+        <article class="card" data-project-name="${safeDisplayName}" style="animation-delay:${delay}ms">
           <div class="card-top-meta">
             ${authorBadgeHtml}
             ${scoreBadgeHtml}
           </div>
-          <h3>${safeDisplayName}</h3>
+          <h3 class="selectable-text">${safeDisplayName}</h3>
           <p>${escapeHtml(p.description)}</p>
           ${carouselHtml}
           <div class="card-footer">
@@ -2179,7 +2224,7 @@
           <div class="rank-item ios-btn-tap" style="animation-delay:${delay}ms" onclick="openReviews('${safeOriginalNameJs}')">
             <span class="rank-num">${medal}</span>
             <div class="rank-info">
-              <div class="rank-title">${safeDisplayName}</div>
+              <div class="rank-title selectable-text">${safeDisplayName}</div>
               <div class="rank-cat">Votes: ${item.total_votes}</div>
             </div>
             <span class="rank-score">${item.avg_score}</span>
@@ -2224,7 +2269,7 @@
           return `
             <div class="card" style="margin-bottom:10px; padding:14px;">
               <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-                <h4 style="font-size:15px; font-weight:800;">${escapeHtml(p.name)}</h4>
+                <h4 class="selectable-text" style="font-size:15px; font-weight:800;">${escapeHtml(p.name)}</h4>
                 <span style="font-size:11px; font-weight:700;">${statusText}</span>
               </div>
               <p style="font-size:13px; color:var(--text-sub); margin-bottom:8px;">${escapeHtml(p.description)}</p>
@@ -2236,11 +2281,11 @@
         body.innerHTML = items.map(r => `
           <div class="card" style="margin-bottom:10px; padding:14px;">
             <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-              <h4 style="font-size:15px; font-weight:800;">${escapeHtml(r.project)}</h4>
+              <h4 class="selectable-text" style="font-size:15px; font-weight:800;">${escapeHtml(r.project)}</h4>
               <span style="font-size:14px; font-weight:800; color:var(--emerald);">${r.score} / 10</span>
             </div>
             <div style="font-size:11px; color:var(--cyan); margin-bottom:6px; font-weight:700;">${escapeHtml(r.verdict)}</div>
-            <p style="font-size:13px; color:var(--text-main); margin-bottom:6px;">${escapeHtml(r.comment || 'No comment')}</p>
+            <p class="review-comment-text" style="font-size:13px; color:var(--text-main); margin-bottom:6px;">${escapeHtml(r.comment || 'No comment')}</p>
             <div style="font-size:11px; color:var(--text-sub);">${new Date(r.created_at).toLocaleDateString()}</div>
           </div>
         `).join('');
@@ -2302,7 +2347,7 @@
         <div style="display:flex; align-items:center; gap:14px; margin-bottom:18px;">
           <div style="width:52px; height:52px; border-radius:50%; background:${tierBg}; border:2px solid ${tierColor}; display:flex; align-items:center; justify-content:center; font-size:24px; color:${tierColor};">👤</div>
           <div>
-            <h3 style="font-size:18px; font-weight:800;">${escapeHtml(data.name)}</h3>
+            <h3 class="selectable-text" style="font-size:18px; font-weight:800;">${escapeHtml(data.name)}</h3>
             <span class="badge" style="display:inline-block; margin-top:4px; font-size:10px; color:${tierColor}; border-color:${tierBorder}; background:${tierBg};">${tierBadge}</span>
           </div>
         </div>
@@ -2355,14 +2400,14 @@
 
       reviewsModalBody.innerHTML = reviews.map((r) => {
         const commentHtml = r.comment
-          ? `<div style="font-size:13px; color:var(--text-main); line-height:1.45; margin-bottom:8px;">${escapeHtml(r.comment)}</div>`
+          ? `<div class="review-comment-text" style="font-size:13px; color:var(--text-main); line-height:1.45; margin-bottom:8px;">${escapeHtml(r.comment)}</div>`
           : `<div style="font-size:13px; color:var(--text-sub); font-style:italic; margin-bottom:8px;">No comment</div>`;
 
         return `
           <div class="card" style="margin-bottom:12px; padding:14px 16px;">
             <div class="author-badge" style="margin-bottom:6px; align-self:flex-start;">
               <div class="author-avatar-bubble">👤</div>
-              <span class="author-name-text">${escapeHtml(r.author_name)}</span>
+              <span class="author-name-text selectable-text">${escapeHtml(r.author_name)}</span>
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
               <span style="font-size:15px; font-weight:800; color:var(--emerald);">${r.score} / 10</span>
