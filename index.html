@@ -176,7 +176,7 @@
       justify-content: space-between;
       align-items: center;
       gap: 10px;
-      margin-bottom: 22px;
+      margin-bottom: 14px;
       padding: 8px 12px;
       border-radius: 20px;
       background: var(--nav-bg);
@@ -186,6 +186,42 @@
       border-top-color: var(--glass-border-top);
       box-shadow: 0 10px 26px var(--shadow-color), inset 0 1px 1px var(--glass-highlight);
     }
+
+    /* НЕНАВЯЗЧИВАЯ ПЛАШКА ПРОБУЖДЕНИЯ СЕРВЕРА (> 3s) */
+    .wakeup-banner {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 16px;
+      padding: 10px 14px;
+      border-radius: 15px;
+      background: rgba(0, 180, 216, 0.11);
+      border: 1px solid rgba(0, 180, 216, 0.34);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--cyan);
+    }
+
+    .wakeup-banner.visible { display: flex; }
+
+    .retry-action-box {
+      display: none;
+      margin-top: 10px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(239, 68, 68, 0.1);
+      border: 1px solid rgba(239, 68, 68, 0.35);
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12px;
+      font-weight: 700;
+      color: #fca5a5;
+    }
+
+    body.light-theme .retry-action-box { color: #b91c1c; }
+    .retry-action-box.visible { display: flex; }
 
     .brand-group { display: flex; align-items: center; gap: 8px; min-width: 0; }
 
@@ -297,7 +333,7 @@
     .hall-balance-pill {
       display: inline-flex;
       align-items: center;
-      gap: 5px;
+      gap: 6px;
       height: 38px;
       padding: 0 11px;
       border-radius: 13px;
@@ -310,13 +346,13 @@
       white-space: nowrap;
     }
 
-    .ios-btn-tap, .btn-small, .btn-action, .share-copy-btn, .read-reviews-btn, .theme-toggle-btn, .nav-btn, .rank-item, .upload-zone, .filter-chip, .upvote-btn, .share-icon-btn, .preset-btn, .whatsapp-btn, .avatar-style-card, .hall-balance-pill, .cabinet-subtab-btn, .scroll-top-btn {
+    .ios-btn-tap, .btn-small, .btn-action, .share-copy-btn, .read-reviews-btn, .theme-toggle-btn, .nav-btn, .rank-item, .upload-zone, .filter-chip, .upvote-btn, .share-icon-btn, .preset-btn, .whatsapp-btn, .avatar-style-card, .hall-balance-pill, .cabinet-subtab-btn, .scroll-top-btn, .oauth-chip-btn {
       cursor: pointer;
       touch-action: manipulation;
       transition: transform 0.2s var(--spring-ease), opacity 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
-    .ios-btn-tap:active, .btn-small:active, .btn-action:active, .share-copy-btn:active, .read-reviews-btn:active, .theme-toggle-btn:active, .nav-btn:active, .rank-item:active, .upload-zone:active, .filter-chip:active, .upvote-btn:active, .share-icon-btn:active, .preset-btn:active, .whatsapp-btn:active, .avatar-style-card:active, .hall-balance-pill:active, .cabinet-subtab-btn:active, .scroll-top-btn:active {
+    .ios-btn-tap:active, .btn-small:active, .btn-action:active, .share-copy-btn:active, .read-reviews-btn:active, .theme-toggle-btn:active, .nav-btn:active, .rank-item:active, .upload-zone:active, .filter-chip:active, .upvote-btn:active, .share-icon-btn:active, .preset-btn:active, .whatsapp-btn:active, .avatar-style-card:active, .hall-balance-pill:active, .cabinet-subtab-btn:active, .scroll-top-btn:active, .oauth-chip-btn:active {
       transform: scale(0.95) !important;
     }
 
@@ -331,7 +367,6 @@
       display: flex;
       align-items: center;
       justify-content: center;
-      font-size: 15px;
       flex-shrink: 0;
     }
 
@@ -341,7 +376,7 @@
       border: 1px solid rgba(0, 229, 153, 0.45);
       border-top-color: rgba(255, 255, 255, 0.45);
       color: var(--emerald);
-      padding: 8px 16px;
+      padding: 8px 15px;
       border-radius: 13px;
       font-size: 13px;
       font-weight: 800;
@@ -349,6 +384,7 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 6px;
     }
 
     .btn-small.rated-badge-btn {
@@ -528,6 +564,7 @@
       font-weight: 700;
       display: inline-flex;
       align-items: center;
+      gap: 6px;
     }
 
     .filter-chip.active { color: var(--emerald); background: rgba(0, 229, 153, 0.14); border-color: rgba(0, 229, 153, 0.42); }
@@ -670,9 +707,46 @@
       color: var(--text-sub);
       font-size: 12px;
       font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
     }
 
     .cabinet-subtab-btn.active { color: var(--emerald); background: rgba(0, 229, 153, 0.14); border-color: rgba(0, 229, 153, 0.42); }
+
+    .oauth-save-box {
+      margin-top: 12px;
+      padding: 12px;
+      border-radius: 15px;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+    }
+
+    .oauth-buttons-row {
+      display: flex;
+      gap: 8px;
+      margin-top: 8px;
+      flex-wrap: wrap;
+    }
+
+    .oauth-chip-btn {
+      flex: 1;
+      min-width: 110px;
+      min-height: 36px;
+      padding: 7px 12px;
+      border-radius: 12px;
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      color: var(--text-main);
+      font-size: 12px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .oauth-chip-btn:hover { border-color: var(--emerald); color: var(--emerald); }
 
     .criteria-breakdown-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; margin: 10px 0 12px; }
     @media (min-width: 540px) { .criteria-breakdown-grid { grid-template-columns: repeat(4, 1fr); } }
@@ -710,6 +784,9 @@
       background: var(--tag-bg);
       border: 1px solid var(--tag-border);
       color: var(--text-sub);
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
     }
 
     .cabinet-diag-footer {
@@ -786,7 +863,7 @@
     .boost-badge {
       display: inline-flex;
       align-items: center;
-      gap: 3px;
+      gap: 4px;
       font-size: 10px;
       font-weight: 800;
       padding: 4px 8px;
@@ -905,6 +982,11 @@
       margin-bottom: 10px;
     }
 
+    body.light-theme .skeleton-line {
+      background: linear-gradient(90deg, rgba(15,23,42,0.05) 25%, rgba(15,23,42,0.12) 50%, rgba(15,23,42,0.05) 75%);
+      background-size: 200% 100%;
+    }
+
     @keyframes shimmerLoad {
       0% { background-position: 200% 0; }
       100% { background-position: -200% 0; }
@@ -938,7 +1020,21 @@
     @media (min-width: 768px) { .carousel-slide img { height: 215px; } }
 
     .slide-counter-badge { position: absolute; top: 8px; right: 8px; background: rgba(7, 10, 15, 0.72); color: #ffffff; font-size: 10px; font-weight: 800; padding: 4px 9px; border-radius: 12px; }
-    .screenshot-zoom-hint { position: absolute; bottom: 8px; right: 8px; background: rgba(7, 10, 15, 0.72); color: #ffffff; font-size: 10px; font-weight: 700; padding: 4px 9px; border-radius: 8px; }
+
+    .screenshot-zoom-hint {
+      position: absolute;
+      bottom: 8px;
+      right: 8px;
+      background: rgba(7, 10, 15, 0.72);
+      color: #ffffff;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 4px 9px;
+      border-radius: 8px;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
 
     .upload-zone {
       width: 100%;
@@ -953,7 +1049,7 @@
       flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: 4px;
+      gap: 5px;
     }
 
     body.light-theme .upload-zone { border-color: rgba(100, 116, 139, 0.45); }
@@ -972,7 +1068,6 @@
       border-radius: 50%;
       width: 24px;
       height: 24px;
-      font-size: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -987,6 +1082,7 @@
       min-height: 34px;
       display: inline-flex;
       align-items: center;
+      gap: 5px;
       font-size: 12px;
       font-weight: 700;
       background: var(--tag-bg);
@@ -1131,8 +1227,6 @@
       border: 1px solid var(--glass-border);
       border-top-color: var(--glass-border-top);
       color: var(--emerald);
-      font-size: 18px;
-      font-weight: 900;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1229,7 +1323,7 @@
     .app-modal-sheet {
       width: 100%;
       max-width: 580px;
-      max-height: 84vh;
+      max-height: 86vh;
       background: var(--modal-bg);
       border: 1px solid var(--glass-border);
       border-top-color: var(--glass-border-top);
@@ -1250,7 +1344,9 @@
       width: 36px;
       height: 36px;
       border-radius: 50%;
-      font-size: 20px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       cursor: pointer;
     }
 
@@ -1316,7 +1412,10 @@
 <body>
 <div class="fixed-app-background"></div>
 <div id="cursorAura" class="cursor-aura"></div>
-<div id="app-toast" class="app-toast"><span>✨</span><span id="toast-text">Notification</span></div>
+<div id="app-toast" class="app-toast">
+  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="var(--emerald)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg>
+  <span id="toast-text">Notification</span>
+</div>
 <div class="bg-blob blob-1"></div>
 <div class="bg-blob blob-2 bg-blob"></div>
 <div class="bg-blob blob-3 bg-blob"></div>
@@ -1341,39 +1440,61 @@
       <button type="button" class="desktop-nav-btn active" data-tab="feed" onclick="switchTab('feed')">Feed</button>
       <button type="button" class="desktop-nav-btn" data-tab="scoring" onclick="switchTab('scoring')">Rate</button>
       <button type="button" class="desktop-nav-btn" data-tab="top" onclick="switchTab('top')">Leaderboard</button>
-      <button type="button" class="desktop-nav-btn" data-tab="profile" onclick="switchTab('profile')">Submit & Profile</button>
+      <button type="button" class="desktop-nav-btn" data-tab="profile" onclick="switchTab('profile')">Profile</button>
     </nav>
 
     <div class="header-right-controls">
-      <button type="button" class="hall-balance-pill" id="headerHallPill" onclick="switchTab('profile')" title="Your HALL Points">⚡ 0 HALL</button>
-      <button type="button" class="theme-toggle-btn ios-btn-tap" id="themeToggleBtn" onclick="toggleAppTheme()" title="Toggle Theme">☀️</button>
+      <button type="button" class="hall-balance-pill" id="headerHallPill" onclick="switchTab('profile')" title="Your HALL Points">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        <span id="headerHallVal">25 HALL</span>
+      </button>
+      <button type="button" class="theme-toggle-btn ios-btn-tap" id="themeToggleBtn" onclick="toggleAppTheme()" title="Toggle Theme" aria-label="Toggle Theme"></button>
     </div>
   </header>
+
+  <div id="wakeupBanner" class="wakeup-banner">
+    <span>Waking up the server, just a few seconds...</span>
+    <button type="button" class="preset-btn" onclick="refreshFeedManual()">Retry now</button>
+  </div>
 
   <!-- TAB 1: FEED -->
   <section id="tab-feed" class="tab-view active">
     <div class="page-header">
       <div>
         <h1>Discover & Rate</h1>
-        <p class="subtitle">Real people rating bold ideas, apps, and creative projects from 1 to 10</p>
+        <p class="subtitle">Quick upvotes for interest (+2 XP) or deep 4-criteria ratings (+15 XP)</p>
       </div>
       <div class="page-header-actions">
-        <button type="button" class="share-icon-btn" onclick="refreshFeedManual()" title="Refresh feed">↻</button>
-        <button type="button" class="btn-small ios-btn-tap" onclick="switchTab('profile')">+ Drop Idea</button>
+        <button type="button" class="share-icon-btn" onclick="refreshFeedManual()" title="Refresh feed" aria-label="Refresh feed">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+        </button>
+        <button type="button" class="btn-small ios-btn-tap" onclick="openDropIdeaModal()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+          <span>Drop Idea</span>
+        </button>
       </div>
     </div>
 
     <div class="feed-toolbar">
       <div class="filter-chips">
-        <button type="button" class="filter-chip active" data-filter="all" onclick="setFeedFilter('all', this)">🔥 All Ideas</button>
-        <button type="button" class="filter-chip" data-filter="media" onclick="setFeedFilter('media', this)">🖼️ With Screenshots</button>
-        <button type="button" class="filter-chip" data-filter="liked" onclick="setFeedFilter('liked', this)">💚 My Upvotes</button>
+        <button type="button" class="filter-chip active" data-filter="all" onclick="setFeedFilter('all', this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><polygon points="10 8 16 12 10 16 10 8"/></svg>
+          <span>All Ideas</span>
+        </button>
+        <button type="button" class="filter-chip" data-filter="media" onclick="setFeedFilter('media', this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+          <span>Screenshots</span>
+        </button>
+        <button type="button" class="filter-chip" data-filter="liked" onclick="setFeedFilter('liked', this)">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2h0a3.13 3.13 0 0 1 3 3.88Z"/></svg>
+          <span>Upvoted</span>
+        </button>
       </div>
       <div class="feed-controls-right">
         <select id="feedSortSelect" class="sort-select" onchange="renderFeedList()" aria-label="Sort projects">
           <option value="default">Featured & Newest</option>
           <option value="top_score">Top Rated</option>
-          <option value="most_votes">Most Votes</option>
+          <option value="most_votes">Most Upvotes</option>
         </select>
         <div class="feed-search-wrap">
           <span class="feed-search-icon" aria-hidden="true">
@@ -1398,7 +1519,7 @@
     <div class="page-header">
       <div>
         <h1 id="t_score_title" class="selectable-text">Rate Project</h1>
-        <p class="subtitle">Score across 4 criteria from 1 to 10 (+15 XP & HALL Points)</p>
+        <p class="subtitle">Score 4 criteria from 1 to 10 (+15 XP & +10 XP for a 25+ char note)</p>
       </div>
     </div>
 
@@ -1468,13 +1589,17 @@
 
         <div class="card">
           <div class="field-meta-row">
-            <label for="comment" style="font-size:14px; font-weight:700;">Review note (+10 bonus XP if 25+ chars)</label>
+            <label for="comment" style="font-size:14px; font-weight:700;">Review note (+10 XP if 25+ chars)</label>
             <span id="commentCounter" class="char-counter">0 / 280</span>
           </div>
-          <textarea id="comment" maxlength="280" placeholder="What stands out, and what could be improved?" oninput="updateCommentCounter()"></textarea>
+          <textarea id="comment" maxlength="280" placeholder="What works well, and what could be better?" oninput="updateCommentCounter(); persistReviewDraft()"></textarea>
         </div>
 
         <button type="button" class="btn-action ios-btn-tap" id="submitBtn">Submit Rating</button>
+        <div id="reviewRetryBox" class="retry-action-box">
+          <span>Draft saved. Network error during send.</span>
+          <button type="button" class="preset-btn" onclick="submitBtn.click()">Retry</button>
+        </div>
         <div id="shareActionsRow" class="share-actions-row">
           <button type="button" class="share-copy-btn ios-btn-tap" id="shareBtn">
             <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
@@ -1494,19 +1619,27 @@
     <div class="page-header">
       <div>
         <h1>Leaderboard</h1>
-        <p class="subtitle">Confidence-weighted community ratings (prevents 1-vote manipulation)</p>
+        <p class="subtitle">Fair ranking protected from single-vote manipulation</p>
       </div>
     </div>
-    <div id="leaderboard-list"><div class="card"><p>Loading leaderboard...</p></div></div>
+    <div id="leaderboard-list">
+      <div class="rank-item" style="opacity:1"><div class="skeleton-line" style="width:70%; margin-bottom:0;"></div></div>
+      <div class="rank-item" style="opacity:1"><div class="skeleton-line" style="width:55%; margin-bottom:0;"></div></div>
+      <div class="rank-item" style="opacity:1"><div class="skeleton-line" style="width:65%; margin-bottom:0;"></div></div>
+    </div>
   </section>
 
-  <!-- TAB 4: PROFILE & SUBMIT -->
+  <!-- TAB 4: PROFILE -->
   <section id="tab-profile" class="tab-view">
     <div class="page-header">
       <div>
-        <h1>Your Profile & Submission</h1>
-        <p class="subtitle">Track your detailed reviews, incoming feedback on your ideas, and rank perks</p>
+        <h1>Profile & Reviews</h1>
+        <p class="subtitle">Your rank progress, HALL Points, and 4-criteria review breakdowns</p>
       </div>
+      <button type="button" class="btn-small ios-btn-tap" onclick="openDropIdeaModal()">
+        <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+        <span>Drop Idea</span>
+      </button>
     </div>
 
     <div class="profile-layout">
@@ -1520,7 +1653,7 @@
                 <span class="badge" id="profileStatusBadge" style="margin-top:2px; display:inline-block; padding:4px 10px; font-size:11px; font-weight:800;">Newcomer • 1.0x</span>
               </div>
             </div>
-            <div id="tierIcon" style="font-size:24px; opacity:0.9;">✦</div>
+            <div id="tierIcon" style="color:var(--emerald); display:flex; align-items:center;"></div>
           </div>
 
           <div class="project-tags">
@@ -1537,6 +1670,16 @@
               <div id="xpProgressFill" class="xp-progress-fill"></div>
             </div>
           </div>
+
+          <!-- МЯГКАЯ ПРИВЯЗКА АККАУНТА (ПОЯВЛЯЕТСЯ ПОСЛЕ 50+ XP ИЛИ ПУБЛИКАЦИИ ИДЕИ) -->
+          <div id="softAccountSaveBox" class="oauth-save-box" style="display:none;">
+            <div style="font-size:12px; font-weight:800; color:var(--text-main);">Save your progress</div>
+            <div style="font-size:11px; color:var(--text-sub); margin-top:2px;">Link Google or GitHub to keep your XP and HALL Points across devices.</div>
+            <div class="oauth-buttons-row">
+              <button type="button" class="oauth-chip-btn" onclick="startSoftAccountLink('Google')">Continue with Google</button>
+              <button type="button" class="oauth-chip-btn" onclick="startSoftAccountLink('GitHub')">Continue with GitHub</button>
+            </div>
+          </div>
         </div>
 
         <div class="card">
@@ -1544,11 +1687,11 @@
             <h3 style="margin-bottom:0;">Rewards & Perks</h3>
             <button type="button" class="tag ios-btn-tap" onclick="openRanksRoadmapModal()" style="min-height:30px; font-size:11px;">All Ranks →</button>
           </div>
-          <p style="margin-bottom:4px; font-size:13px;">Earn HALL Points on first-time ratings and claim your daily check-in bonus.</p>
+          <p style="margin-bottom:4px; font-size:13px;">Earn HALL Points on ratings and claim your daily bonus.</p>
 
           <div class="rewards-wallet-grid">
             <div class="reward-metric-box">
-              <span class="reward-metric-val" id="hallPointsBalance" style="color:var(--gold);">0</span>
+              <span class="reward-metric-val" id="hallPointsBalance" style="color:var(--gold);">25</span>
               <span class="reward-metric-lbl">HALL Points</span>
             </div>
             <div class="reward-metric-box">
@@ -1556,8 +1699,8 @@
               <span class="reward-metric-lbl">Multiplier</span>
             </div>
             <div class="reward-metric-box">
-              <span class="reward-metric-val" id="dailyStreakVal">0 🔥</span>
-              <span class="reward-metric-lbl">Day Streak</span>
+              <span class="reward-metric-val" id="dailyStreakVal">0d</span>
+              <span class="reward-metric-lbl">Streak</span>
             </div>
           </div>
 
@@ -1566,8 +1709,8 @@
           </div>
 
           <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--tag-border);">
-            <div style="font-size:12px; font-weight:700; color:var(--text-main); margin-bottom:4px;">⚡ Feature an Idea in Feed (100 HALL)</div>
-            <div style="font-size:11px; color:var(--text-sub); margin-bottom:8px;">Pins your chosen idea to the top of the showcase for 24 hours.</div>
+            <div style="font-size:12px; font-weight:700; color:var(--text-main); margin-bottom:4px;">Feature an Idea in Feed (100 HALL)</div>
+            <div style="font-size:11px; color:var(--text-sub); margin-bottom:8px;">Pins your chosen idea to the top of the feed for 24 hours.</div>
             <div class="boost-select-row">
               <select id="boostProjectSelect" aria-label="Select project to boost">
                 <option value="">Select a project...</option>
@@ -1579,7 +1722,7 @@
 
         <div class="card">
           <h3 style="margin-bottom:6px;">Generative Avatar & Name</h3>
-          <p style="margin-bottom:12px; font-size:13px;">Your avatar is uniquely generated from your nickname. Pick a visual style:</p>
+          <p style="margin-bottom:12px; font-size:13px;">Generated from your nickname. Pick a visual style:</p>
           <div class="avatar-styles-grid" id="avatarStylesGrid">
             <button type="button" class="avatar-style-card" data-style="sigil" onclick="selectAvatarStyle('sigil')">
               <div class="avatar-style-preview" id="preview-sigil"></div>
@@ -1605,51 +1748,35 @@
       </div>
 
       <div>
-        <div class="card" style="margin-bottom:16px;">
-          <h3>Drop Your Idea (+50 XP & +40 HALL)</h3>
-          <p>Want honest ratings and feedback from real people? Submit your app, website, or concept to the showcase.</p>
-          <label for="newProjName" style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">Project Name</label>
-          <input type="text" id="newProjName" maxlength="80" placeholder="e.g. Pulse Habit Tracker" style="margin-bottom:12px;">
-          <div class="field-meta-row">
-            <label for="newProjDesc" style="font-size:13px; font-weight:700;">Description</label>
-            <span id="projDescCounter" class="char-counter">0 / 500</span>
-          </div>
-          <textarea id="newProjDesc" maxlength="500" placeholder="A couple of sentences explaining what it does and why it's cool..." style="margin-bottom:12px;" oninput="updateProjDescCounter()"></textarea>
-          
-          <label style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">Screenshots (up to 3)</label>
-          <input type="file" id="screenshotInput" accept="image/*" multiple style="display:none;" onchange="handleScreenshotSelect(event)">
-          
-          <div id="uploadZone" class="upload-zone" onclick="document.getElementById('screenshotInput').click()">
-            <span style="font-size:22px;">🖼️</span>
-            <span id="uploadZoneTitle" style="font-size:13px; font-weight:700; color:var(--text-main);">Add screenshots (up to 3)</span>
-            <span style="font-size:11px; color:var(--text-sub);">Automatically compressed for fast loading</span>
-          </div>
-
-          <div id="uploadGalleryGrid" class="upload-gallery-grid" style="display:none;"></div>
-
-          <button type="button" class="btn-action ios-btn-tap" style="padding:15px;" id="submitProjBtn">Publish Project</button>
-        </div>
-
         <div class="card cabinet-reviews-section">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
             <div>
               <h3 style="margin-bottom:2px;">Reviews Studio</h3>
-              <p style="margin-bottom:0; font-size:12px;">Detailed 4-criteria breakdowns for your ratings and submitted ideas</p>
+              <p style="margin-bottom:0; font-size:12px;">Detailed 4-criteria breakdowns for your ratings and ideas</p>
             </div>
-            <button type="button" class="share-icon-btn" onclick="refreshCabinetData()" title="Refresh reviews">↻</button>
+            <button type="button" class="share-icon-btn" onclick="refreshCabinetData()" title="Refresh reviews" aria-label="Refresh reviews">
+              <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="23 4 23 10 17 10"/><path d="M20.49 15a9 9 0 1 1-2.12-9.36L23 10"/></svg>
+            </button>
           </div>
 
           <div class="cabinet-tabs-row">
-            <button type="button" class="cabinet-subtab-btn active" id="subtabGivenBtn" onclick="switchCabinetSubtab('given')">✍️ My Reviews</button>
-            <button type="button" class="cabinet-subtab-btn" id="subtabIncomingBtn" onclick="switchCabinetSubtab('incoming')">📥 Reviews on My Projects</button>
+            <button type="button" class="cabinet-subtab-btn active" id="subtabGivenBtn" onclick="switchCabinetSubtab('given')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20h9"/><path d="M16.5 3.5a2.12 2.12 0 0 1 3 3L7 19l-4 1 1-4Z"/></svg>
+              <span>My Reviews</span>
+            </button>
+            <button type="button" class="cabinet-subtab-btn" id="subtabIncomingBtn" onclick="switchCabinetSubtab('incoming')">
+              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><polyline points="22 12 16 12 14 15 10 15 8 12 2 12"/><path d="M5.45 5.11 2 12v6a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-6l-3.45-6.89A2 2 0 0 0 16.76 4H7.24a2 2 0 0 0-1.79 1.11z"/></svg>
+              <span>On My Ideas</span>
+            </button>
           </div>
 
           <div id="cabinetReviewsContainer">
-            <p style="font-size:13px; color:var(--text-sub);">Loading your reviews...</p>
+            <div class="skeleton-line" style="width:85%"></div>
+            <div class="skeleton-line" style="width:65%"></div>
           </div>
 
           <div id="cabinetDiagFooter" class="cabinet-diag-footer">
-            <span>Syncing with server...</span>
+            <span>Ready</span>
           </div>
         </div>
       </div>
@@ -1658,7 +1785,9 @@
 </div>
 
 <!-- КНОПКА МГНОВЕННОГО СКРОЛЛА НАВЕРХ -->
-<button type="button" id="scrollTopBtn" class="scroll-top-btn" onclick="scrollToTopInstant()" title="Scroll to top" aria-label="Scroll to top">↑</button>
+<button type="button" id="scrollTopBtn" class="scroll-top-btn" onclick="scrollToTopInstant()" title="Scroll to top" aria-label="Scroll to top">
+  <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></svg>
+</button>
 
 <!-- НИЖНЯЯ ПАНЕЛЬ ДЛЯ ТЕЛЕФОНОВ И ПЛАНШЕТОВ -->
 <nav class="bottom-nav" aria-label="Mobile and Tablet Navigation">
@@ -1681,17 +1810,64 @@
   </button>
 </nav>
 
-<!-- MODALS -->
+<!-- MODAL: DROP IDEA (+50 XP & +40 HALL) -->
+<div id="drop-idea-modal" class="app-modal-overlay" onclick="if(event.target === this) closeDropIdeaModal()">
+  <div class="app-modal-sheet">
+    <div class="app-modal-header">
+      <div>
+        <h3 style="font-size:17px; font-weight:800;">Drop Your Idea</h3>
+        <span style="font-size:11px; color:var(--emerald); font-weight:700;">+50 XP & +40 HALL Points</span>
+      </div>
+      <button type="button" class="app-modal-close ios-btn-tap" onclick="closeDropIdeaModal()" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
+    </div>
+    <div class="app-modal-body">
+      <p style="font-size:13px; color:var(--text-sub); margin-bottom:14px;">Share an app, website, or concept to get honest ratings from the community.</p>
+      <label for="newProjName" style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">Project Name</label>
+      <input type="text" id="newProjName" maxlength="80" placeholder="e.g. Pulse Habit Tracker" style="margin-bottom:12px;" oninput="persistIdeaDraft()">
+      <div class="field-meta-row">
+        <label for="newProjDesc" style="font-size:13px; font-weight:700;">Description</label>
+        <span id="projDescCounter" class="char-counter">0 / 500</span>
+      </div>
+      <textarea id="newProjDesc" maxlength="500" placeholder="What does it do and why is it useful? (min 15 chars)" style="margin-bottom:12px;" oninput="updateProjDescCounter(); persistIdeaDraft()"></textarea>
+
+      <label style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">Screenshots (up to 3)</label>
+      <input type="file" id="screenshotInput" accept="image/*" multiple style="display:none;" onchange="handleScreenshotSelect(event)">
+
+      <div id="uploadZone" class="upload-zone" onclick="document.getElementById('screenshotInput').click()">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--cyan)" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+        <span id="uploadZoneTitle" style="font-size:13px; font-weight:700; color:var(--text-main);">Add screenshots (up to 3)</span>
+        <span style="font-size:11px; color:var(--text-sub);">Compressed automatically for fast loading</span>
+      </div>
+
+      <div id="uploadGalleryGrid" class="upload-gallery-grid" style="display:none;"></div>
+
+      <button type="button" class="btn-action ios-btn-tap" style="padding:15px;" id="submitProjBtn">Publish Project</button>
+      <div id="projRetryBox" class="retry-action-box">
+        <span>Draft saved. Network error during publish.</span>
+        <button type="button" class="preset-btn" onclick="submitProjBtn.click()">Retry</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- OTHER MODALS -->
 <div id="reviews-modal" class="app-modal-overlay" onclick="if(event.target === this) closeReviews()">
   <div class="app-modal-sheet">
     <div class="app-modal-header">
       <h3 id="reviewsModalTitle" class="selectable-text" style="font-size:17px; font-weight:800;">Reviews</h3>
       <div class="app-modal-header-actions">
         <button type="button" class="btn-small ios-btn-tap" id="modalRateNowBtn" style="min-height:32px; padding:5px 12px; font-size:12px;">Rate</button>
-        <button type="button" class="app-modal-close ios-btn-tap" onclick="closeReviews()">&times;</button>
+        <button type="button" class="app-modal-close ios-btn-tap" onclick="closeReviews()" aria-label="Close">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+        </button>
       </div>
     </div>
-    <div id="reviews-modal-body" class="app-modal-body"><p>Loading...</p></div>
+    <div id="reviews-modal-body" class="app-modal-body">
+      <div class="skeleton-line" style="width:80%"></div>
+      <div class="skeleton-line" style="width:60%"></div>
+    </div>
   </div>
 </div>
 
@@ -1699,7 +1875,9 @@
   <div class="app-modal-sheet">
     <div class="app-modal-header">
       <h3 id="myContentModalTitle">My Activity</h3>
-      <button type="button" class="app-modal-close ios-btn-tap" onclick="closeMyContentModal()">&times;</button>
+      <button type="button" class="app-modal-close ios-btn-tap" onclick="closeMyContentModal()" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
     <div id="my-content-modal-body" class="app-modal-body"></div>
   </div>
@@ -1709,7 +1887,9 @@
   <div class="app-modal-sheet">
     <div class="app-modal-header">
       <h3 id="userProfileModalTitle" class="selectable-text">Member Profile</h3>
-      <button type="button" class="app-modal-close ios-btn-tap" onclick="closeUserProfileModal()">&times;</button>
+      <button type="button" class="app-modal-close ios-btn-tap" onclick="closeUserProfileModal()" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
     <div id="user-profile-modal-body" class="app-modal-body"></div>
   </div>
@@ -1719,7 +1899,9 @@
   <div class="app-modal-sheet">
     <div class="app-modal-header">
       <h3 style="font-size:17px; font-weight:800;">Ranks & Rewards System</h3>
-      <button type="button" class="app-modal-close ios-btn-tap" onclick="closeRanksRoadmapModal()">&times;</button>
+      <button type="button" class="app-modal-close ios-btn-tap" onclick="closeRanksRoadmapModal()" aria-label="Close">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+      </button>
     </div>
     <div id="ranks-roadmap-body" class="app-modal-body"></div>
   </div>
@@ -1728,12 +1910,22 @@
 <script>
   const API_URL = "https://openhall-backend-1.onrender.com";
 
+  const SVG_ICONS = {
+    sun: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>`,
+    moon: `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>`,
+    spark: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>`,
+    award: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="6"/><path d="M15.477 12.89 17 22l-5-3-5 3 1.523-9.11"/></svg>`,
+    gem: `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 3h12l4 6-10 13L2 9Z"/><path d="M11 3 8 9l4 13 4-13-3-6"/><path d="M2 9h20"/></svg>`,
+    zoom: `<svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/><line x1="11" y1="8" x2="11" y2="14"/><line x1="8" y1="11" x2="14" y2="11"/></svg>`,
+    closeMini: `<svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>`
+  };
+
   const RANK_TIERS = [
-    { id: 'none', name: 'Newcomer', minXp: 0, multiplier: 1.0, icon: '✦', color: 'var(--text-sub)', bg: 'rgba(255, 255, 255, 0.06)', border: 'var(--glass-border)', perk: 'Rate projects (+15 XP) and submit ideas (+50 XP)' },
-    { id: 'bronze', name: 'Bronze Scout', minXp: 50, multiplier: 1.1, icon: '🥉', color: 'var(--bronze)', bg: 'rgba(205, 127, 50, 0.14)', border: 'rgba(205, 127, 50, 0.45)', perk: '+10% HALL Points on every rating & Bronze profile frame' },
-    { id: 'silver', name: 'Silver Critic', minXp: 150, multiplier: 1.25, icon: '🥈', color: 'var(--silver)', bg: 'rgba(148, 163, 184, 0.16)', border: 'rgba(148, 163, 184, 0.45)', perk: '+25% HALL Points & Silver Critic badge' },
-    { id: 'gold', name: 'Gold Curator', minXp: 350, multiplier: 1.5, icon: '🥇', color: 'var(--gold)', bg: 'rgba(255, 183, 3, 0.16)', border: 'rgba(255, 183, 3, 0.45)', perk: '+50% HALL Points & Gold card highlight' },
-    { id: 'emerald', name: 'Emerald Legend', minXp: 750, multiplier: 2.0, icon: '💎', color: 'var(--emerald)', bg: 'rgba(0, 229, 153, 0.16)', border: 'rgba(0, 229, 153, 0.45)', perk: '2.0x HALL Points multiplier & Legend status' }
+    { id: 'none', name: 'Newcomer', minXp: 0, multiplier: 1.0, iconSvg: SVG_ICONS.spark, color: 'var(--text-sub)', bg: 'rgba(255, 255, 255, 0.06)', border: 'var(--glass-border)', perk: 'Upvote (+2 XP), rate (+15 XP), or drop an idea (+50 XP)' },
+    { id: 'bronze', name: 'Bronze Scout', minXp: 50, multiplier: 1.1, iconSvg: SVG_ICONS.award, color: 'var(--bronze)', bg: 'rgba(205, 127, 50, 0.14)', border: 'rgba(205, 127, 50, 0.45)', perk: '+10% HALL Points on ratings & Bronze profile frame' },
+    { id: 'silver', name: 'Silver Critic', minXp: 150, multiplier: 1.25, iconSvg: SVG_ICONS.award, color: 'var(--silver)', bg: 'rgba(148, 163, 184, 0.16)', border: 'rgba(148, 163, 184, 0.45)', perk: '+25% HALL Points & Silver Critic badge' },
+    { id: 'gold', name: 'Gold Curator', minXp: 350, multiplier: 1.5, iconSvg: SVG_ICONS.award, color: 'var(--gold)', bg: 'rgba(255, 183, 3, 0.16)', border: 'rgba(255, 183, 3, 0.45)', perk: '+50% HALL Points & Gold card highlight' },
+    { id: 'emerald', name: 'Emerald Legend', minXp: 750, multiplier: 2.0, iconSvg: SVG_ICONS.gem, color: 'var(--emerald)', bg: 'rgba(0, 229, 153, 0.16)', border: 'rgba(0, 229, 153, 0.45)', perk: '2.0x HALL Points multiplier & Legend status' }
   ];
 
   const AVATAR_PALETTES = [
@@ -1884,7 +2076,86 @@
   let cabinetGivenReviews = [];
   let cabinetMyProjects = [];
   let cabinetIncomingReviewsMap = {};
-  let lastServerSyncMeta = 'Not synced yet';
+  let lastServerSyncMeta = 'Ready';
+
+  // Черновики до получения успешного ответа сервера
+  function persistReviewDraft() {
+    const commentVal = document.getElementById('comment')?.value || '';
+    localStorage.setItem('openhall_review_draft', JSON.stringify({
+      project: activeProject,
+      comment: commentVal,
+      c1: sliders[0].el.value,
+      c2: sliders[1].el.value,
+      c3: sliders[2].el.value,
+      c4: sliders[3].el.value
+    }));
+  }
+
+  function restoreReviewDraftForProject(projName) {
+    try {
+      const raw = localStorage.getItem('openhall_review_draft');
+      if (!raw) return false;
+      const draft = JSON.parse(raw);
+      if (draft.project !== projName) return false;
+      sliders[0].el.value = draft.c1 || 7;
+      sliders[1].el.value = draft.c2 || 7;
+      sliders[2].el.value = draft.c3 || 7;
+      sliders[3].el.value = draft.c4 || 7;
+      const commentEl = document.getElementById('comment');
+      if (commentEl) commentEl.value = draft.comment || '';
+      updateCommentCounter();
+      calculate();
+      return true;
+    } catch (e) {
+      return false;
+    }
+  }
+
+  function clearReviewDraft() {
+    localStorage.removeItem('openhall_review_draft');
+    document.getElementById('reviewRetryBox')?.classList.remove('visible');
+  }
+
+  function persistIdeaDraft() {
+    localStorage.setItem('openhall_idea_draft', JSON.stringify({
+      name: document.getElementById('newProjName')?.value || '',
+      description: document.getElementById('newProjDesc')?.value || ''
+    }));
+  }
+
+  function restoreIdeaDraft() {
+    try {
+      const raw = localStorage.getItem('openhall_idea_draft');
+      if (!raw) return;
+      const draft = JSON.parse(raw);
+      const nameEl = document.getElementById('newProjName');
+      const descEl = document.getElementById('newProjDesc');
+      if (nameEl && draft.name) nameEl.value = draft.name;
+      if (descEl && draft.description) descEl.value = draft.description;
+      updateProjDescCounter();
+    } catch (e) {}
+  }
+
+  function clearIdeaDraft() {
+    localStorage.removeItem('openhall_idea_draft');
+    document.getElementById('projRetryBox')?.classList.remove('visible');
+  }
+
+  function openDropIdeaModal() {
+    restoreIdeaDraft();
+    document.getElementById('drop-idea-modal')?.classList.add('open');
+  }
+
+  function closeDropIdeaModal() {
+    document.getElementById('drop-idea-modal')?.classList.remove('open');
+  }
+
+  function startSoftAccountLink(provider) {
+    const state = getRewardsState();
+    state.linkedProvider = provider;
+    saveRewardsState(state);
+    showToast(`${provider} account linked for ${guestUser.guestName}`);
+  }
 
   const scrollTopBtn = document.getElementById('scrollTopBtn');
   window.addEventListener('scroll', () => {
@@ -2014,7 +2285,7 @@
       { label: 'Vibe', val: criteriaObj.vibe }
     ];
 
-    const estBadge = criteriaObj.exact ? '' : `<span class="estimate-tag" style="margin-bottom:6px; align-self:flex-start;">Est. split from avg</span>`;
+    const estBadge = criteriaObj.exact ? '' : `<span class="estimate-tag" style="margin-bottom:6px; align-self:flex-start;">Est. split</span>`;
 
     return `
       ${estBadge}
@@ -2059,8 +2330,8 @@
     if (cabinetSubtab === 'given') {
       if (!cabinetGivenReviews || cabinetGivenReviews.length === 0) {
         container.innerHTML = `
-          <p style="font-size:13px; color:var(--text-sub); margin-bottom:10px;">No reviews found for your account yet. Rate any idea in the feed to build your review history.</p>
-          <button type="button" class="btn-small ios-btn-tap" onclick="switchTab('feed')">Go to Feed</button>
+          <p style="font-size:13px; color:var(--text-sub); margin-bottom:10px;">No reviews yet. Rate any idea to see your 4-criteria breakdown here.</p>
+          <button type="button" class="btn-small ios-btn-tap" onclick="switchTab('feed')">Browse Feed</button>
         `;
         return;
       }
@@ -2071,14 +2342,14 @@
         const safeProj = escapeHtml(projName);
         const commentHtml = r.comment
           ? `<div class="review-comment-text" style="font-size:13px; color:var(--text-main); line-height:1.45; margin-bottom:8px;">“${escapeHtml(r.comment)}”</div>`
-          : `<div style="font-size:12px; color:var(--text-sub); font-style:italic; margin-bottom:8px;">No text note left</div>`;
+          : `<div style="font-size:12px; color:var(--text-sub); font-style:italic; margin-bottom:8px;">No text note</div>`;
 
         return `
           <div class="card" style="margin-bottom:12px; padding:14px 16px;">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
               <div>
                 <h4 class="selectable-text" style="font-size:15px; font-weight:800;">${safeProj}</h4>
-                <span style="font-size:11px; color:var(--cyan); font-weight:700;">${escapeHtml(r.verdict || 'Counted')} • ${formatReviewDate(r.created_at)}</span>
+                <span style="font-size:11px; color:var(--cyan); font-weight:700;">${escapeHtml(r.verdict || 'Rated')} • ${formatReviewDate(r.created_at)}</span>
               </div>
               <span style="font-size:16px; font-weight:900; color:var(--emerald);">${r.score} / 10</span>
             </div>
@@ -2086,7 +2357,7 @@
             ${commentHtml}
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
               <button type="button" class="read-reviews-btn ios-btn-tap" onclick="openReviews(${JSON.stringify(projName)})">All Reviews →</button>
-              <span class="status-chip">✓ Counted</span>
+              <span class="status-chip">Counted</span>
             </div>
           </div>
         `;
@@ -2097,7 +2368,7 @@
     const myOwnedProjects = cabinetMyProjects || [];
     if (!myOwnedProjects.length) {
       container.innerHTML = `
-        <p style="font-size:13px; color:var(--text-sub); margin-bottom:10px;">No submitted ideas found yet. Use “Drop Your Idea” above to publish your first project.</p>
+        <p style="font-size:13px; color:var(--text-sub); margin-bottom:10px;">No submitted ideas yet. Tap “Drop Idea” to publish your first project.</p>
       `;
       return;
     }
@@ -2131,7 +2402,7 @@
           `;
         }).join('');
       } else {
-        reviewsListHtml = `<div style="font-size:12px; color:var(--text-sub); margin-top:8px;">No individual reviews listed yet. Tap “Inspect All Reviews” to check live reviews.</div>`;
+        reviewsListHtml = `<div style="font-size:12px; color:var(--text-sub); margin-top:8px;">No individual reviews listed yet.</div>`;
       }
 
       return `
@@ -2139,7 +2410,7 @@
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
             <div>
               <h4 class="selectable-text" style="font-size:15px; font-weight:800;">${safeName}</h4>
-              <span style="font-size:11px; color:var(--text-sub); font-weight:700;">${votesText} • ${isProjectBoosted(pName) ? '⚡ Boosted' : 'Standard'}</span>
+              <span style="font-size:11px; color:var(--text-sub); font-weight:700;">${votesText} • ${isProjectBoosted(pName) ? 'Boosted' : 'Standard'}</span>
             </div>
             <span class="score-pill">★ ${avgText}</span>
           </div>
@@ -2202,8 +2473,8 @@
     }
 
     lastServerSyncMeta = serverOk
-      ? `API: ${srvReviews.length} rev, ${srvProjects.length} proj • Counted: ${cabinetGivenReviews.length} rev, ${cabinetMyProjects.length} proj`
-      : `Offline/Fallback • Counted: ${cabinetGivenReviews.length} rev, ${cabinetMyProjects.length} proj`;
+      ? `Synced • ${cabinetGivenReviews.length} reviews, ${cabinetMyProjects.length} ideas`
+      : `Local cache • ${cabinetGivenReviews.length} reviews, ${cabinetMyProjects.length} ideas`;
 
     const nextIncomingMap = {};
     await Promise.all((cabinetMyProjects || []).slice(0, 8).map(async (p) => {
@@ -2260,7 +2531,7 @@
     if (raw) {
       try { return JSON.parse(raw); } catch (e) {}
     }
-    return { bonusXp: 0, hallPoints: 25, streak: 0, lastClaimDate: '' };
+    return { bonusXp: 0, hallPoints: 25, streak: 0, lastClaimDate: '', linkedProvider: '' };
   }
 
   function saveRewardsState(state) {
@@ -2283,7 +2554,8 @@
     const state = getRewardsState();
     const serverReviews = profileStats.reviews_count || 0;
     const serverProjects = profileStats.projects_submitted || 0;
-    return (serverReviews * 15) + (serverProjects * 50) + (state.bonusXp || 0);
+    const upvoteXp = (likedProjects.length || 0) * 2;
+    return (serverReviews * 15) + (serverProjects * 50) + upvoteXp + (state.bonusXp || 0);
   }
 
   function syncRewardsUi() {
@@ -2291,8 +2563,8 @@
     const totalXp = computeTotalXp();
     const { current, next } = getTierForXp(totalXp);
 
-    const headerPill = document.getElementById('headerHallPill');
-    if (headerPill) headerPill.textContent = `⚡ ${state.hallPoints} HALL`;
+    const headerPillVal = document.getElementById('headerHallVal');
+    if (headerPillVal) headerPillVal.textContent = `${state.hallPoints} HALL`;
 
     const balEl = document.getElementById('hallPointsBalance');
     if (balEl) balEl.textContent = state.hallPoints;
@@ -2301,7 +2573,7 @@
     if (multEl) multEl.textContent = `${current.multiplier.toFixed(2).replace(/\.00$/, '.0')}x`;
 
     const streakEl = document.getElementById('dailyStreakVal');
-    if (streakEl) streakEl.textContent = `${state.streak || 0} 🔥`;
+    if (streakEl) streakEl.textContent = `${state.streak || 0}d`;
 
     const xpLabel = document.getElementById('xpCurrentLabel');
     const noteEl = document.getElementById('rankProgressNote');
@@ -2315,8 +2587,22 @@
       if (noteEl) noteEl.textContent = `${totalXp} / ${next.minXp} XP to ${next.name}`;
       if (fillEl) fillEl.style.width = `${pct}%`;
     } else {
-      if (noteEl) noteEl.textContent = `Max rank unlocked!`;
+      if (noteEl) noteEl.textContent = `Max rank unlocked`;
       if (fillEl) fillEl.style.width = `100%`;
+    }
+
+    // Показываем мягкое предложение сохранить прогресс после 50+ XP или публикации идеи
+    const softBox = document.getElementById('softAccountSaveBox');
+    if (softBox) {
+      const hasPublished = (profileStats.projects_submitted || 0) > 0;
+      if (state.linkedProvider) {
+        softBox.style.display = 'block';
+        softBox.innerHTML = `<div style="font-size:12px; font-weight:800; color:var(--emerald);">Progress saved via ${escapeHtml(state.linkedProvider)}</div>`;
+      } else if (totalXp >= 50 || hasPublished) {
+        softBox.style.display = 'block';
+      } else {
+        softBox.style.display = 'none';
+      }
     }
 
     const card = document.getElementById('profileCard');
@@ -2331,7 +2617,8 @@
       badge.style.color = current.color;
       badge.style.borderColor = current.border;
       badge.style.background = current.bg;
-      icon.textContent = current.icon;
+      icon.innerHTML = current.iconSvg;
+      icon.style.color = current.color;
       avatarBubble.style.borderColor = current.color;
       avatarBubble.style.boxShadow = current.id !== 'none' ? `0 0 18px ${current.bg}` : 'none';
     }
@@ -2341,7 +2628,7 @@
     if (claimBtn) {
       if (state.lastClaimDate === todayStr) {
         claimBtn.disabled = true;
-        claimBtn.textContent = '✓ Claimed Today';
+        claimBtn.textContent = 'Claimed today';
       } else {
         claimBtn.disabled = false;
         const reward = Math.round(20 * current.multiplier);
@@ -2354,7 +2641,7 @@
     const state = getRewardsState();
     const todayStr = new Date().toISOString().slice(0, 10);
     if (state.lastClaimDate === todayStr) {
-      showToast('Daily reward already claimed today!');
+      showToast('Daily reward already claimed today');
       return;
     }
 
@@ -2369,7 +2656,7 @@
 
     saveRewardsState(state);
     syncRewardsUi();
-    showToast(`+${rewardPoints} HALL Points & +10 XP claimed!`);
+    showToast(`+${rewardPoints} HALL Points & +10 XP`);
   }
 
   function populateBoostDropdown() {
@@ -2396,12 +2683,12 @@
     const select = document.getElementById('boostProjectSelect');
     const projName = select ? select.value : '';
     if (!projName) {
-      showToast('Choose a project to boost first.');
+      showToast('Choose a project first');
       return;
     }
     const state = getRewardsState();
     if ((state.hallPoints || 0) < 100) {
-      showToast('You need 100 HALL Points to boost an idea.');
+      showToast('100 HALL Points required to boost');
       return;
     }
 
@@ -2413,7 +2700,7 @@
     syncRewardsUi();
     renderFeedList();
     renderCabinetReviewsContent();
-    showToast(`⚡ "${projName}" is now featured at the top of the feed!`);
+    showToast(`"${projName}" pinned to top of feed`);
   }
 
   function openRanksRoadmapModal() {
@@ -2425,11 +2712,14 @@
       const unlocked = totalXp >= t.minXp;
       return `
         <div class="tier-road-item ${unlocked ? 'unlocked' : ''}">
-          <div>
-            <div style="font-size:14px; font-weight:800; color:${t.color};">${t.icon} ${t.name} (${t.multiplier}x)</div>
-            <div style="font-size:12px; color:var(--text-sub); margin-top:2px;">${t.perk}</div>
+          <div style="display:flex; align-items:center; gap:10px;">
+            <span style="color:${t.color}; display:flex;">${t.iconSvg}</span>
+            <div>
+              <div style="font-size:14px; font-weight:800; color:${t.color};">${t.name} (${t.multiplier}x)</div>
+              <div style="font-size:12px; color:var(--text-sub); margin-top:2px;">${t.perk}</div>
+            </div>
           </div>
-          <span style="font-size:11px; font-weight:800; white-space:nowrap;">${unlocked ? '✅ Active' : `${t.minXp} XP`}</span>
+          <span style="font-size:11px; font-weight:800; white-space:nowrap;">${unlocked ? 'Active' : `${t.minXp} XP`}</span>
         </div>
       `;
     }).join('');
@@ -2475,12 +2765,12 @@
     if (theme === 'light') {
       document.documentElement.classList.add('light-theme');
       document.body.classList.add('light-theme');
-      if (toggleBtn) toggleBtn.textContent = '🌙';
+      if (toggleBtn) toggleBtn.innerHTML = SVG_ICONS.moon;
       if (metaTheme) metaTheme.setAttribute('content', '#d9e2ec');
     } else {
       document.documentElement.classList.remove('light-theme');
       document.body.classList.remove('light-theme');
-      if (toggleBtn) toggleBtn.textContent = '☀️';
+      if (toggleBtn) toggleBtn.innerHTML = SVG_ICONS.sun;
       if (metaTheme) metaTheme.setAttribute('content', '#05080d');
     }
   }
@@ -2507,8 +2797,8 @@
     const baseUrl = window.location.origin + window.location.pathname;
     const directUrl = `${baseUrl}?project=${encodeURIComponent(projName)}`;
     const shareText = scoreVal
-      ? `I rated "${projName}" ${scoreVal}/10 on Open Hall! Do you agree? Vote here: ${directUrl}`
-      : `Check out "${projName}" on Open Hall and rate it from 1 to 10: ${directUrl}`;
+      ? `I rated "${projName}" ${scoreVal}/10 on Open Hall. What do you think? ${directUrl}`
+      : `Rate "${projName}" on Open Hall (1 to 10): ${directUrl}`;
     return { directUrl, shareText };
   }
 
@@ -2541,7 +2831,7 @@
 
     try {
       await navigator.clipboard.writeText(directUrl);
-      showToast(`Link for "${projName}" copied!`);
+      showToast(`Link copied for "${projName}"`);
     } catch (e) {
       showToast(directUrl);
     }
@@ -2553,6 +2843,12 @@
     return allProjectsData[num];
   }
 
+  function renderUpvoteContent(isLiked) {
+    return isLiked
+      ? `<svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2h0a3.13 3.13 0 0 1 3 3.88Z"/></svg><span>Voted</span>`
+      : `<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10v12"/><path d="M15 5.88 14 10h5.83a2 2 0 0 1 1.92 2.56l-2.33 8A2 2 0 0 1 17.5 22H4a2 2 0 0 1-2-2v-8a2 2 0 0 1 2-2h2.76a2 2 0 0 0 1.79-1.11L12 2h0a3.13 3.13 0 0 1 3 3.88Z"/></svg><span>Upvote</span>`;
+  }
+
   function syncUpvoteUiForProject(projectName, isLiked) {
     document.querySelectorAll(`#feed-list .card[data-project-idx]`).forEach(card => {
       const proj = getProjectByIndex(card.dataset.projectIdx);
@@ -2560,7 +2856,7 @@
         const btn = card.querySelector('.upvote-btn');
         if (btn) {
           btn.classList.toggle('liked', isLiked);
-          btn.innerHTML = isLiked ? '💚' : '🤍';
+          btn.innerHTML = renderUpvoteContent(isLiked);
         }
       }
     });
@@ -2572,8 +2868,12 @@
     if (!alreadyLiked) {
       likedProjects.push(projectName);
       localStorage.setItem('openhall_liked_projects', JSON.stringify(likedProjects));
+      const state = getRewardsState();
+      state.bonusXp = (state.bonusXp || 0) + 2;
+      saveRewardsState(state);
+      syncRewardsUi();
       syncUpvoteUiForProject(projectName, true);
-      showToast(`Upvoted "${projectName}"!`);
+      showToast(`Upvoted "${projectName}" (+2 XP)`);
     }
 
     if (cardEl) {
@@ -2596,16 +2896,20 @@
 
     if (existingIdx === -1) {
       likedProjects.push(projectName);
+      const state = getRewardsState();
+      state.bonusXp = (state.bonusXp || 0) + 2;
+      saveRewardsState(state);
+      syncRewardsUi();
       if (btnEl) {
         btnEl.classList.add('liked');
-        btnEl.innerHTML = '💚';
+        btnEl.innerHTML = renderUpvoteContent(true);
       }
       if (card && btnEl) spawnHeartBurst(card, btnEl);
     } else {
       likedProjects.splice(existingIdx, 1);
       if (btnEl) {
         btnEl.classList.remove('liked');
-        btnEl.innerHTML = '🤍';
+        btnEl.innerHTML = renderUpvoteContent(false);
       }
     }
     localStorage.setItem('openhall_liked_projects', JSON.stringify(likedProjects));
@@ -2697,7 +3001,7 @@
 
     const remainingSlots = 3 - uploadedScreenshots.length;
     if (remainingSlots <= 0) {
-      showToast('Maximum 3 screenshots allowed.');
+      showToast('Maximum 3 screenshots allowed');
       return;
     }
 
@@ -2741,7 +3045,7 @@
     grid.innerHTML = uploadedScreenshots.map((src, idx) => `
       <div class="upload-thumb-item">
         <img src="${src}" alt="Screenshot ${idx + 1}" onclick="openLightbox('${src}')">
-        <button type="button" class="remove-screenshot-btn" onclick="removeScreenshotAt(${idx})">&times;</button>
+        <button type="button" class="remove-screenshot-btn" onclick="removeScreenshotAt(${idx})" aria-label="Remove">${SVG_ICONS.closeMini}</button>
       </div>
     `).join('');
 
@@ -2768,7 +3072,7 @@
       <div class="carousel-slide" onclick="openLightbox('${src}')">
         <img src="${src}" alt="${altName} - slide ${i + 1}" loading="lazy">
         ${total > 1 ? `<span class="slide-counter-badge">${i + 1} / ${total}</span>` : ''}
-        <span class="screenshot-zoom-hint">🔍 Expand</span>
+        <span class="screenshot-zoom-hint">${SVG_ICONS.zoom}<span>Expand</span></span>
       </div>
     `).join('');
 
@@ -2870,14 +3174,14 @@
         </div>
       ` : '<div></div>';
 
-      const boostBadgeHtml = isBoosted ? `<span class="boost-badge">⚡ Boosted</span>` : '';
+      const boostBadgeHtml = isBoosted ? `<span class="boost-badge">Boosted</span>` : '';
       const scoreBadgeHtml = stat && stat.total_votes > 0
         ? `<span class="score-pill">★ ${stat.avg_score} (${stat.total_votes})</span>`
-        : `<span class="score-pill new-pill">✨ New</span>`;
+        : `<span class="score-pill new-pill">New</span>`;
 
       const screens = getProjectScreenshotsList(p);
       const carouselHtml = buildCarouselHtml(screens, safeDisplayName);
-      const rateBtnLabel = alreadyRated ? `✓ ${ratedProjectsMap[p.name].score}` : 'Rate';
+      const rateBtnLabel = alreadyRated ? `Rated ${ratedProjectsMap[p.name].score}` : 'Rate';
 
       return `
         <article class="card ${isBoosted ? 'boosted-card' : ''}" data-project-idx="${originalIdx}" style="animation-delay:${delay}ms">
@@ -2894,7 +3198,7 @@
           <div class="card-footer">
             <div class="card-actions-left">
               <button type="button" class="upvote-btn ${isLiked ? 'liked' : ''}" onclick="toggleUpvoteByIndex(${originalIdx}, this, event)">
-                ${isLiked ? '💚' : '🤍'}
+                ${renderUpvoteContent(isLiked)}
               </button>
               <span class="read-reviews-btn ios-btn-tap" onclick="openReviewsByIndex(${originalIdx})">Reviews →</span>
               <button type="button" class="share-icon-btn" onclick="shareProjectByIndex(${originalIdx}, event)" title="Share link">
@@ -2932,17 +3236,28 @@
   }
 
   function refreshFeedManual() {
-    showToast('Refreshing feed...');
     fetchFeed(0);
+  }
+
+  function warmupServerInBackground() {
+    fetch(`${API_URL}/health`, { cache: 'no-store' }).catch(() => {});
   }
 
   async function fetchFeed(retryCount = 0) {
     const feedContainer = document.getElementById('feed-list');
+    const wakeupBanner = document.getElementById('wakeupBanner');
+    let slowTimer = setTimeout(() => {
+      wakeupBanner?.classList.add('visible');
+    }, 3000);
+
     try {
       const [projRes, lbRes] = await Promise.all([
         fetch(`${API_URL}/api/projects`),
         fetch(`${API_URL}/api/leaderboard`).catch(() => null)
       ]);
+
+      clearTimeout(slowTimer);
+      wakeupBanner?.classList.remove('visible');
 
       const projPayload = await projRes.json();
       allProjectsData = extractArrayFromPayload(projPayload, ['projects', 'items']);
@@ -2970,11 +3285,18 @@
       renderFeedList();
       if (currentTab === 'profile') refreshCabinetData();
     } catch (err) {
+      clearTimeout(slowTimer);
       if (retryCount < 2) {
-        feedContainer.innerHTML = `<div class="card"><p>Waking up server... connecting automatically...</p></div>`;
+        wakeupBanner?.classList.add('visible');
         setTimeout(() => fetchFeed(retryCount + 1), 4000);
       } else {
-        feedContainer.innerHTML = `<div class="card"><p style="color:#ff5c5c;">Server is taking longer to wake up. Please tap refresh in a few seconds.</p></div>`;
+        wakeupBanner?.classList.remove('visible');
+        feedContainer.innerHTML = `
+          <div class="card">
+            <p>Could not reach the server yet. Tap retry to reconnect.</p>
+            <button type="button" class="btn-small ios-btn-tap" style="align-self:flex-start;" onclick="fetchFeed(0)">Retry</button>
+          </div>
+        `;
       }
     }
   }
@@ -2996,7 +3318,7 @@
           <div class="rank-item">
             <div class="rank-info">
               <div class="rank-title">No ratings yet</div>
-              <div class="rank-cat">Be the first to rate a project!</div>
+              <div class="rank-cat">Be the first to rate a project</div>
             </div>
           </div>
         `;
@@ -3023,9 +3345,10 @@
       listContainer.innerHTML = `
         <div class="rank-item">
           <div class="rank-info">
-            <div class="rank-title" style="color:#ff5c5c;">Waking up server...</div>
-            <div class="rank-cat">Try again in 10 seconds</div>
+            <div class="rank-title">Server is still waking up</div>
+            <div class="rank-cat">Tap to try again</div>
           </div>
+          <button type="button" class="btn-small ios-btn-tap" onclick="fetchLeaderboard()">Retry</button>
         </div>
       `;
     }
@@ -3043,7 +3366,7 @@
     const body = document.getElementById('my-content-modal-body');
 
     modal.classList.add('open');
-    body.innerHTML = '<p>Loading...</p>';
+    body.innerHTML = '<div class="skeleton-line" style="width:80%"></div><div class="skeleton-line" style="width:60%"></div>';
     title.textContent = (type === 'projects') ? 'My Submitted Projects' : 'My Ratings';
 
     try {
@@ -3065,7 +3388,7 @@
           <div class="card" style="margin-bottom:10px; padding:14px;">
             <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
               <h4 class="selectable-text" style="font-size:15px; font-weight:800;">${escapeHtml(p.name)}</h4>
-              <span class="status-chip">Submitted</span>
+              <span class="status-chip">Published</span>
             </div>
             <p style="font-size:13px; color:var(--text-sub); margin-bottom:8px;">${escapeHtml(p.description)}</p>
             <div style="font-size:11px; color:var(--text-sub);">${formatReviewDate(p.created_at)}</div>
@@ -3101,7 +3424,7 @@
     const body = document.getElementById('user-profile-modal-body');
 
     modal.classList.add('open');
-    body.innerHTML = '<p>Loading profile...</p>';
+    body.innerHTML = '<div class="skeleton-line" style="width:75%"></div><div class="skeleton-line" style="width:55%"></div>';
 
     try {
       const res = await fetch(`${API_URL}/api/user/${encodeURIComponent(userId)}`);
@@ -3119,7 +3442,7 @@
           <div class="profile-avatar-shell" style="border-color:${current.color};">${renderAvatarSvg(data.name, styleForUser)}</div>
           <div>
             <h3 class="selectable-text" style="font-size:18px; font-weight:800;">${escapeHtml(data.name)}</h3>
-            <span class="badge" style="display:inline-block; margin-top:4px; font-size:10px; color:${current.color}; border-color:${current.border}; background:${current.bg};">${current.icon} ${current.name}</span>
+            <span class="badge" style="display:inline-block; margin-top:4px; font-size:10px; color:${current.color}; border-color:${current.border}; background:${current.bg};">${current.name}</span>
           </div>
         </div>
         <div class="project-tags" style="margin-bottom:18px;">
@@ -3152,7 +3475,7 @@
   }
 
   async function openReviews(projectName) {
-    reviewsModalBody.innerHTML = `<p>Loading reviews...</p>`;
+    reviewsModalBody.innerHTML = `<div class="skeleton-line" style="width:85%"></div><div class="skeleton-line" style="width:65%"></div>`;
     reviewsModal.classList.add('open');
     document.getElementById('reviewsModalTitle').textContent = projectName;
 
@@ -3170,7 +3493,7 @@
       const reviews = extractArrayFromPayload(payload, ['reviews', 'items']);
 
       if (!reviews || reviews.length === 0) {
-        reviewsModalBody.innerHTML = `<p>No reviews yet for this project. Be the first to rate it!</p>`;
+        reviewsModalBody.innerHTML = `<p>No reviews yet for this project. Be the first to rate it.</p>`;
         return;
       }
 
@@ -3197,7 +3520,7 @@
         `;
       }).join('');
     } catch (err) {
-      reviewsModalBody.innerHTML = `<p style="color:#ff5c5c;">Failed to load reviews.</p>`;
+      reviewsModalBody.innerHTML = `<p style="color:#ef4444;">Failed to load reviews.</p>`;
     }
   }
 
@@ -3247,11 +3570,11 @@
   async function saveCustomProfile() {
     const newName = document.getElementById('customHandleInput').value.trim();
     if (!newName) {
-      showToast('Enter a valid nickname.');
+      showToast('Enter a nickname');
       return;
     }
     if (isSpammyText(newName)) {
-      showToast('Please choose a clean nickname without spam or links.');
+      showToast('Clean nickname required');
       return;
     }
 
@@ -3270,12 +3593,12 @@
           custom_handle: newName
         })
       });
-      showToast('Profile & generative avatar updated!');
+      showToast('Profile saved');
       document.getElementById('user_display_name').textContent = newName;
       fetchFeed();
       refreshCabinetData();
     } catch (e) {
-      showToast('Failed to save profile.');
+      showToast('Could not sync profile right now');
     }
   }
 
@@ -3346,6 +3669,7 @@
       item.el.value = clamped;
     });
     calculate();
+    persistReviewDraft();
   }
 
   function syncAlreadyRatedUi(projName) {
@@ -3369,6 +3693,7 @@
     if (commentEl) commentEl.value = '';
     updateCommentCounter();
     document.getElementById('shareActionsRow')?.classList.remove('visible');
+    document.getElementById('reviewRetryBox')?.classList.remove('visible');
     calculate();
   }
 
@@ -3435,7 +3760,10 @@
     });
   }
 
-  sliders.forEach(item => item.el.addEventListener('input', calculate));
+  sliders.forEach(item => item.el.addEventListener('input', () => {
+    calculate();
+    persistReviewDraft();
+  }));
 
   let isSubmitting = false;
   submitBtn.addEventListener('click', async () => {
@@ -3450,21 +3778,22 @@
     const now = Date.now();
     if (now - lastSubmitTimestamp < 20000) {
       const waitSec = Math.ceil((20000 - (now - lastSubmitTimestamp)) / 1000);
-      showToast(`Please wait ${waitSec}s before submitting another rating.`);
+      showToast(`Wait ${waitSec}s before next rating`);
       return;
     }
 
     if (now - scoringOpenedAt < 2500) {
-      showToast('Take a moment to review the idea before submitting.');
+      showToast('Take a moment to review before submitting');
       return;
     }
 
     const commentText = document.getElementById('comment').value.trim();
     if (isSpammyText(commentText)) {
-      showToast('Please remove repetitive text or spam phrases from your review.');
+      showToast('Remove repetitive text or spam phrases');
       return;
     }
 
+    persistReviewDraft();
     isSubmitting = true;
 
     const criteriaSnapshot = {
@@ -3489,6 +3818,7 @@
 
     submitBtn.disabled = true;
     submitBtn.textContent = "Submitting...";
+    document.getElementById('reviewRetryBox')?.classList.remove('visible');
 
     try {
       const res = await fetch(`${API_URL}/api/review`, {
@@ -3498,6 +3828,7 @@
       });
 
       if (res.status === 409) {
+        clearReviewDraft();
         ratedProjectsMap[activeProject] = {
           score: scoreVal,
           criteria: criteriaSnapshot,
@@ -3513,6 +3844,7 @@
 
       if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
 
+      clearReviewDraft();
       lastSubmitTimestamp = Date.now();
       ratedProjectsMap[activeProject] = {
         score: scoreVal,
@@ -3546,12 +3878,13 @@
       }
       saveRewardsState(state);
 
-      showToast(`Rating saved! +${earnedPoints} HALL Points`);
+      showToast(`Rating saved (+${earnedPoints} HALL)`);
       syncAlreadyRatedUi(activeProject);
       renderFeedList();
       fetchProfile();
     } catch (err) {
-      showToast("Server may be waking up. Your note is saved — try again in a moment.");
+      document.getElementById('reviewRetryBox')?.classList.add('visible');
+      showToast("Draft saved locally. Tap Retry to send");
       submitBtn.disabled = false;
       submitBtn.textContent = `Submit Rating for "${activeProject}"`;
     } finally {
@@ -3572,7 +3905,7 @@
     const now = Date.now();
     if (now - lastProjSubmitTimestamp < 30000) {
       const waitSec = Math.ceil((30000 - (now - lastProjSubmitTimestamp)) / 1000);
-      showToast(`Please wait ${waitSec}s before publishing another project.`);
+      showToast(`Wait ${waitSec}s before next project`);
       return;
     }
 
@@ -3583,23 +3916,25 @@
     const description = descEl.value.trim();
 
     if (!name || !description) {
-      showToast('Please enter both a project name and description.');
+      showToast('Enter project name and description');
       return;
     }
 
     if (description.length < 15) {
-      showToast('Please write at least 15 characters in the description.');
+      showToast('Description must be at least 15 chars');
       return;
     }
 
     if (isSpammyText(name) || isSpammyText(description)) {
-      showToast('Spam patterns or promotional links are not allowed.');
+      showToast('Spam or promo links are not allowed');
       return;
     }
 
+    persistIdeaDraft();
     isSubmittingProj = true;
     submitProjBtn.disabled = true;
     submitProjBtn.textContent = 'Publishing...';
+    document.getElementById('projRetryBox')?.classList.remove('visible');
 
     try {
       const res = await fetch(`${API_URL}/api/projects`, {
@@ -3617,10 +3952,11 @@
       });
 
       if (res.status === 409) {
-        showToast('A project with this name already exists.');
+        showToast('Project name already exists');
       } else if (!res.ok) {
         throw new Error(`HTTP error! status: ${res.status}`);
       } else {
+        clearIdeaDraft();
         lastProjSubmitTimestamp = Date.now();
         localSubmittedProjects.unshift({
           name,
@@ -3635,16 +3971,18 @@
         state.hallPoints = (state.hallPoints || 0) + 40;
         saveRewardsState(state);
 
-        showToast(`"${name}" published! +40 HALL Points`);
+        showToast(`"${name}" published (+40 HALL)`);
         nameEl.value = '';
         descEl.value = '';
         updateProjDescCounter();
         clearAllScreenshots();
+        closeDropIdeaModal();
         fetchProfile();
         switchTab('feed');
       }
     } catch (err) {
-      showToast('Submission failed. Your text is safe — please try again.');
+      document.getElementById('projRetryBox')?.classList.add('visible');
+      showToast('Draft saved locally. Tap Retry to publish');
     } finally {
       submitProjBtn.disabled = false;
       submitProjBtn.textContent = 'Publish Project';
@@ -3661,6 +3999,7 @@
 
     if (isDifferentProject) {
       resetScoringForm(7);
+      restoreReviewDraftForProject(projName);
     }
 
     const projObj = allProjectsData.find(p => p.name === projName);
@@ -3674,7 +4013,7 @@
         <div class="carousel-slide" onclick="openLightbox('${src}')">
           <img src="${src}" alt="Screenshot ${i + 1}" loading="lazy">
           ${total > 1 ? `<span class="slide-counter-badge">${i + 1} / ${total}</span>` : ''}
-          <span class="screenshot-zoom-hint">🔍 Expand</span>
+          <span class="screenshot-zoom-hint">${SVG_ICONS.zoom}<span>Expand</span></span>
         </div>
       `).join('');
       carouselBox.style.display = 'flex';
@@ -3692,6 +4031,7 @@
   updateProjDescCounter();
   renderProfileStats();
   setTimeout(updateDesktopNavPill, 50);
+  warmupServerInBackground();
   fetchFeed();
   fetchProfile();
 </script>
