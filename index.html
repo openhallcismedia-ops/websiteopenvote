@@ -417,6 +417,12 @@
       justify-content: center;
     }
 
+    .btn-small.rated-badge-btn {
+      background: rgba(0, 229, 153, 0.14);
+      border-color: rgba(0, 229, 153, 0.42);
+      color: var(--emerald);
+    }
+
     .btn-small:disabled {
       opacity: 0.48;
       cursor: not-allowed;
@@ -427,6 +433,12 @@
       background: linear-gradient(180deg, #059669 0%, #047857 100%);
       border: 1px solid rgba(255, 255, 255, 0.4);
       color: #ffffff;
+    }
+
+    body.light-theme .btn-small.rated-badge-btn {
+      background: rgba(5, 150, 105, 0.15);
+      border-color: rgba(5, 150, 105, 0.35);
+      color: #047857;
     }
 
     .read-reviews-btn {
@@ -583,8 +595,29 @@
       overflow: hidden;
     }
 
+    .btn-action:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+    }
+
     body:not(.light-theme) .btn-action {
       color: #051018;
+    }
+
+    .already-rated-banner {
+      display: none;
+      margin-bottom: 12px;
+      padding: 10px 14px;
+      border-radius: 14px;
+      background: rgba(0, 229, 153, 0.1);
+      border: 1px solid rgba(0, 229, 153, 0.32);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--emerald);
+    }
+
+    .already-rated-banner.visible {
+      display: block;
     }
 
     .tab-view {
@@ -2018,7 +2051,7 @@
     <div class="page-header">
       <div>
         <h1 id="t_score_title" class="selectable-text">Rate Project</h1>
-        <p class="subtitle">Score across 4 simple criteria from 1 to 10 — earn +15 XP & HALL Points</p>
+        <p class="subtitle">1 authentic rating per project (+15 XP & HALL Points on first vote)</p>
       </div>
     </div>
 
@@ -2094,6 +2127,7 @@
           <textarea id="comment" maxlength="280" placeholder="What stands out, and what could be improved?" oninput="updateCommentCounter()"></textarea>
         </div>
 
+        <div id="alreadyRatedBanner" class="already-rated-banner"></div>
         <button type="button" class="btn-action ios-btn-tap" id="submitBtn">Submit Rating</button>
         <div id="shareActionsRow" class="share-actions-row">
           <button type="button" class="share-copy-btn ios-btn-tap" id="shareBtn">
@@ -2114,7 +2148,7 @@
     <div class="page-header">
       <div>
         <h1>Leaderboard</h1>
-        <p class="subtitle">Highest-rated projects voted by the community</p>
+        <p class="subtitle">Confidence-weighted community ratings (prevents 1-vote manipulation)</p>
       </div>
     </div>
     <div id="leaderboard-list"><div class="card"><p>Loading leaderboard...</p></div></div>
@@ -2131,7 +2165,6 @@
 
     <div class="profile-layout">
       <div>
-        <!-- КАРТОЧКА ПРОФИЛЯ С ГЕНЕРАТИВНЫМ АВАТАРОМ -->
         <div class="card tier-none" id="profileCard">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px;">
             <div style="display:flex; align-items:center; gap:14px;">
@@ -2160,13 +2193,12 @@
           </div>
         </div>
 
-        <!-- КОШЕЛЁК ВОЗНАГРАЖДЕНИЙ И DAILY CHECK-IN -->
         <div class="card">
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
             <h3 style="margin-bottom:0;">Rewards & Perks</h3>
             <button type="button" class="tag ios-btn-tap" onclick="openRanksRoadmapModal()" style="min-height:30px; font-size:11px;">All Ranks →</button>
           </div>
-          <p style="margin-bottom:4px; font-size:13px;">Earn HALL Points for rating projects and claim your daily check-in bonus.</p>
+          <p style="margin-bottom:4px; font-size:13px;">Earn HALL Points on first-time ratings and claim your daily check-in bonus.</p>
 
           <div class="rewards-wallet-grid">
             <div class="reward-metric-box">
@@ -2199,7 +2231,6 @@
           </div>
         </div>
 
-        <!-- НАСТРОЙКИ ИМЕНИ И ГЕНЕРАТИВНОГО АВАТАРА -->
         <div class="card">
           <h3 style="margin-bottom:6px;">Generative Avatar & Name</h3>
           <p style="margin-bottom:12px; font-size:13px;">Your avatar is uniquely generated from your nickname. Pick a visual style:</p>
@@ -2228,7 +2259,6 @@
       </div>
 
       <div>
-        <!-- ФОРМА ПУБЛИКАЦИИ ПРОЕКТА -->
         <div class="card" style="margin-bottom:16px;">
           <h3>Drop Your Idea (+50 XP & +40 HALL)</h3>
           <p>Want honest ratings and feedback from real people? Submit your app, website, or concept to the showcase.</p>
@@ -2254,7 +2284,6 @@
           <button type="button" class="btn-action ios-btn-tap" style="padding:15px;" id="submitProjBtn">Publish Project</button>
         </div>
 
-        <!-- ЛИЧНЫЙ КАБИНЕТ: МОИ РЕЦЕНЗИИ И РЕЦЕНЗИИ НА МОИ ПРОЕКТЫ -->
         <div class="card cabinet-reviews-section">
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
             <div>
@@ -2490,6 +2519,10 @@
   let localCriteriaMap = JSON.parse(localStorage.getItem('openhall_local_criteria_map') || '{}');
   let localGivenReviews = JSON.parse(localStorage.getItem('openhall_local_given_reviews') || '[]');
   let localSubmittedProjects = JSON.parse(localStorage.getItem('openhall_local_submitted_projects') || '[]');
+  let ratedProjectsMap = JSON.parse(localStorage.getItem('openhall_rated_projects_map') || '{}');
+  let lastSubmitTimestamp = 0;
+  let lastProjSubmitTimestamp = 0;
+  let scoringOpenedAt = Date.now();
   let currentTheme = localStorage.getItem('openhall_theme') || 'dark';
   let currentTab = 'feed';
   let activeProject = 'Open Hall';
@@ -2503,6 +2536,31 @@
   let cabinetMyProjects = [];
   let cabinetIncomingReviewsMap = {};
   let lastServerSyncMeta = 'Not synced yet';
+
+  // Анти-спам проверка текста: отсекает повторяющиеся символы, мусор и спам-ссылки
+  function isSpammyText(text) {
+    const clean = String(text || '').trim();
+    if (!clean) return false;
+    if (/(.)\1{6,}/i.test(clean)) return true;
+    const words = clean.split(/\s+/).filter(Boolean);
+    if (words.length >= 4) {
+      const uniqueWords = new Set(words.map(w => w.toLowerCase()));
+      if (uniqueWords.size === 1) return true;
+    }
+    if (/(free\s*(crypto|money|tokens|airdrop)|dm\s+me|whatsapp\s+group|t\.me\/)/i.test(clean)) {
+      return true;
+    }
+    return false;
+  }
+
+  function computeBayesianScore(avgScore, votesCount) {
+    const v = Number(votesCount) || 0;
+    const R = Number(avgScore) || 0;
+    if (v <= 0) return 0;
+    const m = 4; // порог доверия
+    const C = 7.0; // базовое среднее
+    return (v / (v + m)) * R + (m / (v + m)) * C;
+  }
 
   function extractArrayFromPayload(payload, preferredKeys = []) {
     if (Array.isArray(payload)) return payload;
@@ -2523,7 +2581,7 @@
     const merged = [...(serverList || [])];
     (localList || []).forEach(loc => {
       const exists = merged.some(srv =>
-        (srv.project || '') === (loc.project || '') &&
+        (srv.project || srv.project_name || '') === (loc.project || loc.project_name || '') &&
         Number(srv.score) === Number(loc.score) &&
         (srv.comment || '').trim() === (loc.comment || '').trim()
       );
@@ -2671,7 +2729,7 @@
             ${commentHtml}
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
               <button type="button" class="read-reviews-btn ios-btn-tap" onclick="openReviews(${JSON.stringify(projName)})">All Reviews →</button>
-              <button type="button" class="tag ios-btn-tap" style="min-height:32px;" onclick="startScoring(${JSON.stringify(projName)})">Update Rating</button>
+              <button type="button" class="tag ios-btn-tap" style="min-height:32px;" onclick="startScoring(${JSON.stringify(projName)})">Inspect / Edit</button>
             </div>
           </div>
         `;
@@ -2769,9 +2827,24 @@
     cabinetGivenReviews = mergeUniqueReviews(srvReviews, localGivenReviews);
     cabinetMyProjects = mergeUniqueProjects(srvProjects, localSubmittedProjects);
 
+    // Синхронизируем карту уже оценённых проектов с тем, что вернул сервер
+    cabinetGivenReviews.forEach(r => {
+      const pName = r.project || r.project_name;
+      if (pName && !ratedProjectsMap[pName]) {
+        ratedProjectsMap[pName] = {
+          score: r.score,
+          criteria: r.criteria || null,
+          comment: r.comment || '',
+          ts: Date.now()
+        };
+      }
+    });
+    localStorage.setItem('openhall_rated_projects_map', JSON.stringify(ratedProjectsMap));
+
     profileStats.reviews_count = cabinetGivenReviews.length;
     profileStats.projects_submitted = cabinetMyProjects.length;
     renderProfileStats();
+    renderFeedList();
 
     lastServerSyncMeta = serverOk
       ? `API: ${srvReviews.length} rev, ${srvProjects.length} proj • Total: ${cabinetGivenReviews.length}/${cabinetMyProjects.length}`
@@ -3402,9 +3475,11 @@
 
     if (sortMode === 'top_score') {
       indexedProjects.sort((a, b) => {
-        const sa = scoresMap[a.proj.name]?.avg_score || 0;
-        const sb = scoresMap[b.proj.name]?.avg_score || 0;
-        return sb - sa;
+        const sa = scoresMap[a.proj.name];
+        const sb = scoresMap[b.proj.name];
+        const wa = computeBayesianScore(sa?.avg_score || 0, sa?.total_votes || 0);
+        const wb = computeBayesianScore(sb?.avg_score || 0, sb?.total_votes || 0);
+        return wb - wa;
       });
     } else if (sortMode === 'most_votes') {
       indexedProjects.sort((a, b) => {
@@ -3434,6 +3509,7 @@
       const safeDisplayName = escapeHtml(p.name);
       const isLiked = likedProjects.includes(p.name);
       const isBoosted = isProjectBoosted(p.name);
+      const alreadyRated = Boolean(ratedProjectsMap[p.name]);
       const delay = Math.min(renderIdx * 50, 350);
       const stat = scoresMap[p.name];
       const authorLabel = p.author_name || 'Creator';
@@ -3453,6 +3529,7 @@
 
       const screens = getProjectScreenshotsList(p);
       const carouselHtml = buildCarouselHtml(screens, safeDisplayName);
+      const rateBtnLabel = alreadyRated ? `✓ ${ratedProjectsMap[p.name].score}` : 'Rate';
 
       return `
         <article class="card ${isBoosted ? 'boosted-card' : ''}" data-project-idx="${originalIdx}" style="animation-delay:${delay}ms">
@@ -3476,7 +3553,7 @@
                 <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg>
               </button>
             </div>
-            <button type="button" class="btn-small ios-btn-tap" onclick="startScoringByIndex(${originalIdx})">Rate</button>
+            <button type="button" class="btn-small ios-btn-tap ${alreadyRated ? 'rated-badge-btn' : ''}" onclick="startScoringByIndex(${originalIdx})">${rateBtnLabel}</button>
           </div>
         </article>
       `;
@@ -3559,7 +3636,12 @@
     try {
       const res = await fetch(`${API_URL}/api/leaderboard`);
       const payload = await res.json();
-      leaderboardData = extractArrayFromPayload(payload, ['leaderboard', 'items']);
+      const rawItems = extractArrayFromPayload(payload, ['leaderboard', 'items']);
+      leaderboardData = [...rawItems].sort((a, b) => {
+        const wa = computeBayesianScore(a.avg_score, a.total_votes);
+        const wb = computeBayesianScore(b.avg_score, b.total_votes);
+        return wb - wa;
+      });
 
       if (!leaderboardData.length) {
         listContainer.innerHTML = `
@@ -3807,10 +3889,10 @@
         refreshAvatarPreviews(displayName);
       }
       if (typeof data.reviews_count === 'number') {
-        profileStats.reviews_count = data.reviews_count;
+        profileStats.reviews_count = Math.max(profileStats.reviews_count || 0, data.reviews_count);
       }
       if (typeof data.projects_submitted === 'number') {
-        profileStats.projects_submitted = data.projects_submitted;
+        profileStats.projects_submitted = Math.max(profileStats.projects_submitted || 0, data.projects_submitted);
       }
     } catch (err) {}
     renderProfileStats();
@@ -3821,6 +3903,10 @@
     const newName = document.getElementById('customHandleInput').value.trim();
     if (!newName) {
       showToast('Enter a valid nickname.');
+      return;
+    }
+    if (isSpammyText(newName)) {
+      showToast('Please choose a clean nickname without spam or links.');
       return;
     }
 
@@ -3917,6 +4003,26 @@
     calculate();
   }
 
+  function syncAlreadyRatedUi(projName) {
+    const banner = document.getElementById('alreadyRatedBanner');
+    const existing = ratedProjectsMap[projName];
+    if (!banner) return;
+
+    if (existing) {
+      banner.textContent = `✓ You already rated "${projName}" (${existing.score}/10). Duplicate voting & point farming on the same project are blocked.`;
+      banner.classList.add('visible');
+      submitBtn.disabled = true;
+      submitBtn.textContent = `Already Rated (${existing.score}/10)`;
+      configureShareActions(projName, existing.score);
+    } else {
+      banner.textContent = '';
+      banner.classList.remove('visible');
+      submitBtn.disabled = false;
+      submitBtn.textContent = `Submit Rating for "${projName}"`;
+      document.getElementById('shareActionsRow')?.classList.remove('visible');
+    }
+  }
+
   function resetScoringForm(defaultVal = 7) {
     sliders.forEach(item => {
       item.el.value = defaultVal;
@@ -3996,6 +4102,31 @@
   let isSubmitting = false;
   submitBtn.addEventListener('click', async () => {
     if (isSubmitting) return;
+
+    if (ratedProjectsMap[activeProject]) {
+      showToast(`You already rated "${activeProject}".`);
+      syncAlreadyRatedUi(activeProject);
+      return;
+    }
+
+    const now = Date.now();
+    if (now - lastSubmitTimestamp < 20000) {
+      const waitSec = Math.ceil((20000 - (now - lastSubmitTimestamp)) / 1000);
+      showToast(`Anti-spam cooldown: wait ${waitSec}s before next rating.`);
+      return;
+    }
+
+    if (now - scoringOpenedAt < 2500) {
+      showToast('Take a moment to review the idea before submitting.');
+      return;
+    }
+
+    const commentText = document.getElementById('comment').value.trim();
+    if (isSpammyText(commentText)) {
+      showToast('Please remove repetitive text or spam phrases from your review.');
+      return;
+    }
+
     isSubmitting = true;
 
     const criteriaSnapshot = {
@@ -4006,7 +4137,6 @@
     };
     const scoreVal = parseFloat(totalEl.textContent);
     const verdictVal = verdictEl.textContent;
-    const commentText = document.getElementById('comment').value.trim();
 
     const payload = {
       guestId: guestUser.guestId,
@@ -4029,6 +4159,15 @@
         body: JSON.stringify(payload)
       });
       if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+
+      lastSubmitTimestamp = Date.now();
+      ratedProjectsMap[activeProject] = {
+        score: scoreVal,
+        criteria: criteriaSnapshot,
+        comment: commentText,
+        ts: Date.now()
+      };
+      localStorage.setItem('openhall_rated_projects_map', JSON.stringify(ratedProjectsMap));
 
       const mapKey = `${activeProject}::${scoreVal}::${commentText.slice(0, 40)}`;
       localCriteriaMap[mapKey] = criteriaSnapshot;
@@ -4055,13 +4194,13 @@
       saveRewardsState(state);
 
       showToast(`Rating sent! +${earnedPoints} HALL Points earned`);
-      configureShareActions(activeProject, scoreVal);
+      syncAlreadyRatedUi(activeProject);
       fetchProfile();
     } catch (err) {
       showToast("Server may be waking up. Your note is saved — try again in a moment.");
-    } finally {
       submitBtn.disabled = false;
       submitBtn.textContent = `Submit Rating for "${activeProject}"`;
+    } finally {
       isSubmitting = false;
     }
   });
@@ -4076,6 +4215,13 @@
   submitProjBtn.addEventListener('click', async () => {
     if (isSubmittingProj) return;
 
+    const now = Date.now();
+    if (now - lastProjSubmitTimestamp < 30000) {
+      const waitSec = Math.ceil((30000 - (now - lastProjSubmitTimestamp)) / 1000);
+      showToast(`Please wait ${waitSec}s before publishing another project.`);
+      return;
+    }
+
     const nameEl = document.getElementById('newProjName');
     const descEl = document.getElementById('newProjDesc');
 
@@ -4084,6 +4230,16 @@
 
     if (!name || !description) {
       showToast('Please enter both a project name and description.');
+      return;
+    }
+
+    if (description.length < 15) {
+      showToast('Please write at least 15 characters in the description.');
+      return;
+    }
+
+    if (isSpammyText(name) || isSpammyText(description)) {
+      showToast('Spam patterns or promotional links are not allowed.');
       return;
     }
 
@@ -4111,6 +4267,7 @@
       } else if (!res.ok) {
         throw new Error(`HTTP error! status: ${res.status}`);
       } else {
+        lastProjSubmitTimestamp = Date.now();
         localSubmittedProjects.unshift({
           name,
           description,
@@ -4145,6 +4302,7 @@
   function startScoring(projName) {
     const isDifferentProject = activeProject !== projName;
     activeProject = projName;
+    scoringOpenedAt = Date.now();
     document.getElementById('scoringTargetName').textContent = activeProject;
     document.getElementById('t_score_title').textContent = activeProject;
 
@@ -4172,8 +4330,7 @@
       carouselBox.innerHTML = '';
     }
 
-    const sBtn = document.getElementById('submitBtn');
-    if (sBtn) sBtn.textContent = `Submit Rating for "${activeProject}"`;
+    syncAlreadyRatedUi(activeProject);
     switchTab('scoring');
   }
 
