@@ -354,13 +354,35 @@
       }
     }
 
-    .ios-btn-tap, .btn-small, .btn-action, .btn-secondary, .read-reviews-btn, .theme-toggle-btn, .nav-btn, .rank-item, .upload-zone, .filter-chip, .upvote-btn, .share-icon-btn, .preset-btn, .whatsapp-btn {
+    .header-right-controls {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .hall-balance-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      height: 38px;
+      padding: 0 11px;
+      border-radius: 13px;
+      background: rgba(255, 183, 3, 0.13);
+      border: 1px solid rgba(255, 183, 3, 0.35);
+      color: var(--gold);
+      font-size: 12px;
+      font-weight: 800;
+      cursor: pointer;
+      white-space: nowrap;
+    }
+
+    .ios-btn-tap, .btn-small, .btn-action, .btn-secondary, .read-reviews-btn, .theme-toggle-btn, .nav-btn, .rank-item, .upload-zone, .filter-chip, .upvote-btn, .share-icon-btn, .preset-btn, .whatsapp-btn, .avatar-choice-btn, .hall-balance-pill {
       cursor: pointer;
       touch-action: manipulation;
       transition: transform 0.2s var(--spring-ease), opacity 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
-    .ios-btn-tap:active, .btn-small:active, .btn-action:active, .btn-secondary:active, .read-reviews-btn:active, .theme-toggle-btn:active, .nav-btn:active, .rank-item:active, .upload-zone:active, .filter-chip:active, .upvote-btn:active, .share-icon-btn:active, .preset-btn:active, .whatsapp-btn:active {
+    .ios-btn-tap:active, .btn-small:active, .btn-action:active, .btn-secondary:active, .read-reviews-btn:active, .theme-toggle-btn:active, .nav-btn:active, .rank-item:active, .upload-zone:active, .filter-chip:active, .upvote-btn:active, .share-icon-btn:active, .preset-btn:active, .whatsapp-btn:active, .avatar-choice-btn:active, .hall-balance-pill:active {
       transform: scale(0.95) !important;
     }
 
@@ -393,6 +415,12 @@
       display: inline-flex;
       align-items: center;
       justify-content: center;
+    }
+
+    .btn-small:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      transform: none !important;
     }
 
     body.light-theme .btn-small {
@@ -807,7 +835,7 @@
 
     @media (min-width: 820px) {
       .profile-layout {
-        grid-template-columns: 0.92fr 1.08fr;
+        grid-template-columns: 0.95fr 1.05fr;
         gap: 20px;
         align-items: start;
       }
@@ -881,6 +909,11 @@
       animation: cardCascadeIn 0.4s var(--smooth-ease) forwards;
     }
 
+    .card.boosted-card {
+      border-color: rgba(255, 183, 3, 0.55);
+      box-shadow: 0 10px 28px rgba(255, 183, 3, 0.14), inset 0 1px 1px var(--glass-highlight);
+    }
+
     @keyframes cardCascadeIn {
       0% { opacity: 0; transform: translateY(14px); }
       100% { opacity: 1; transform: translateY(0); }
@@ -892,6 +925,25 @@
       justify-content: space-between;
       gap: 8px;
       margin-bottom: 10px;
+    }
+
+    .card-badges-right {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .boost-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 3px;
+      font-size: 10px;
+      font-weight: 800;
+      padding: 4px 8px;
+      border-radius: 10px;
+      background: rgba(255, 183, 3, 0.18);
+      border: 1px solid rgba(255, 183, 3, 0.45);
+      color: var(--gold);
     }
 
     .score-pill {
@@ -914,11 +966,137 @@
       color: var(--cyan);
     }
 
-    .rank-progress-note {
+    /* ПРОГРЕСС-БАР РАНГА И НАГРАД В ПРОФИЛЕ */
+    .xp-progress-wrap {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--tag-border);
+    }
+
+    .xp-progress-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
       font-size: 12px;
+      font-weight: 700;
       color: var(--text-sub);
+      margin-bottom: 7px;
+    }
+
+    .xp-progress-bar {
+      width: 100%;
+      height: 8px;
+      border-radius: 99px;
+      background: var(--track-bg);
+      overflow: hidden;
+    }
+
+    .xp-progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 99px;
+      background: var(--grad-main);
+      transition: width 0.55s var(--smooth-ease);
+    }
+
+    .rewards-wallet-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 12px 0 14px;
+    }
+
+    .reward-metric-box {
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .reward-metric-val {
+      font-size: 16px;
+      font-weight: 900;
+      color: var(--text-main);
+      display: block;
+    }
+
+    .reward-metric-lbl {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-sub);
+      text-transform: uppercase;
+      letter-spacing: 0.4px;
+      margin-top: 2px;
+      display: block;
+    }
+
+    .rewards-actions-row {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .avatar-picker-row {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .avatar-choice-btn {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .avatar-choice-btn.selected {
+      border-color: var(--emerald);
+      background: rgba(0, 229, 153, 0.16);
+      box-shadow: 0 0 12px rgba(0, 229, 153, 0.2);
+    }
+
+    .boost-select-row {
+      display: flex;
+      gap: 8px;
       margin-top: 10px;
-      font-weight: 600;
+    }
+
+    .boost-select-row select {
+      flex: 1;
+      min-width: 0;
+      height: 40px;
+      padding: 0 12px;
+      border-radius: 13px;
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      outline: none;
+    }
+
+    .tier-road-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 14px;
+      border-radius: 15px;
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      margin-bottom: 10px;
+    }
+
+    .tier-road-item.unlocked {
+      border-color: rgba(0, 229, 153, 0.42);
+      background: rgba(0, 229, 153, 0.08);
     }
 
     .skeleton-line {
@@ -1588,7 +1766,10 @@
       <button type="button" class="desktop-nav-btn" data-tab="profile" onclick="switchTab('profile')">Submit & Profile</button>
     </nav>
 
-    <button type="button" class="theme-toggle-btn ios-btn-tap" id="themeToggleBtn" onclick="toggleAppTheme()" title="Toggle Theme">☀️</button>
+    <div class="header-right-controls">
+      <button type="button" class="hall-balance-pill" id="headerHallPill" onclick="switchTab('profile')" title="Your HALL Points">⚡ 0 HALL</button>
+      <button type="button" class="theme-toggle-btn ios-btn-tap" id="themeToggleBtn" onclick="toggleAppTheme()" title="Toggle Theme">☀️</button>
+    </div>
   </header>
 
   <!-- TAB 1: FEED -->
@@ -1612,7 +1793,7 @@
       </div>
       <div class="feed-controls-right">
         <select id="feedSortSelect" class="sort-select" onchange="renderFeedList()" aria-label="Sort projects">
-          <option value="default">Newest</option>
+          <option value="default">Featured & Newest</option>
           <option value="top_score">Top Rated</option>
           <option value="most_votes">Most Votes</option>
         </select>
@@ -1639,7 +1820,7 @@
     <div class="page-header">
       <div>
         <h1 id="t_score_title" class="selectable-text">Rate Project</h1>
-        <p class="subtitle">Score across 4 simple criteria from 1 to 10</p>
+        <p class="subtitle">Score across 4 simple criteria from 1 to 10 — earn +15 XP & HALL Points</p>
       </div>
     </div>
 
@@ -1709,7 +1890,7 @@
 
         <div class="card">
           <div class="field-meta-row">
-            <label for="comment" style="font-size:14px; font-weight:700;">Review note (optional)</label>
+            <label for="comment" style="font-size:14px; font-weight:700;">Review note (+10 bonus XP if 25+ chars)</label>
             <span id="commentCounter" class="char-counter">0 / 280</span>
           </div>
           <textarea id="comment" maxlength="280" placeholder="What stands out, and what could be improved?" oninput="updateCommentCounter()"></textarea>
@@ -1740,44 +1921,105 @@
     <div class="page-header">
       <div>
         <h1>Your Profile & Submission</h1>
-        <p class="subtitle">Manage your display name, check your rank, and drop a new idea</p>
+        <p class="subtitle">Earn XP, unlock rank multipliers, and spend HALL Points to boost ideas</p>
       </div>
     </div>
 
     <div class="profile-layout">
       <div>
+        <!-- КАРТОЧКА ПРОФИЛЯ С РАНГОМ И ШКАЛОЙ XP -->
         <div class="card tier-none" id="profileCard">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; margin-bottom:14px;">
             <div style="display:flex; align-items:center; gap:14px;">
-              <div id="myProfileAvatarBubble" style="width:52px; height:52px; border-radius:50%; background:rgba(255,255,255,0.06); border:2px solid var(--glass-border); display:flex; align-items:center; justify-content:center; font-size:22px; color:var(--text-sub); flex-shrink:0;">
+              <div id="myProfileAvatarBubble" style="width:54px; height:54px; border-radius:50%; background:rgba(255,255,255,0.06); border:2px solid var(--glass-border); display:flex; align-items:center; justify-content:center; font-size:24px; color:var(--text-sub); flex-shrink:0;">
                 👤
               </div>
               <div>
                 <h3 id="user_display_name" class="selectable-text" style="font-size:18px; margin-bottom:2px;">Guest Member</h3>
-                <span class="badge" id="profileStatusBadge" style="margin-top:2px; display:inline-block; padding:4px 10px; font-size:10px;">No Rank</span>
+                <span class="badge" id="profileStatusBadge" style="margin-top:2px; display:inline-block; padding:4px 10px; font-size:11px; font-weight:800;">Newcomer • 1.0x</span>
               </div>
             </div>
-            <div id="tierIcon" style="font-size:22px; opacity:0.85;">✦</div>
+            <div id="tierIcon" style="font-size:24px; opacity:0.9;">✦</div>
           </div>
+
           <div class="project-tags">
             <span class="tag ios-btn-tap" id="t_stat_reviews" onclick="openMyContentModal('reviews')">Ratings: —</span>
             <span class="tag ios-btn-tap" id="t_stat_projects" onclick="openMyContentModal('projects')">Submitted: —</span>
           </div>
-          <div id="rankProgressNote" class="rank-progress-note">Rate 3 projects to unlock Bronze Rank</div>
+
+          <div class="xp-progress-wrap">
+            <div class="xp-progress-header">
+              <span id="xpCurrentLabel">0 XP</span>
+              <span id="rankProgressNote">50 XP to Bronze Scout</span>
+            </div>
+            <div class="xp-progress-bar">
+              <div id="xpProgressFill" class="xp-progress-fill"></div>
+            </div>
+          </div>
         </div>
 
+        <!-- КОШЕЛЁК ВОЗНАГРАЖДЕНИЙ И DAILY CHECK-IN -->
         <div class="card">
-          <h3 style="margin-bottom:6px;">Display Name</h3>
-          <p style="margin-bottom:14px; font-size:13px;">Choose how your name appears on your projects and reviews.</p>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:4px;">
+            <h3 style="margin-bottom:0;">Rewards & Perks</h3>
+            <button type="button" class="tag ios-btn-tap" onclick="openRanksRoadmapModal()" style="min-height:30px; font-size:11px;">All Ranks →</button>
+          </div>
+          <p style="margin-bottom:4px; font-size:13px;">Earn HALL Points for rating projects and claim your daily check-in bonus.</p>
+
+          <div class="rewards-wallet-grid">
+            <div class="reward-metric-box">
+              <span class="reward-metric-val" id="hallPointsBalance" style="color:var(--gold);">0</span>
+              <span class="reward-metric-lbl">HALL Points</span>
+            </div>
+            <div class="reward-metric-box">
+              <span class="reward-metric-val" id="rankMultiplierVal" style="color:var(--emerald);">1.0x</span>
+              <span class="reward-metric-lbl">Multiplier</span>
+            </div>
+            <div class="reward-metric-box">
+              <span class="reward-metric-val" id="dailyStreakVal">0 🔥</span>
+              <span class="reward-metric-lbl">Day Streak</span>
+            </div>
+          </div>
+
+          <div class="rewards-actions-row">
+            <button type="button" class="btn-small ios-btn-tap" id="dailyClaimBtn" style="flex:1;" onclick="claimDailyReward()">Claim Daily +20 HALL</button>
+          </div>
+
+          <div style="margin-top:14px; padding-top:12px; border-top:1px solid var(--tag-border);">
+            <div style="font-size:12px; font-weight:700; color:var(--text-main); margin-bottom:4px;">⚡ Feature an Idea in Feed (100 HALL)</div>
+            <div style="font-size:11px; color:var(--text-sub); margin-bottom:8px;">Pins your chosen idea to the top of the showcase for 24 hours.</div>
+            <div class="boost-select-row">
+              <select id="boostProjectSelect" aria-label="Select project to boost">
+                <option value="">Select a project...</option>
+              </select>
+              <button type="button" class="btn-small ios-btn-tap" onclick="boostSelectedProject()">Boost (100)</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- НАСТРОЙКИ ИМЕНИ И АВАТАРА -->
+        <div class="card">
+          <h3 style="margin-bottom:6px;">Identity & Avatar</h3>
+          <p style="margin-bottom:12px; font-size:13px;">Choose your badge icon and how your name appears on reviews.</p>
+          <div class="avatar-picker-row" id="avatarPickerRow">
+            <button type="button" class="avatar-choice-btn" data-avatar="👤" onclick="selectAvatar('👤')">👤</button>
+            <button type="button" class="avatar-choice-btn" data-avatar="🚀" onclick="selectAvatar('🚀')">🚀</button>
+            <button type="button" class="avatar-choice-btn" data-avatar="🦝" onclick="selectAvatar('🦝')">🦝</button>
+            <button type="button" class="avatar-choice-btn" data-avatar="⚡" onclick="selectAvatar('⚡')">⚡</button>
+            <button type="button" class="avatar-choice-btn" data-avatar="🎨" onclick="selectAvatar('🎨')">🎨</button>
+            <button type="button" class="avatar-choice-btn" data-avatar="💻" onclick="selectAvatar('💻')">💻</button>
+            <button type="button" class="avatar-choice-btn" data-avatar="🔥" onclick="selectAvatar('🔥')">🔥</button>
+            <button type="button" class="avatar-choice-btn" data-avatar="👑" onclick="selectAvatar('👑')">👑</button>
+          </div>
           <label for="customHandleInput" style="display:block; font-size:12px; font-weight:700; margin-bottom:6px;">Nickname</label>
           <input type="text" id="customHandleInput" maxlength="30" placeholder="e.g. Alex_Builds" style="margin-bottom:14px;">
-          <button type="button" class="btn-small ios-btn-tap" style="width:100%; padding:12px; font-size:13px;" onclick="saveCustomProfile()">Save Nickname</button>
+          <button type="button" class="btn-small ios-btn-tap" style="width:100%; padding:12px; font-size:13px;" onclick="saveCustomProfile()">Save Profile</button>
         </div>
       </div>
 
       <div>
         <div class="card" style="margin-bottom:24px;">
-          <h3>Drop Your Idea</h3>
+          <h3>Drop Your Idea (+50 XP & +40 HALL)</h3>
           <p>Want honest ratings and feedback from real people? Submit your app, website, or concept to the showcase.</p>
           <label for="newProjName" style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">Project Name</label>
           <input type="text" id="newProjName" maxlength="80" placeholder="e.g. Pulse Habit Tracker" style="margin-bottom:12px;">
@@ -1860,8 +2102,26 @@
   </div>
 </div>
 
+<div id="ranks-roadmap-modal" class="app-modal-overlay" onclick="if(event.target === this) closeRanksRoadmapModal()">
+  <div class="app-modal-sheet">
+    <div class="app-modal-header">
+      <h3 style="font-size:17px; font-weight:800;">Ranks & Rewards System</h3>
+      <button type="button" class="app-modal-close ios-btn-tap" onclick="closeRanksRoadmapModal()">&times;</button>
+    </div>
+    <div id="ranks-roadmap-body" class="app-modal-body"></div>
+  </div>
+</div>
+
 <script>
   const API_URL = "https://openhall-backend-1.onrender.com";
+
+  const RANK_TIERS = [
+    { id: 'none', name: 'Newcomer', minXp: 0, multiplier: 1.0, icon: '✦', color: 'var(--text-sub)', bg: 'rgba(255, 255, 255, 0.06)', border: 'var(--glass-border)', perk: 'Rate projects (+15 XP) and submit ideas (+50 XP)' },
+    { id: 'bronze', name: 'Bronze Scout', minXp: 50, multiplier: 1.1, icon: '🥉', color: 'var(--bronze)', bg: 'rgba(205, 127, 50, 0.14)', border: 'rgba(205, 127, 50, 0.45)', perk: '+10% HALL Points on every rating & Bronze profile frame' },
+    { id: 'silver', name: 'Silver Critic', minXp: 150, multiplier: 1.25, icon: '🥈', color: 'var(--silver)', bg: 'rgba(148, 163, 184, 0.16)', border: 'rgba(148, 163, 184, 0.45)', perk: '+25% HALL Points & Silver Critic badge' },
+    { id: 'gold', name: 'Gold Curator', minXp: 350, multiplier: 1.5, icon: '🥇', color: 'var(--gold)', bg: 'rgba(255, 183, 3, 0.16)', border: 'rgba(255, 183, 3, 0.45)', perk: '+50% HALL Points & Gold card highlight' },
+    { id: 'emerald', name: 'Emerald Legend', minXp: 750, multiplier: 2.0, icon: '💎', color: 'var(--emerald)', bg: 'rgba(0, 229, 153, 0.16)', border: 'rgba(0, 229, 153, 0.45)', perk: '2.0x HALL Points multiplier & Legend status' }
+  ];
 
   function getOrCreateGuestIdentity() {
     let guestId = localStorage.getItem('openhall_guest_id');
@@ -1885,12 +2145,217 @@
   let scoresMap = {};
   let currentFeedFilter = 'all';
   let likedProjects = JSON.parse(localStorage.getItem('openhall_liked_projects') || '[]');
+  let boostedProjects = JSON.parse(localStorage.getItem('openhall_boosted_projects') || '{}');
   let currentTheme = localStorage.getItem('openhall_theme') || 'dark';
   let currentTab = 'feed';
   let activeProject = 'Open Hall';
   let uploadedScreenshots = [];
   let lastCardTapTime = 0;
   let lastCardTapName = '';
+  let selectedAvatar = localStorage.getItem('openhall_avatar') || '👤';
+
+  function getRewardsState() {
+    const raw = localStorage.getItem('openhall_rewards_state');
+    if (raw) {
+      try {
+        return JSON.parse(raw);
+      } catch (e) {}
+    }
+    return {
+      bonusXp: 0,
+      hallPoints: 25,
+      streak: 0,
+      lastClaimDate: ''
+    };
+  }
+
+  function saveRewardsState(state) {
+    localStorage.setItem('openhall_rewards_state', JSON.stringify(state));
+  }
+
+  function getTierForXp(xp) {
+    let current = RANK_TIERS[0];
+    let next = null;
+    for (let i = 0; i < RANK_TIERS.length; i++) {
+      if (xp >= RANK_TIERS[i].minXp) {
+        current = RANK_TIERS[i];
+        next = RANK_TIERS[i + 1] || null;
+      }
+    }
+    return { current, next };
+  }
+
+  function computeTotalXp() {
+    const state = getRewardsState();
+    const serverReviews = profileStats.reviews_count || 0;
+    const serverProjects = profileStats.projects_submitted || 0;
+    return (serverReviews * 15) + (serverProjects * 50) + (state.bonusXp || 0);
+  }
+
+  function syncRewardsUi() {
+    const state = getRewardsState();
+    const totalXp = computeTotalXp();
+    const { current, next } = getTierForXp(totalXp);
+
+    const headerPill = document.getElementById('headerHallPill');
+    if (headerPill) headerPill.textContent = `⚡ ${state.hallPoints} HALL`;
+
+    const balEl = document.getElementById('hallPointsBalance');
+    if (balEl) balEl.textContent = state.hallPoints;
+
+    const multEl = document.getElementById('rankMultiplierVal');
+    if (multEl) multEl.textContent = `${current.multiplier.toFixed(2).replace(/\.00$/, '.0')}x`;
+
+    const streakEl = document.getElementById('dailyStreakVal');
+    if (streakEl) streakEl.textContent = `${state.streak || 0} 🔥`;
+
+    const xpLabel = document.getElementById('xpCurrentLabel');
+    const noteEl = document.getElementById('rankProgressNote');
+    const fillEl = document.getElementById('xpProgressFill');
+
+    if (xpLabel) xpLabel.textContent = `${totalXp} XP`;
+    if (next) {
+      const span = next.minXp - current.minXp;
+      const done = Math.max(0, totalXp - current.minXp);
+      const pct = Math.min(100, Math.round((done / span) * 100));
+      if (noteEl) noteEl.textContent = `${totalXp} / ${next.minXp} XP to ${next.name}`;
+      if (fillEl) fillEl.style.width = `${pct}%`;
+    } else {
+      if (noteEl) noteEl.textContent = `Max rank unlocked!`;
+      if (fillEl) fillEl.style.width = `100%`;
+    }
+
+    const card = document.getElementById('profileCard');
+    const badge = document.getElementById('profileStatusBadge');
+    const icon = document.getElementById('tierIcon');
+    const avatarBubble = document.getElementById('myProfileAvatarBubble');
+
+    if (card && badge && icon && avatarBubble) {
+      card.classList.remove('tier-none', 'tier-bronze', 'tier-silver', 'tier-gold', 'tier-emerald');
+      card.classList.add(`tier-${current.id}`);
+      badge.textContent = `${current.name} • ${current.multiplier}x`;
+      badge.style.color = current.color;
+      badge.style.borderColor = current.border;
+      badge.style.background = current.bg;
+      icon.textContent = current.icon;
+      avatarBubble.style.borderColor = current.color;
+      avatarBubble.style.color = current.color;
+      avatarBubble.textContent = selectedAvatar;
+    }
+
+    const todayStr = new Date().toISOString().slice(0, 10);
+    const claimBtn = document.getElementById('dailyClaimBtn');
+    if (claimBtn) {
+      if (state.lastClaimDate === todayStr) {
+        claimBtn.disabled = true;
+        claimBtn.textContent = '✓ Claimed Today';
+      } else {
+        claimBtn.disabled = false;
+        const reward = Math.round(20 * current.multiplier);
+        claimBtn.textContent = `Claim Daily +${reward} HALL`;
+      }
+    }
+  }
+
+  function claimDailyReward() {
+    const state = getRewardsState();
+    const todayStr = new Date().toISOString().slice(0, 10);
+    if (state.lastClaimDate === todayStr) {
+      showToast('Daily reward already claimed today!');
+      return;
+    }
+
+    const yesterday = new Date(Date.now() - 86400000).toISOString().slice(0, 10);
+    state.streak = (state.lastClaimDate === yesterday) ? (state.streak || 0) + 1 : 1;
+    state.lastClaimDate = todayStr;
+
+    const { current } = getTierForXp(computeTotalXp());
+    const rewardPoints = Math.round(20 * current.multiplier);
+    state.hallPoints = (state.hallPoints || 0) + rewardPoints;
+    state.bonusXp = (state.bonusXp || 0) + 10;
+
+    saveRewardsState(state);
+    syncRewardsUi();
+    showToast(`+${rewardPoints} HALL Points & +10 XP claimed!`);
+  }
+
+  function populateBoostDropdown() {
+    const select = document.getElementById('boostProjectSelect');
+    if (!select) return;
+    const prevVal = select.value;
+    select.innerHTML = `<option value="">Select a project...</option>` +
+      allProjectsData.map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`).join('');
+    if (prevVal) select.value = prevVal;
+  }
+
+  function isProjectBoosted(projectName) {
+    const exp = boostedProjects[projectName];
+    if (!exp) return false;
+    if (Date.now() > exp) {
+      delete boostedProjects[projectName];
+      localStorage.setItem('openhall_boosted_projects', JSON.stringify(boostedProjects));
+      return false;
+    }
+    return true;
+  }
+
+  function boostSelectedProject() {
+    const select = document.getElementById('boostProjectSelect');
+    const projName = select ? select.value : '';
+    if (!projName) {
+      showToast('Choose a project to boost first.');
+      return;
+    }
+    const state = getRewardsState();
+    if ((state.hallPoints || 0) < 100) {
+      showToast('You need 100 HALL Points to boost an idea.');
+      return;
+    }
+
+    state.hallPoints -= 100;
+    saveRewardsState(state);
+    boostedProjects[projName] = Date.now() + 24 * 60 * 60 * 1000;
+    localStorage.setItem('openhall_boosted_projects', JSON.stringify(boostedProjects));
+
+    syncRewardsUi();
+    renderFeedList();
+    showToast(`⚡ "${projName}" is now featured at the top of the feed!`);
+  }
+
+  function selectAvatar(emoji) {
+    selectedAvatar = emoji;
+    localStorage.setItem('openhall_avatar', emoji);
+    document.querySelectorAll('.avatar-choice-btn').forEach(btn => {
+      btn.classList.toggle('selected', btn.dataset.avatar === emoji);
+    });
+    const bubble = document.getElementById('myProfileAvatarBubble');
+    if (bubble) bubble.textContent = emoji;
+  }
+
+  function openRanksRoadmapModal() {
+    const modal = document.getElementById('ranks-roadmap-modal');
+    const body = document.getElementById('ranks-roadmap-body');
+    const totalXp = computeTotalXp();
+
+    body.innerHTML = RANK_TIERS.map(t => {
+      const unlocked = totalXp >= t.minXp;
+      return `
+        <div class="tier-road-item ${unlocked ? 'unlocked' : ''}">
+          <div>
+            <div style="font-size:14px; font-weight:800; color:${t.color};">${t.icon} ${t.name} (${t.multiplier}x)</div>
+            <div style="font-size:12px; color:var(--text-sub); margin-top:2px;">${t.perk}</div>
+          </div>
+          <span style="font-size:11px; font-weight:800; white-space:nowrap;">${unlocked ? '✅ Active' : `${t.minXp} XP`}</span>
+        </div>
+      `;
+    }).join('');
+
+    modal.classList.add('open');
+  }
+
+  function closeRanksRoadmapModal() {
+    document.getElementById('ranks-roadmap-modal').classList.remove('open');
+  }
 
   const cursorAura = document.getElementById('cursorAura');
   if (window.matchMedia('(hover: hover) and (min-width: 1025px)').matches) {
@@ -2281,6 +2746,13 @@
         const vb = scoresMap[b.proj.name]?.total_votes || 0;
         return vb - va;
       });
+    } else {
+      // В режиме по умолчанию поднимаем забущенные идеи наверх
+      indexedProjects.sort((a, b) => {
+        const ba = isProjectBoosted(a.proj.name) ? 1 : 0;
+        const bb = isProjectBoosted(b.proj.name) ? 1 : 0;
+        return bb - ba;
+      });
     }
 
     if (!indexedProjects || indexedProjects.length === 0) {
@@ -2296,6 +2768,7 @@
     feedContainer.innerHTML = indexedProjects.map(({ proj: p, idx: originalIdx }, renderIdx) => {
       const safeDisplayName = escapeHtml(p.name);
       const isLiked = likedProjects.includes(p.name);
+      const isBoosted = isProjectBoosted(p.name);
       const delay = Math.min(renderIdx * 50, 350);
       const stat = scoresMap[p.name];
 
@@ -2306,6 +2779,7 @@
         </div>
       ` : '<div></div>';
 
+      const boostBadgeHtml = isBoosted ? `<span class="boost-badge">⚡ Boosted</span>` : '';
       const scoreBadgeHtml = stat && stat.total_votes > 0
         ? `<span class="score-pill">★ ${stat.avg_score} (${stat.total_votes})</span>`
         : `<span class="score-pill new-pill">✨ New</span>`;
@@ -2314,10 +2788,13 @@
       const carouselHtml = buildCarouselHtml(screens, safeDisplayName);
 
       return `
-        <article class="card" data-project-idx="${originalIdx}" style="animation-delay:${delay}ms">
+        <article class="card ${isBoosted ? 'boosted-card' : ''}" data-project-idx="${originalIdx}" style="animation-delay:${delay}ms">
           <div class="card-top-meta">
             ${authorBadgeHtml}
-            ${scoreBadgeHtml}
+            <div class="card-badges-right">
+              ${boostBadgeHtml}
+              ${scoreBadgeHtml}
+            </div>
           </div>
           <h3 class="selectable-text">${safeDisplayName}</h3>
           <p>${escapeHtml(p.description)}</p>
@@ -2377,6 +2854,7 @@
 
       const projects = await projRes.json();
       allProjectsData = projects || [];
+      populateBoostDropdown();
 
       if (lbRes && lbRes.ok) {
         const lbItems = await lbRes.json();
@@ -2528,45 +3006,21 @@
       title.textContent = data.name;
       const r = data.reviews_count || 0;
       const p = data.projects_count || 0;
-
-      let tierBadge = 'No Rank';
-      let tierColor = 'var(--text-sub)';
-      let tierBorder = 'var(--glass-border)';
-      let tierBg = 'rgba(255, 255, 255, 0.06)';
-
-      if (r >= 37) {
-        tierBadge = '💎 Emerald Rank';
-        tierColor = 'var(--emerald)';
-        tierBorder = 'rgba(0, 229, 153, 0.4)';
-        tierBg = 'rgba(0, 229, 153, 0.12)';
-      } else if (r >= 17) {
-        tierBadge = '🥇 Gold Rank';
-        tierColor = 'var(--gold)';
-        tierBorder = 'rgba(255, 183, 3, 0.4)';
-        tierBg = 'rgba(255, 183, 3, 0.12)';
-      } else if (r >= 9) {
-        tierBadge = '🥈 Silver Rank';
-        tierColor = 'var(--silver)';
-        tierBorder = 'rgba(148, 163, 184, 0.4)';
-        tierBg = 'rgba(148, 163, 184, 0.12)';
-      } else if (r >= 3) {
-        tierBadge = '🥉 Bronze Rank';
-        tierColor = 'var(--bronze)';
-        tierBorder = 'rgba(205, 127, 50, 0.4)';
-        tierBg = 'rgba(205, 127, 50, 0.12)';
-      }
+      const userXp = (r * 15) + (p * 50);
+      const { current } = getTierForXp(userXp);
 
       body.innerHTML = `
         <div style="display:flex; align-items:center; gap:14px; margin-bottom:18px;">
-          <div style="width:52px; height:52px; border-radius:50%; background:${tierBg}; border:2px solid ${tierColor}; display:flex; align-items:center; justify-content:center; font-size:24px; color:${tierColor};">👤</div>
+          <div style="width:52px; height:52px; border-radius:50%; background:${current.bg}; border:2px solid ${current.color}; display:flex; align-items:center; justify-content:center; font-size:24px; color:${current.color};">👤</div>
           <div>
             <h3 class="selectable-text" style="font-size:18px; font-weight:800;">${escapeHtml(data.name)}</h3>
-            <span class="badge" style="display:inline-block; margin-top:4px; font-size:10px; color:${tierColor}; border-color:${tierBorder}; background:${tierBg};">${tierBadge}</span>
+            <span class="badge" style="display:inline-block; margin-top:4px; font-size:10px; color:${current.color}; border-color:${current.border}; background:${current.bg};">${current.icon} ${current.name}</span>
           </div>
         </div>
         <div class="project-tags" style="margin-bottom:18px;">
           <span class="tag">Ratings: ${r}</span>
           <span class="tag">Projects: ${p}</span>
+          <span class="tag">XP: ${userXp}</span>
         </div>
       `;
     } catch (e) {
@@ -2642,26 +3096,6 @@
 
   let profileStats = { reviews_count: null, projects_submitted: null };
 
-  function updateRankProgressText(count) {
-    const noteEl = document.getElementById('rankProgressNote');
-    if (!noteEl) return;
-    if (count === null || count === undefined) {
-      noteEl.textContent = 'Rate 3 projects to unlock Bronze Rank';
-      return;
-    }
-    if (count < 3) {
-      noteEl.textContent = `${count} / 3 ratings to Bronze Rank`;
-    } else if (count < 9) {
-      noteEl.textContent = `${count} / 9 ratings to Silver Rank`;
-    } else if (count < 17) {
-      noteEl.textContent = `${count} / 17 ratings to Gold Rank`;
-    } else if (count < 37) {
-      noteEl.textContent = `${count} / 37 ratings to Emerald Rank`;
-    } else {
-      noteEl.textContent = `Max rank unlocked (${count} ratings)`;
-    }
-  }
-
   function renderProfileStats() {
     const r = profileStats.reviews_count;
     const p = profileStats.projects_submitted;
@@ -2669,12 +3103,13 @@
     const projEl = document.getElementById('t_stat_projects');
     if (revEl) revEl.textContent = `Ratings: ${r === null ? '—' : r}`;
     if (projEl) projEl.textContent = `Submitted: ${p === null ? '—' : p}`;
-    updateRankProgressText(r);
+    syncRewardsUi();
   }
 
   async function fetchProfile() {
     document.getElementById('user_display_name').textContent = guestUser.guestName;
     document.getElementById('customHandleInput').value = guestUser.guestName;
+    selectAvatar(selectedAvatar);
 
     try {
       const url = `${API_URL}/api/profile?guestId=${encodeURIComponent(guestUser.guestId)}&guestName=${encodeURIComponent(guestUser.guestName)}`;
@@ -2688,61 +3123,6 @@
         const displayName = u.custom_handle || u.name || guestUser.guestName;
         document.getElementById('user_display_name').textContent = displayName;
         document.getElementById('customHandleInput').value = displayName;
-
-        const card = document.getElementById('profileCard');
-        const badge = document.getElementById('profileStatusBadge');
-        const icon = document.getElementById('tierIcon');
-        const avatarBubble = document.getElementById('myProfileAvatarBubble');
-        const count = profileStats.reviews_count;
-
-        card.classList.remove('tier-none', 'tier-bronze', 'tier-silver', 'tier-gold', 'tier-emerald');
-
-        if (count >= 37) {
-          card.classList.add('tier-emerald');
-          badge.textContent = 'Emerald Rank';
-          badge.style.color = 'var(--emerald)';
-          badge.style.borderColor = 'rgba(0, 229, 153, 0.4)';
-          badge.style.background = 'rgba(0, 229, 153, 0.12)';
-          icon.textContent = '💎';
-          avatarBubble.style.borderColor = 'var(--emerald)';
-          avatarBubble.style.color = 'var(--emerald)';
-        } else if (count >= 17) {
-          card.classList.add('tier-gold');
-          badge.textContent = 'Gold Rank';
-          badge.style.color = 'var(--gold)';
-          badge.style.borderColor = 'rgba(255, 183, 3, 0.4)';
-          badge.style.background = 'rgba(255, 183, 3, 0.12)';
-          icon.textContent = '🥇';
-          avatarBubble.style.borderColor = 'var(--gold)';
-          avatarBubble.style.color = 'var(--gold)';
-        } else if (count >= 9) {
-          card.classList.add('tier-silver');
-          badge.textContent = 'Silver Rank';
-          badge.style.color = 'var(--silver)';
-          badge.style.borderColor = 'rgba(148, 163, 184, 0.4)';
-          badge.style.background = 'rgba(148, 163, 184, 0.12)';
-          icon.textContent = '🥈';
-          avatarBubble.style.borderColor = 'var(--silver)';
-          avatarBubble.style.color = 'var(--silver)';
-        } else if (count >= 3) {
-          card.classList.add('tier-bronze');
-          badge.textContent = 'Bronze Rank';
-          badge.style.color = 'var(--bronze)';
-          badge.style.borderColor = 'rgba(205, 127, 50, 0.4)';
-          badge.style.background = 'rgba(205, 127, 50, 0.12)';
-          icon.textContent = '🥉';
-          avatarBubble.style.borderColor = 'var(--bronze)';
-          avatarBubble.style.color = 'var(--bronze)';
-        } else {
-          card.classList.add('tier-none');
-          badge.textContent = 'No Rank';
-          badge.style.color = 'var(--text-sub)';
-          badge.style.borderColor = 'var(--glass-border)';
-          badge.style.background = 'rgba(255, 255, 255, 0.06)';
-          icon.textContent = '✦';
-          avatarBubble.style.borderColor = 'var(--glass-border)';
-          avatarBubble.style.color = 'var(--text-sub)';
-        }
       }
     } catch (err) {}
     renderProfileStats();
@@ -2768,7 +3148,7 @@
           custom_handle: newName
         })
       });
-      showToast('Nickname updated!');
+      showToast('Profile saved!');
       document.getElementById('user_display_name').textContent = newName;
       fetchFeed();
     } catch (e) {
@@ -2928,6 +3308,7 @@
 
     const scoreVal = parseFloat(totalEl.textContent);
     const verdictVal = verdictEl.textContent;
+    const commentText = document.getElementById('comment').value.trim();
 
     const payload = {
       guestId: guestUser.guestId,
@@ -2935,7 +3316,7 @@
       project: activeProject,
       score: scoreVal,
       verdict: verdictVal,
-      comment: document.getElementById('comment').value
+      comment: commentText
     };
 
     submitBtn.disabled = true;
@@ -2949,7 +3330,18 @@
       });
       if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
 
-      showToast(`Rating for "${activeProject}" sent for review!`);
+      // Начисляем награды за оценку и развёрнутый комментарий
+      const state = getRewardsState();
+      const { current } = getTierForXp(computeTotalXp());
+      const hasDetailedNote = commentText.length >= 25;
+      const earnedPoints = Math.round((10 + (hasDetailedNote ? 15 : 0)) * current.multiplier);
+      state.hallPoints = (state.hallPoints || 0) + earnedPoints;
+      if (hasDetailedNote) {
+        state.bonusXp = (state.bonusXp || 0) + 10;
+      }
+      saveRewardsState(state);
+
+      showToast(`Rating sent! +${earnedPoints} HALL Points earned`);
       configureShareActions(activeProject, scoreVal);
       fetchProfile();
     } catch (err) {
@@ -3005,7 +3397,11 @@
       } else if (!res.ok) {
         throw new Error(`HTTP error! status: ${res.status}`);
       } else {
-        showToast(`"${name}" submitted! It will appear once approved.`);
+        const state = getRewardsState();
+        state.hallPoints = (state.hallPoints || 0) + 40;
+        saveRewardsState(state);
+
+        showToast(`"${name}" submitted! +40 HALL Points earned`);
         nameEl.value = '';
         descEl.value = '';
         updateProjDescCounter();
