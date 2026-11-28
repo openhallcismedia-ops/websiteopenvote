@@ -376,13 +376,13 @@
       white-space: nowrap;
     }
 
-    .ios-btn-tap, .btn-small, .btn-action, .btn-secondary, .read-reviews-btn, .theme-toggle-btn, .nav-btn, .rank-item, .upload-zone, .filter-chip, .upvote-btn, .share-icon-btn, .preset-btn, .whatsapp-btn, .avatar-style-card, .hall-balance-pill {
+    .ios-btn-tap, .btn-small, .btn-action, .share-copy-btn, .read-reviews-btn, .theme-toggle-btn, .nav-btn, .rank-item, .upload-zone, .filter-chip, .upvote-btn, .share-icon-btn, .preset-btn, .whatsapp-btn, .avatar-style-card, .hall-balance-pill, .cabinet-subtab-btn {
       cursor: pointer;
       touch-action: manipulation;
       transition: transform 0.2s var(--spring-ease), opacity 0.2s ease, box-shadow 0.2s ease, background 0.2s ease, border-color 0.2s ease;
     }
 
-    .ios-btn-tap:active, .btn-small:active, .btn-action:active, .btn-secondary:active, .read-reviews-btn:active, .theme-toggle-btn:active, .nav-btn:active, .rank-item:active, .upload-zone:active, .filter-chip:active, .upvote-btn:active, .share-icon-btn:active, .preset-btn:active, .whatsapp-btn:active, .avatar-style-card:active, .hall-balance-pill:active {
+    .ios-btn-tap:active, .btn-small:active, .btn-action:active, .share-copy-btn:active, .read-reviews-btn:active, .theme-toggle-btn:active, .nav-btn:active, .rank-item:active, .upload-zone:active, .filter-chip:active, .upvote-btn:active, .share-icon-btn:active, .preset-btn:active, .whatsapp-btn:active, .avatar-style-card:active, .hall-balance-pill:active, .cabinet-subtab-btn:active {
       transform: scale(0.95) !important;
     }
 
@@ -494,43 +494,77 @@
     .share-actions-row {
       display: none;
       gap: 10px;
-      margin-top: 10px;
+      margin-top: 12px;
+      align-items: stretch;
     }
 
     .share-actions-row.visible {
       display: flex;
     }
 
-    .btn-secondary {
+    .share-copy-btn {
       flex: 1;
-      width: auto;
-      margin-top: 0;
+      min-height: 46px;
+      padding: 11px 16px;
+      border-radius: 15px;
+      background: linear-gradient(180deg, rgba(0, 180, 216, 0.2) 0%, rgba(0, 180, 216, 0.08) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(0, 180, 216, 0.42);
+      border-top-color: rgba(255, 255, 255, 0.35);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 800;
+      letter-spacing: 0.15px;
       display: inline-flex;
       align-items: center;
       justify-content: center;
+      gap: 8px;
+      box-shadow: 0 8px 20px rgba(0, 180, 216, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.25);
+    }
+
+    .share-copy-btn:hover {
+      border-color: var(--cyan);
+      box-shadow: 0 10px 24px rgba(0, 180, 216, 0.24), inset 0 1px 1px rgba(255, 255, 255, 0.35);
+    }
+
+    body.light-theme .share-copy-btn {
+      background: linear-gradient(180deg, rgba(255, 255, 255, 0.85) 0%, rgba(226, 234, 243, 0.88) 100%);
+      border-color: rgba(2, 132, 199, 0.38);
+      border-top-color: rgba(255, 255, 255, 0.95);
+      color: #0f172a;
     }
 
     .whatsapp-btn {
-      min-height: 44px;
-      padding: 12px 16px;
+      min-height: 46px;
+      padding: 11px 18px;
       border-radius: 15px;
-      background: rgba(37, 211, 102, 0.15);
-      border: 1px solid rgba(37, 211, 102, 0.45);
-      color: #22c55e;
+      background: linear-gradient(180deg, rgba(37, 211, 102, 0.24) 0%, rgba(37, 211, 102, 0.1) 100%);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid rgba(37, 211, 102, 0.48);
+      border-top-color: rgba(255, 255, 255, 0.35);
+      color: #34d399;
       font-size: 13px;
       font-weight: 800;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 6px;
+      gap: 7px;
       text-decoration: none;
       flex-shrink: 0;
+      box-shadow: 0 8px 20px rgba(37, 211, 102, 0.14), inset 0 1px 1px rgba(255, 255, 255, 0.22);
+    }
+
+    .whatsapp-btn:hover {
+      border-color: #34d399;
+      box-shadow: 0 10px 24px rgba(37, 211, 102, 0.24);
     }
 
     body.light-theme .whatsapp-btn {
-      background: rgba(22, 163, 74, 0.14);
+      background: linear-gradient(180deg, rgba(22, 163, 74, 0.18) 0%, rgba(22, 163, 74, 0.1) 100%);
       color: #15803d;
-      border-color: rgba(22, 163, 74, 0.38);
+      border-color: rgba(22, 163, 74, 0.42);
     }
 
     .btn-action {
@@ -835,10 +869,109 @@
 
     @media (min-width: 820px) {
       .profile-layout {
-        grid-template-columns: 0.95fr 1.05fr;
+        grid-template-columns: 0.92fr 1.08fr;
         gap: 20px;
         align-items: start;
       }
+    }
+
+    /* ЛИЧНЫЙ КАБИНЕТ РЕЦЕНЗИЙ ПОД ОСНОВНОЙ СЕТКОЙ */
+    .cabinet-reviews-section {
+      margin-top: 6px;
+    }
+
+    .cabinet-tabs-row {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 14px;
+      flex-wrap: wrap;
+    }
+
+    .cabinet-subtab-btn {
+      min-height: 36px;
+      padding: 7px 14px;
+      border-radius: 13px;
+      background: var(--glass-bg);
+      border: 1px solid var(--glass-border);
+      color: var(--text-sub);
+      font-size: 12px;
+      font-weight: 800;
+    }
+
+    .cabinet-subtab-btn.active {
+      color: var(--emerald);
+      background: rgba(0, 229, 153, 0.14);
+      border-color: rgba(0, 229, 153, 0.42);
+    }
+
+    .criteria-breakdown-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin: 10px 0 12px;
+    }
+
+    @media (min-width: 540px) {
+      .criteria-breakdown-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .criterion-mini-chip {
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 12px;
+      padding: 8px 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .criterion-mini-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--text-sub);
+    }
+
+    .criterion-mini-val {
+      font-size: 13px;
+      font-weight: 900;
+      color: var(--emerald);
+    }
+
+    .criterion-mini-bar {
+      width: 100%;
+      height: 4px;
+      border-radius: 99px;
+      background: var(--track-bg);
+      overflow: hidden;
+    }
+
+    .criterion-mini-fill {
+      height: 100%;
+      border-radius: 99px;
+      background: var(--grad-main);
+    }
+
+    .estimate-tag {
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--text-sub);
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      padding: 2px 7px;
+      border-radius: 8px;
+    }
+
+    .incoming-review-item {
+      background: var(--input-bg);
+      border: 1px solid var(--glass-border);
+      border-radius: 14px;
+      padding: 12px 14px;
+      margin-top: 10px;
     }
 
     .card {
@@ -1036,7 +1169,6 @@
       flex-wrap: wrap;
     }
 
-    /* ГЕНЕРАТИВНЫЕ АВАТАРЫ И ВЫБОР СТИЛЯ */
     .profile-avatar-shell {
       position: relative;
       width: 58px;
@@ -1943,8 +2075,14 @@
 
         <button type="button" class="btn-action ios-btn-tap" id="submitBtn">Submit Rating</button>
         <div id="shareActionsRow" class="share-actions-row">
-          <button type="button" class="btn-secondary ios-btn-tap" id="shareBtn">Copy Link</button>
-          <a id="whatsappShareLink" class="whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+          <button type="button" class="share-copy-btn ios-btn-tap" id="shareBtn">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span id="shareBtnLabel">Copy Link</span>
+          </button>
+          <a id="whatsappShareLink" class="whatsapp-btn" href="#" target="_blank" rel="noopener noreferrer">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
+            <span>WhatsApp</span>
+          </a>
         </div>
       </div>
     </div>
@@ -1966,7 +2104,7 @@
     <div class="page-header">
       <div>
         <h1>Your Profile & Submission</h1>
-        <p class="subtitle">Customize your generative avatar, earn XP, and boost your ideas</p>
+        <p class="subtitle">Track your detailed reviews, incoming feedback on your ideas, and rank perks</p>
       </div>
     </div>
 
@@ -1986,8 +2124,8 @@
           </div>
 
           <div class="project-tags">
-            <span class="tag ios-btn-tap" id="t_stat_reviews" onclick="openMyContentModal('reviews')">Ratings: —</span>
-            <span class="tag ios-btn-tap" id="t_stat_projects" onclick="openMyContentModal('projects')">Submitted: —</span>
+            <button type="button" class="tag ios-btn-tap" id="t_stat_reviews" onclick="switchCabinetSubtab('given')">Ratings: —</button>
+            <button type="button" class="tag ios-btn-tap" id="t_stat_projects" onclick="switchCabinetSubtab('incoming')">My Ideas: —</button>
           </div>
 
           <div class="xp-progress-wrap">
@@ -2069,7 +2207,8 @@
       </div>
 
       <div>
-        <div class="card" style="margin-bottom:24px;">
+        <!-- ФОРМА ПУБЛИКАЦИИ ПРОЕКТА -->
+        <div class="card" style="margin-bottom:16px;">
           <h3>Drop Your Idea (+50 XP & +40 HALL)</h3>
           <p>Want honest ratings and feedback from real people? Submit your app, website, or concept to the showcase.</p>
           <label for="newProjName" style="display:block; font-size:13px; font-weight:700; margin-bottom:6px;">Project Name</label>
@@ -2092,6 +2231,26 @@
           <div id="uploadGalleryGrid" class="upload-gallery-grid" style="display:none;"></div>
 
           <button type="button" class="btn-action ios-btn-tap" style="padding:15px;" id="submitProjBtn">Publish Project</button>
+        </div>
+
+        <!-- ЛИЧНЫЙ КАБИНЕТ: МОИ РЕЦЕНЗИИ И РЕЦЕНЗИИ НА МОИ ПРОЕКТЫ -->
+        <div class="card cabinet-reviews-section">
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
+            <div>
+              <h3 style="margin-bottom:2px;">Reviews Studio</h3>
+              <p style="margin-bottom:0; font-size:12px;">Detailed 4-criteria breakdowns for your ratings and submitted ideas</p>
+            </div>
+            <button type="button" class="share-icon-btn" onclick="refreshCabinetData()" title="Refresh reviews">↻</button>
+          </div>
+
+          <div class="cabinet-tabs-row">
+            <button type="button" class="cabinet-subtab-btn active" id="subtabGivenBtn" onclick="switchCabinetSubtab('given')">✍️ My Reviews</button>
+            <button type="button" class="cabinet-subtab-btn" id="subtabIncomingBtn" onclick="switchCabinetSubtab('incoming')">📥 Reviews on My Projects</button>
+          </div>
+
+          <div id="cabinetReviewsContainer">
+            <p style="font-size:13px; color:var(--text-sub);">Loading your reviews...</p>
+          </div>
         </div>
       </div>
     </div>
@@ -2205,7 +2364,6 @@
     return clean.slice(0, 2).toUpperCase();
   }
 
-  // Генеративный SVG-аватар с уникальным градиентом и геометрией по нику
   function renderAvatarSvg(seed, style = 'sigil') {
     const h = hashSeed(seed);
     const palette = AVATAR_PALETTES[h % AVATAR_PALETTES.length];
@@ -2260,8 +2418,7 @@
       `;
     }
 
-    // Default: 'sigil' (геометрический кристалл / звезда)
-    const sides = 3 + (h % 4); // 3, 4, 5 или 6 граней
+    const sides = 3 + (h % 4);
     let points = [];
     for (let i = 0; i < sides; i++) {
       const theta = (i * 2 * Math.PI) / sides - Math.PI / 2;
@@ -2305,6 +2462,7 @@
   let currentFeedFilter = 'all';
   let likedProjects = JSON.parse(localStorage.getItem('openhall_liked_projects') || '[]');
   let boostedProjects = JSON.parse(localStorage.getItem('openhall_boosted_projects') || '{}');
+  let localCriteriaMap = JSON.parse(localStorage.getItem('openhall_local_criteria_map') || '{}');
   let currentTheme = localStorage.getItem('openhall_theme') || 'dark';
   let currentTab = 'feed';
   let activeProject = 'Open Hall';
@@ -2312,6 +2470,242 @@
   let lastCardTapTime = 0;
   let lastCardTapName = '';
   let selectedAvatarStyle = localStorage.getItem('openhall_avatar_style') || 'sigil';
+
+  let cabinetSubtab = 'given';
+  let cabinetGivenReviews = [];
+  let cabinetMyProjects = [];
+  let cabinetIncomingReviewsMap = {};
+
+  function resolveReviewCriteria(reviewItem) {
+    const c = reviewItem.criteria || reviewItem.breakdown;
+    if (c && typeof c.idea === 'number' && typeof c.design === 'number' && typeof c.execution === 'number' && typeof c.vibe === 'number') {
+      return {
+        idea: Number(c.idea),
+        design: Number(c.design),
+        execution: Number(c.execution),
+        vibe: Number(c.vibe),
+        exact: true
+      };
+    }
+
+    const key = `${reviewItem.project || ''}::${reviewItem.score || ''}::${(reviewItem.comment || '').slice(0, 40)}`;
+    if (localCriteriaMap[key]) {
+      return { ...localCriteriaMap[key], exact: true };
+    }
+
+    const avg = Math.min(10, Math.max(1, Number(reviewItem.score) || 7));
+    const base = Math.round(avg);
+    const seed = hashSeed(`${reviewItem.project || ''}_${reviewItem.created_at || ''}_${avg}`);
+    const deltas = [((seed % 3) - 1), (((seed >> 2) % 3) - 1), (((seed >> 4) % 3) - 1), 0];
+    const raw = deltas.map(d => Math.min(10, Math.max(1, base + d)));
+    const sum = raw.reduce((a, b) => a + b, 0);
+    const targetSum = Math.round(avg * 4);
+    let diff = targetSum - sum;
+    for (let i = 0; i < raw.length && diff !== 0; i++) {
+      if (diff > 0 && raw[i] < 10) {
+        raw[i]++;
+        diff--;
+      } else if (diff < 0 && raw[i] > 1) {
+        raw[i]--;
+        diff++;
+      }
+    }
+
+    return {
+      idea: raw[0],
+      design: raw[1],
+      execution: raw[2],
+      vibe: raw[3],
+      exact: false
+    };
+  }
+
+  function renderCriteriaBreakdownHtml(criteriaObj) {
+    const items = [
+      { label: 'Idea', val: criteriaObj.idea },
+      { label: 'Design', val: criteriaObj.design },
+      { label: 'Execution', val: criteriaObj.execution },
+      { label: 'Vibe', val: criteriaObj.vibe }
+    ];
+
+    const estBadge = criteriaObj.exact ? '' : `<span class="estimate-tag" style="margin-bottom:6px; align-self:flex-start;">Est. split from avg</span>`;
+
+    return `
+      ${estBadge}
+      <div class="criteria-breakdown-grid">
+        ${items.map(it => {
+          const pct = Math.min(100, Math.max(10, (Number(it.val) / 10) * 100));
+          return `
+            <div class="criterion-mini-chip">
+              <div class="criterion-mini-top">
+                <span>${it.label}</span>
+                <span class="criterion-mini-val">${it.val}/10</span>
+              </div>
+              <div class="criterion-mini-bar">
+                <div class="criterion-mini-fill" style="width:${pct}%"></div>
+              </div>
+            </div>
+          `;
+        }).join('')}
+      </div>
+    `;
+  }
+
+  function switchCabinetSubtab(tabName) {
+    cabinetSubtab = tabName === 'incoming' ? 'incoming' : 'given';
+    document.getElementById('subtabGivenBtn')?.classList.toggle('active', cabinetSubtab === 'given');
+    document.getElementById('subtabIncomingBtn')?.classList.toggle('active', cabinetSubtab === 'incoming');
+    renderCabinetReviewsContent();
+  }
+
+  function renderCabinetReviewsContent() {
+    const container = document.getElementById('cabinetReviewsContainer');
+    if (!container) return;
+
+    if (cabinetSubtab === 'given') {
+      if (!cabinetGivenReviews || cabinetGivenReviews.length === 0) {
+        container.innerHTML = `
+          <p style="font-size:13px; color:var(--text-sub); margin-bottom:10px;">You haven't submitted any ratings yet. Rate a project in the feed to see your 4-criteria breakdown here.</p>
+          <button type="button" class="btn-small ios-btn-tap" onclick="switchTab('feed')">Go to Feed</button>
+        `;
+        return;
+      }
+
+      container.innerHTML = cabinetGivenReviews.map(r => {
+        const crit = resolveReviewCriteria(r);
+        const safeProj = escapeHtml(r.project || 'Project');
+        const commentHtml = r.comment
+          ? `<div class="review-comment-text" style="font-size:13px; color:var(--text-main); line-height:1.45; margin-bottom:8px;">“${escapeHtml(r.comment)}”</div>`
+          : `<div style="font-size:12px; color:var(--text-sub); font-style:italic; margin-bottom:8px;">No text note left</div>`;
+
+        return `
+          <div class="card" style="margin-bottom:12px; padding:14px 16px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
+              <div>
+                <h4 class="selectable-text" style="font-size:15px; font-weight:800;">${safeProj}</h4>
+                <span style="font-size:11px; color:var(--cyan); font-weight:700;">${escapeHtml(r.verdict || 'Rated')} • ${formatReviewDate(r.created_at)}</span>
+              </div>
+              <span style="font-size:16px; font-weight:900; color:var(--emerald);">${r.score} / 10</span>
+            </div>
+            ${renderCriteriaBreakdownHtml(crit)}
+            ${commentHtml}
+            <div style="display:flex; gap:8px; flex-wrap:wrap;">
+              <button type="button" class="read-reviews-btn ios-btn-tap" onclick="openReviews(${JSON.stringify(r.project || '')})">All Reviews →</button>
+              <button type="button" class="tag ios-btn-tap" style="min-height:32px;" onclick="startScoring(${JSON.stringify(r.project || '')})">Update Rating</button>
+            </div>
+          </div>
+        `;
+      }).join('');
+      return;
+    }
+
+    // Вкладка "Reviews on My Projects"
+    const myOwnedProjects = [...(cabinetMyProjects || [])];
+    // Также добавим проекты из ленты, созданные текущим guestId, если бэкенд вернул их отдельно
+    allProjectsData.forEach(p => {
+      if (p.submitted_by === guestUser.guestId && !myOwnedProjects.some(mp => mp.name === p.name)) {
+        myOwnedProjects.push(p);
+      }
+    });
+
+    if (!myOwnedProjects.length) {
+      container.innerHTML = `
+        <p style="font-size:13px; color:var(--text-sub); margin-bottom:10px;">You haven't published any ideas yet. Drop your first idea above to collect detailed ratings.</p>
+      `;
+      return;
+    }
+
+    container.innerHTML = myOwnedProjects.map(proj => {
+      const pName = proj.name || 'Untitled Project';
+      const safeName = escapeHtml(pName);
+      const stat = scoresMap[pName];
+      const avgText = stat && stat.total_votes > 0 ? `${stat.avg_score} / 10` : 'No votes yet';
+      const votesText = stat && stat.total_votes > 0 ? `${stat.total_votes} votes` : '0 votes';
+      const incomingList = cabinetIncomingReviewsMap[pName] || [];
+
+      let reviewsListHtml = '';
+      if (incomingList.length > 0) {
+        reviewsListHtml = incomingList.map(rev => {
+          const revCrit = resolveReviewCriteria(rev);
+          const author = rev.author_name || 'Reviewer';
+          return `
+            <div class="incoming-review-item">
+              <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
+                <div class="author-badge" style="padding:2px 9px 2px 3px; min-height:28px;">
+                  <div class="author-avatar-svg" style="width:20px; height:20px;">${renderAvatarSvg(author, 'sigil')}</div>
+                  <span class="author-name-text selectable-text">${escapeHtml(author)}</span>
+                </div>
+                <span style="font-size:13px; font-weight:900; color:var(--emerald);">${rev.score} / 10</span>
+              </div>
+              ${renderCriteriaBreakdownHtml(revCrit)}
+              <div class="review-comment-text" style="font-size:12px; color:var(--text-main); line-height:1.4;">${escapeHtml(rev.comment || 'No comment')}</div>
+              <div style="font-size:10px; color:var(--text-sub); margin-top:4px;">${formatReviewDate(rev.created_at)}</div>
+            </div>
+          `;
+        }).join('');
+      } else {
+        reviewsListHtml = `<div style="font-size:12px; color:var(--text-sub); margin-top:8px;">No individual review notes fetched yet. Tap “Inspect All Reviews” to open the live thread.</div>`;
+      }
+
+      return `
+        <div class="card" style="margin-bottom:12px; padding:14px 16px;">
+          <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
+            <div>
+              <h4 class="selectable-text" style="font-size:15px; font-weight:800;">${safeName}</h4>
+              <span style="font-size:11px; color:var(--text-sub); font-weight:700;">${votesText} • ${isProjectBoosted(pName) ? '⚡ Boosted' : 'Standard'}</span>
+            </div>
+            <span class="score-pill">★ ${avgText}</span>
+          </div>
+          <p style="font-size:13px; color:var(--text-sub); margin-bottom:8px;">${escapeHtml(proj.description || '')}</p>
+          ${reviewsListHtml}
+          <div style="display:flex; gap:8px; margin-top:10px; flex-wrap:wrap;">
+            <button type="button" class="read-reviews-btn ios-btn-tap" onclick="openReviews(${JSON.stringify(pName)})">Inspect All Reviews →</button>
+          </div>
+        </div>
+      `;
+    }).join('');
+  }
+
+  async function refreshCabinetData() {
+    try {
+      const [revRes, projRes] = await Promise.all([
+        fetch(`${API_URL}/api/profile/my-content?type=reviews&guestId=${encodeURIComponent(guestUser.guestId)}&guestName=${encodeURIComponent(guestUser.guestName)}`),
+        fetch(`${API_URL}/api/profile/my-content?type=projects&guestId=${encodeURIComponent(guestUser.guestId)}&guestName=${encodeURIComponent(guestUser.guestName)}`)
+      ]);
+
+      if (revRes.ok) {
+        const revData = await revRes.json();
+        cabinetGivenReviews = revData.items || [];
+      }
+      if (projRes.ok) {
+        const projData = await projRes.json();
+        cabinetMyProjects = projData.items || [];
+      }
+
+      // Подтягиваем отзывы по проектам пользователя, если они есть в ленте
+      const candidateProjects = [...cabinetMyProjects];
+      allProjectsData.forEach(p => {
+        if (p.submitted_by === guestUser.guestId && !candidateProjects.some(cp => cp.name === p.name)) {
+          candidateProjects.push(p);
+        }
+      });
+
+      const nextIncomingMap = {};
+      await Promise.all(candidateProjects.slice(0, 8).map(async (p) => {
+        if (!p.name) return;
+        try {
+          const r = await fetch(`${API_URL}/api/reviews?project=${encodeURIComponent(p.name)}`);
+          if (r.ok) {
+            const list = await r.json();
+            nextIncomingMap[p.name] = Array.isArray(list) ? list : [];
+          }
+        } catch (e) {}
+      }));
+      cabinetIncomingReviewsMap = nextIncomingMap;
+    } catch (e) {}
+
+    renderCabinetReviewsContent();
+  }
 
   function refreshAvatarPreviews(nameSeed) {
     const seed = (nameSeed || guestUser.guestName || 'OpenHall').trim();
@@ -2510,6 +2904,7 @@
 
     syncRewardsUi();
     renderFeedList();
+    renderCabinetReviewsContent();
     showToast(`⚡ "${projName}" is now featured at the top of the feed!`);
   }
 
@@ -2612,12 +3007,15 @@
   function configureShareActions(projName, scoreVal = null) {
     const row = document.getElementById('shareActionsRow');
     const waLink = document.getElementById('whatsappShareLink');
+    const labelEl = document.getElementById('shareBtnLabel');
     if (!row) return;
-    const { directUrl, shareText } = buildShareUrlAndText(projName, scoreVal);
+    const { shareText } = buildShareUrlAndText(projName, scoreVal);
     if (waLink) {
       waLink.href = `https://wa.me/?text=${encodeURIComponent(shareText)}`;
     }
-    shareBtn.textContent = scoreVal ? `Copy Link (${scoreVal}/10)` : 'Copy Link';
+    if (labelEl) {
+      labelEl.textContent = scoreVal ? `Copy Link (${scoreVal}/10)` : 'Copy Link';
+    }
     row.classList.add('visible');
   }
 
@@ -3055,6 +3453,7 @@
         livePill.textContent = `${allProjectsData.length} Ideas Live`;
       }
       renderFeedList();
+      if (currentTab === 'profile') refreshCabinetData();
     } catch (err) {
       if (retryCount < 2) {
         feedContainer.innerHTML = `<div class="card"><p>Waking up server... connecting automatically...</p></div>`;
@@ -3158,6 +3557,7 @@
               <span style="font-size:14px; font-weight:800; color:var(--emerald);">${r.score} / 10</span>
             </div>
             <div style="font-size:11px; color:var(--cyan); margin-bottom:6px; font-weight:700;">${escapeHtml(r.verdict)}</div>
+            ${renderCriteriaBreakdownHtml(resolveReviewCriteria(r))}
             <p class="review-comment-text" style="font-size:13px; color:var(--text-main); margin-bottom:6px;">${escapeHtml(r.comment || 'No comment')}</p>
             <div style="font-size:11px; color:var(--text-sub);">${new Date(r.created_at).toLocaleDateString()}</div>
           </div>
@@ -3287,7 +3687,7 @@
     const revEl = document.getElementById('t_stat_reviews');
     const projEl = document.getElementById('t_stat_projects');
     if (revEl) revEl.textContent = `Ratings: ${r === null ? '—' : r}`;
-    if (projEl) projEl.textContent = `Submitted: ${p === null ? '—' : p}`;
+    if (projEl) projEl.textContent = `My Ideas: ${p === null ? '—' : p}`;
     syncRewardsUi();
   }
 
@@ -3312,6 +3712,7 @@
       }
     } catch (err) {}
     renderProfileStats();
+    refreshCabinetData();
   }
 
   async function saveCustomProfile() {
@@ -3493,6 +3894,12 @@
     if (isSubmitting) return;
     isSubmitting = true;
 
+    const criteriaSnapshot = {
+      idea: Number(sliders[0].el.value),
+      design: Number(sliders[1].el.value),
+      execution: Number(sliders[2].el.value),
+      vibe: Number(sliders[3].el.value)
+    };
     const scoreVal = parseFloat(totalEl.textContent);
     const verdictVal = verdictEl.textContent;
     const commentText = document.getElementById('comment').value.trim();
@@ -3502,6 +3909,7 @@
       guestName: guestUser.guestName,
       project: activeProject,
       score: scoreVal,
+      criteria: criteriaSnapshot,
       verdict: verdictVal,
       comment: commentText
     };
@@ -3516,6 +3924,11 @@
         body: JSON.stringify(payload)
       });
       if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
+
+      // Сохраняем точную разбивку по 4 критериям локально для личного кабинета
+      const mapKey = `${activeProject}::${scoreVal}::${commentText.slice(0, 40)}`;
+      localCriteriaMap[mapKey] = criteriaSnapshot;
+      localStorage.setItem('openhall_local_criteria_map', JSON.stringify(localCriteriaMap));
 
       const state = getRewardsState();
       const { current } = getTierForXp(computeTotalXp());
