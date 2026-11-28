@@ -875,7 +875,6 @@
       }
     }
 
-    /* ЛИЧНЫЙ КАБИНЕТ РЕЦЕНЗИЙ ПОД ОСНОВНОЙ СЕТКОЙ */
     .cabinet-reviews-section {
       margin-top: 6px;
     }
@@ -964,6 +963,28 @@
       border: 1px solid var(--tag-border);
       padding: 2px 7px;
       border-radius: 8px;
+    }
+
+    .status-chip {
+      font-size: 10px;
+      font-weight: 800;
+      padding: 3px 8px;
+      border-radius: 9px;
+      background: var(--tag-bg);
+      border: 1px solid var(--tag-border);
+      color: var(--text-sub);
+    }
+
+    .cabinet-diag-footer {
+      margin-top: 12px;
+      padding-top: 10px;
+      border-top: 1px solid var(--tag-border);
+      font-size: 11px;
+      color: var(--text-sub);
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
     }
 
     .incoming-review-item {
@@ -2251,6 +2272,10 @@
           <div id="cabinetReviewsContainer">
             <p style="font-size:13px; color:var(--text-sub);">Loading your reviews...</p>
           </div>
+
+          <div id="cabinetDiagFooter" class="cabinet-diag-footer">
+            <span>Syncing with server...</span>
+          </div>
         </div>
       </div>
     </div>
@@ -2463,6 +2488,8 @@
   let likedProjects = JSON.parse(localStorage.getItem('openhall_liked_projects') || '[]');
   let boostedProjects = JSON.parse(localStorage.getItem('openhall_boosted_projects') || '{}');
   let localCriteriaMap = JSON.parse(localStorage.getItem('openhall_local_criteria_map') || '{}');
+  let localGivenReviews = JSON.parse(localStorage.getItem('openhall_local_given_reviews') || '[]');
+  let localSubmittedProjects = JSON.parse(localStorage.getItem('openhall_local_submitted_projects') || '[]');
   let currentTheme = localStorage.getItem('openhall_theme') || 'dark';
   let currentTab = 'feed';
   let activeProject = 'Open Hall';
@@ -2475,6 +2502,50 @@
   let cabinetGivenReviews = [];
   let cabinetMyProjects = [];
   let cabinetIncomingReviewsMap = {};
+  let lastServerSyncMeta = 'Not synced yet';
+
+  function extractArrayFromPayload(payload, preferredKeys = []) {
+    if (Array.isArray(payload)) return payload;
+    if (!payload || typeof payload !== 'object') return [];
+    for (const k of preferredKeys) {
+      if (Array.isArray(payload[k])) return payload[k];
+    }
+    if (payload.data && typeof payload.data === 'object') {
+      for (const k of preferredKeys) {
+        if (Array.isArray(payload.data[k])) return payload.data[k];
+      }
+      if (Array.isArray(payload.data)) return payload.data;
+    }
+    return [];
+  }
+
+  function mergeUniqueReviews(serverList, localList) {
+    const merged = [...(serverList || [])];
+    (localList || []).forEach(loc => {
+      const exists = merged.some(srv =>
+        (srv.project || '') === (loc.project || '') &&
+        Number(srv.score) === Number(loc.score) &&
+        (srv.comment || '').trim() === (loc.comment || '').trim()
+      );
+      if (!exists) merged.unshift(loc);
+    });
+    return merged;
+  }
+
+  function mergeUniqueProjects(serverList, localList) {
+    const merged = [...(serverList || [])];
+    (localList || []).forEach(loc => {
+      const exists = merged.some(srv => (srv.name || '').toLowerCase() === (loc.name || '').toLowerCase());
+      if (!exists) merged.unshift(loc);
+    });
+    allProjectsData.forEach(p => {
+      if (p.submitted_by === guestUser.guestId) {
+        const exists = merged.some(item => (item.name || '').toLowerCase() === (p.name || '').toLowerCase());
+        if (!exists) merged.unshift(p);
+      }
+    });
+    return merged;
+  }
 
   function resolveReviewCriteria(reviewItem) {
     const c = reviewItem.criteria || reviewItem.breakdown;
@@ -2560,12 +2631,20 @@
 
   function renderCabinetReviewsContent() {
     const container = document.getElementById('cabinetReviewsContainer');
+    const diagEl = document.getElementById('cabinetDiagFooter');
     if (!container) return;
+
+    if (diagEl) {
+      diagEl.innerHTML = `
+        <span>${escapeHtml(lastServerSyncMeta)}</span>
+        <span class="selectable-text">ID: ${escapeHtml(guestUser.guestId.slice(-8))}</span>
+      `;
+    }
 
     if (cabinetSubtab === 'given') {
       if (!cabinetGivenReviews || cabinetGivenReviews.length === 0) {
         container.innerHTML = `
-          <p style="font-size:13px; color:var(--text-sub); margin-bottom:10px;">You haven't submitted any ratings yet. Rate a project in the feed to see your 4-criteria breakdown here.</p>
+          <p style="font-size:13px; color:var(--text-sub); margin-bottom:10px;">No reviews found for your account yet. Rate any idea in the feed to build your review history.</p>
           <button type="button" class="btn-small ios-btn-tap" onclick="switchTab('feed')">Go to Feed</button>
         `;
         return;
@@ -2573,7 +2652,8 @@
 
       container.innerHTML = cabinetGivenReviews.map(r => {
         const crit = resolveReviewCriteria(r);
-        const safeProj = escapeHtml(r.project || 'Project');
+        const projName = r.project || r.project_name || 'Project';
+        const safeProj = escapeHtml(projName);
         const commentHtml = r.comment
           ? `<div class="review-comment-text" style="font-size:13px; color:var(--text-main); line-height:1.45; margin-bottom:8px;">“${escapeHtml(r.comment)}”</div>`
           : `<div style="font-size:12px; color:var(--text-sub); font-style:italic; margin-bottom:8px;">No text note left</div>`;
@@ -2590,8 +2670,8 @@
             ${renderCriteriaBreakdownHtml(crit)}
             ${commentHtml}
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
-              <button type="button" class="read-reviews-btn ios-btn-tap" onclick="openReviews(${JSON.stringify(r.project || '')})">All Reviews →</button>
-              <button type="button" class="tag ios-btn-tap" style="min-height:32px;" onclick="startScoring(${JSON.stringify(r.project || '')})">Update Rating</button>
+              <button type="button" class="read-reviews-btn ios-btn-tap" onclick="openReviews(${JSON.stringify(projName)})">All Reviews →</button>
+              <button type="button" class="tag ios-btn-tap" style="min-height:32px;" onclick="startScoring(${JSON.stringify(projName)})">Update Rating</button>
             </div>
           </div>
         `;
@@ -2599,35 +2679,28 @@
       return;
     }
 
-    // Вкладка "Reviews on My Projects"
-    const myOwnedProjects = [...(cabinetMyProjects || [])];
-    // Также добавим проекты из ленты, созданные текущим guestId, если бэкенд вернул их отдельно
-    allProjectsData.forEach(p => {
-      if (p.submitted_by === guestUser.guestId && !myOwnedProjects.some(mp => mp.name === p.name)) {
-        myOwnedProjects.push(p);
-      }
-    });
-
+    const myOwnedProjects = cabinetMyProjects || [];
     if (!myOwnedProjects.length) {
       container.innerHTML = `
-        <p style="font-size:13px; color:var(--text-sub); margin-bottom:10px;">You haven't published any ideas yet. Drop your first idea above to collect detailed ratings.</p>
+        <p style="font-size:13px; color:var(--text-sub); margin-bottom:10px;">No submitted ideas found yet. Use “Drop Your Idea” above to publish your first project.</p>
       `;
       return;
     }
 
     container.innerHTML = myOwnedProjects.map(proj => {
-      const pName = proj.name || 'Untitled Project';
+      const pName = proj.name || proj.project_name || 'Untitled Project';
       const safeName = escapeHtml(pName);
       const stat = scoresMap[pName];
       const avgText = stat && stat.total_votes > 0 ? `${stat.avg_score} / 10` : 'No votes yet';
       const votesText = stat && stat.total_votes > 0 ? `${stat.total_votes} votes` : '0 votes';
       const incomingList = cabinetIncomingReviewsMap[pName] || [];
+      const statusLabel = proj.status === 'pending' ? '⏳ Pending' : (proj.status === 'rejected' ? '❌ Rejected' : '✅ Published');
 
       let reviewsListHtml = '';
       if (incomingList.length > 0) {
         reviewsListHtml = incomingList.map(rev => {
           const revCrit = resolveReviewCriteria(rev);
-          const author = rev.author_name || 'Reviewer';
+          const author = rev.author_name || rev.guestName || 'Reviewer';
           return `
             <div class="incoming-review-item">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px;">
@@ -2644,14 +2717,17 @@
           `;
         }).join('');
       } else {
-        reviewsListHtml = `<div style="font-size:12px; color:var(--text-sub); margin-top:8px;">No individual review notes fetched yet. Tap “Inspect All Reviews” to open the live thread.</div>`;
+        reviewsListHtml = `<div style="font-size:12px; color:var(--text-sub); margin-top:8px;">No individual reviews listed yet. Tap “Inspect All Reviews” to check live reviews.</div>`;
       }
 
       return `
         <div class="card" style="margin-bottom:12px; padding:14px 16px;">
           <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:8px; margin-bottom:6px;">
             <div>
-              <h4 class="selectable-text" style="font-size:15px; font-weight:800;">${safeName}</h4>
+              <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+                <h4 class="selectable-text" style="font-size:15px; font-weight:800;">${safeName}</h4>
+                <span class="status-chip">${statusLabel}</span>
+              </div>
               <span style="font-size:11px; color:var(--text-sub); font-weight:700;">${votesText} • ${isProjectBoosted(pName) ? '⚡ Boosted' : 'Standard'}</span>
             </div>
             <span class="score-pill">★ ${avgText}</span>
@@ -2667,42 +2743,53 @@
   }
 
   async function refreshCabinetData() {
+    const queryBase = `guestId=${encodeURIComponent(guestUser.guestId)}&guest_id=${encodeURIComponent(guestUser.guestId)}&guestName=${encodeURIComponent(guestUser.guestName)}&guest_name=${encodeURIComponent(guestUser.guestName)}`;
+    let srvReviews = [];
+    let srvProjects = [];
+    let serverOk = false;
+
     try {
       const [revRes, projRes] = await Promise.all([
-        fetch(`${API_URL}/api/profile/my-content?type=reviews&guestId=${encodeURIComponent(guestUser.guestId)}&guestName=${encodeURIComponent(guestUser.guestName)}`),
-        fetch(`${API_URL}/api/profile/my-content?type=projects&guestId=${encodeURIComponent(guestUser.guestId)}&guestName=${encodeURIComponent(guestUser.guestName)}`)
+        fetch(`${API_URL}/api/profile/my-content?type=reviews&${queryBase}`),
+        fetch(`${API_URL}/api/profile/my-content?type=projects&${queryBase}`)
       ]);
 
       if (revRes.ok) {
+        serverOk = true;
         const revData = await revRes.json();
-        cabinetGivenReviews = revData.items || [];
+        srvReviews = extractArrayFromPayload(revData, ['items', 'reviews', 'ratings']);
       }
       if (projRes.ok) {
+        serverOk = true;
         const projData = await projRes.json();
-        cabinetMyProjects = projData.items || [];
+        srvProjects = extractArrayFromPayload(projData, ['items', 'projects']);
       }
-
-      // Подтягиваем отзывы по проектам пользователя, если они есть в ленте
-      const candidateProjects = [...cabinetMyProjects];
-      allProjectsData.forEach(p => {
-        if (p.submitted_by === guestUser.guestId && !candidateProjects.some(cp => cp.name === p.name)) {
-          candidateProjects.push(p);
-        }
-      });
-
-      const nextIncomingMap = {};
-      await Promise.all(candidateProjects.slice(0, 8).map(async (p) => {
-        if (!p.name) return;
-        try {
-          const r = await fetch(`${API_URL}/api/reviews?project=${encodeURIComponent(p.name)}`);
-          if (r.ok) {
-            const list = await r.json();
-            nextIncomingMap[p.name] = Array.isArray(list) ? list : [];
-          }
-        } catch (e) {}
-      }));
-      cabinetIncomingReviewsMap = nextIncomingMap;
     } catch (e) {}
+
+    cabinetGivenReviews = mergeUniqueReviews(srvReviews, localGivenReviews);
+    cabinetMyProjects = mergeUniqueProjects(srvProjects, localSubmittedProjects);
+
+    profileStats.reviews_count = cabinetGivenReviews.length;
+    profileStats.projects_submitted = cabinetMyProjects.length;
+    renderProfileStats();
+
+    lastServerSyncMeta = serverOk
+      ? `API: ${srvReviews.length} rev, ${srvProjects.length} proj • Total: ${cabinetGivenReviews.length}/${cabinetMyProjects.length}`
+      : `Offline/Fallback • Total: ${cabinetGivenReviews.length}/${cabinetMyProjects.length}`;
+
+    const nextIncomingMap = {};
+    await Promise.all((cabinetMyProjects || []).slice(0, 8).map(async (p) => {
+      const pName = p.name || p.project_name;
+      if (!pName) return;
+      try {
+        const r = await fetch(`${API_URL}/api/reviews?project=${encodeURIComponent(pName)}`);
+        if (r.ok) {
+          const payload = await r.json();
+          nextIncomingMap[pName] = extractArrayFromPayload(payload, ['reviews', 'items']);
+        }
+      } catch (e) {}
+    }));
+    cabinetIncomingReviewsMap = nextIncomingMap;
 
     renderCabinetReviewsContent();
   }
@@ -3432,19 +3519,22 @@
         fetch(`${API_URL}/api/leaderboard`).catch(() => null)
       ]);
 
-      const projects = await projRes.json();
-      allProjectsData = projects || [];
+      const projPayload = await projRes.json();
+      allProjectsData = extractArrayFromPayload(projPayload, ['projects', 'items']);
       populateBoostDropdown();
 
       if (lbRes && lbRes.ok) {
-        const lbItems = await lbRes.json();
-        leaderboardData = lbItems || [];
+        const lbPayload = await lbRes.json();
+        leaderboardData = extractArrayFromPayload(lbPayload, ['leaderboard', 'items']);
         scoresMap = {};
         leaderboardData.forEach(item => {
-          scoresMap[item.project_name] = {
-            avg_score: item.avg_score,
-            total_votes: item.total_votes
-          };
+          const nameKey = item.project_name || item.name;
+          if (nameKey) {
+            scoresMap[nameKey] = {
+              avg_score: item.avg_score,
+              total_votes: item.total_votes
+            };
+          }
         });
       }
 
@@ -3468,8 +3558,8 @@
     const listContainer = document.getElementById('leaderboard-list');
     try {
       const res = await fetch(`${API_URL}/api/leaderboard`);
-      const items = await res.json();
-      leaderboardData = items || [];
+      const payload = await res.json();
+      leaderboardData = extractArrayFromPayload(payload, ['leaderboard', 'items']);
 
       if (!leaderboardData.length) {
         listContainer.innerHTML = `
@@ -3485,7 +3575,8 @@
 
       listContainer.innerHTML = leaderboardData.map((item, index) => {
         const medal = index === 0 ? '🥇' : (index === 1 ? '🥈' : (index === 2 ? '🥉' : String(index + 1).padStart(2, '0')));
-        const safeDisplayName = escapeHtml(item.project_name);
+        const pName = item.project_name || item.name || 'Project';
+        const safeDisplayName = escapeHtml(pName);
         const delay = Math.min(index * 50, 360);
         return `
           <div class="rank-item ios-btn-tap" data-lb-idx="${index}" style="animation-delay:${delay}ms" onclick="openLeaderboardReviewsByIndex(${index})">
@@ -3512,7 +3603,8 @@
 
   function openLeaderboardReviewsByIndex(idx) {
     const item = leaderboardData[idx];
-    if (item && item.project_name) openReviews(item.project_name);
+    const pName = item?.project_name || item?.name;
+    if (pName) openReviews(pName);
   }
 
   async function openMyContentModal(type) {
@@ -3525,10 +3617,13 @@
     title.textContent = (type === 'projects') ? 'My Submitted Projects' : 'My Ratings';
 
     try {
-      const url = `${API_URL}/api/profile/my-content?type=${type}&guestId=${encodeURIComponent(guestUser.guestId)}&guestName=${encodeURIComponent(guestUser.guestName)}`;
+      const url = `${API_URL}/api/profile/my-content?type=${type}&guestId=${encodeURIComponent(guestUser.guestId)}&guest_id=${encodeURIComponent(guestUser.guestId)}&guestName=${encodeURIComponent(guestUser.guestName)}`;
       const res = await fetch(url);
       const data = await res.json();
-      const items = data.items || [];
+      const rawItems = extractArrayFromPayload(data, ['items', type === 'projects' ? 'projects' : 'reviews']);
+      const items = type === 'projects'
+        ? mergeUniqueProjects(rawItems, localSubmittedProjects)
+        : mergeUniqueReviews(rawItems, localGivenReviews);
 
       if (items.length === 0) {
         body.innerHTML = `<p style="color:var(--text-sub);">Nothing here yet.</p>`;
@@ -3545,7 +3640,7 @@
                 <span style="font-size:11px; font-weight:700;">${statusText}</span>
               </div>
               <p style="font-size:13px; color:var(--text-sub); margin-bottom:8px;">${escapeHtml(p.description)}</p>
-              <div style="font-size:11px; color:var(--text-sub);">${new Date(p.created_at).toLocaleDateString()}</div>
+              <div style="font-size:11px; color:var(--text-sub);">${formatReviewDate(p.created_at)}</div>
             </div>
           `;
         }).join('');
@@ -3553,13 +3648,13 @@
         body.innerHTML = items.map(r => `
           <div class="card" style="margin-bottom:10px; padding:14px;">
             <div style="display:flex; justify-content:space-between; margin-bottom:6px;">
-              <h4 class="selectable-text" style="font-size:15px; font-weight:800;">${escapeHtml(r.project)}</h4>
+              <h4 class="selectable-text" style="font-size:15px; font-weight:800;">${escapeHtml(r.project || r.project_name)}</h4>
               <span style="font-size:14px; font-weight:800; color:var(--emerald);">${r.score} / 10</span>
             </div>
-            <div style="font-size:11px; color:var(--cyan); margin-bottom:6px; font-weight:700;">${escapeHtml(r.verdict)}</div>
+            <div style="font-size:11px; color:var(--cyan); margin-bottom:6px; font-weight:700;">${escapeHtml(r.verdict || '')}</div>
             ${renderCriteriaBreakdownHtml(resolveReviewCriteria(r))}
             <p class="review-comment-text" style="font-size:13px; color:var(--text-main); margin-bottom:6px;">${escapeHtml(r.comment || 'No comment')}</p>
-            <div style="font-size:11px; color:var(--text-sub);">${new Date(r.created_at).toLocaleDateString()}</div>
+            <div style="font-size:11px; color:var(--text-sub);">${formatReviewDate(r.created_at)}</div>
           </div>
         `).join('');
       }
@@ -3619,10 +3714,13 @@
   const reviewsModalBody = document.getElementById('reviews-modal-body');
 
   function formatReviewDate(iso) {
+    if (!iso) return 'Recent';
     try {
-      return new Date(iso).toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' });
+      const d = new Date(iso);
+      if (isNaN(d.getTime())) return 'Recent';
+      return d.toLocaleDateString('en-US', { day: '2-digit', month: 'short', year: 'numeric' });
     } catch (e) {
-      return '';
+      return 'Recent';
     }
   }
 
@@ -3641,7 +3739,8 @@
 
     try {
       const res = await fetch(`${API_URL}/api/reviews?project=${encodeURIComponent(projectName)}`);
-      const reviews = await res.json();
+      const payload = await res.json();
+      const reviews = extractArrayFromPayload(payload, ['reviews', 'items']);
 
       if (!reviews || reviews.length === 0) {
         reviewsModalBody.innerHTML = `<p>No reviews yet for this project. Be the first to rate it!</p>`;
@@ -3652,7 +3751,7 @@
         const commentHtml = r.comment
           ? `<div class="review-comment-text" style="font-size:13px; color:var(--text-main); line-height:1.45; margin-bottom:8px;">${escapeHtml(r.comment)}</div>`
           : `<div style="font-size:13px; color:var(--text-sub); font-style:italic; margin-bottom:8px;">No comment</div>`;
-        const revAuthor = r.author_name || 'Member';
+        const revAuthor = r.author_name || r.guestName || 'Member';
         const revStyle = (revAuthor === guestUser.guestName) ? selectedAvatarStyle : 'sigil';
 
         return `
@@ -3663,7 +3762,7 @@
             </div>
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
               <span style="font-size:15px; font-weight:800; color:var(--emerald);">${r.score} / 10</span>
-              <span style="font-size:11px; color:var(--cyan); font-weight:700;">${escapeHtml(r.verdict)}</span>
+              <span style="font-size:11px; color:var(--cyan); font-weight:700;">${escapeHtml(r.verdict || '')}</span>
             </div>
             ${commentHtml}
             <div style="font-size:11px; color:var(--text-sub);">${formatReviewDate(r.created_at)}</div>
@@ -3697,18 +3796,21 @@
     selectAvatarStyle(selectedAvatarStyle);
 
     try {
-      const url = `${API_URL}/api/profile?guestId=${encodeURIComponent(guestUser.guestId)}&guestName=${encodeURIComponent(guestUser.guestName)}`;
+      const url = `${API_URL}/api/profile?guestId=${encodeURIComponent(guestUser.guestId)}&guest_id=${encodeURIComponent(guestUser.guestId)}&guestName=${encodeURIComponent(guestUser.guestName)}`;
       const res = await fetch(url);
       const data = await res.json();
-      if (data.available && data.user) {
+      if (data && data.user) {
         const u = data.user;
-        profileStats.reviews_count = data.reviews_count || 0;
-        profileStats.projects_submitted = data.projects_submitted || 0;
-
         const displayName = u.custom_handle || u.name || guestUser.guestName;
         document.getElementById('user_display_name').textContent = displayName;
         document.getElementById('customHandleInput').value = displayName;
         refreshAvatarPreviews(displayName);
+      }
+      if (typeof data.reviews_count === 'number') {
+        profileStats.reviews_count = data.reviews_count;
+      }
+      if (typeof data.projects_submitted === 'number') {
+        profileStats.projects_submitted = data.projects_submitted;
       }
     } catch (err) {}
     renderProfileStats();
@@ -3732,6 +3834,7 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           guestId: guestUser.guestId,
+          guest_id: guestUser.guestId,
           guestName: newName,
           custom_handle: newName
         })
@@ -3739,6 +3842,7 @@
       showToast('Profile & generative avatar updated!');
       document.getElementById('user_display_name').textContent = newName;
       fetchFeed();
+      refreshCabinetData();
     } catch (e) {
       showToast('Failed to save profile.');
     }
@@ -3906,6 +4010,7 @@
 
     const payload = {
       guestId: guestUser.guestId,
+      guest_id: guestUser.guestId,
       guestName: guestUser.guestName,
       project: activeProject,
       score: scoreVal,
@@ -3925,10 +4030,19 @@
       });
       if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
 
-      // Сохраняем точную разбивку по 4 критериям локально для личного кабинета
       const mapKey = `${activeProject}::${scoreVal}::${commentText.slice(0, 40)}`;
       localCriteriaMap[mapKey] = criteriaSnapshot;
       localStorage.setItem('openhall_local_criteria_map', JSON.stringify(localCriteriaMap));
+
+      localGivenReviews.unshift({
+        project: activeProject,
+        score: scoreVal,
+        criteria: criteriaSnapshot,
+        verdict: verdictVal,
+        comment: commentText,
+        created_at: new Date().toISOString()
+      });
+      localStorage.setItem('openhall_local_given_reviews', JSON.stringify(localGivenReviews.slice(0, 50)));
 
       const state = getRewardsState();
       const { current } = getTierForXp(computeTotalXp());
@@ -3983,6 +4097,7 @@
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({
           guestId: guestUser.guestId,
+          guest_id: guestUser.guestId,
           guestName: guestUser.guestName,
           name,
           description,
@@ -3996,6 +4111,16 @@
       } else if (!res.ok) {
         throw new Error(`HTTP error! status: ${res.status}`);
       } else {
+        localSubmittedProjects.unshift({
+          name,
+          description,
+          status: 'pending',
+          submitted_by: guestUser.guestId,
+          author_name: guestUser.guestName,
+          created_at: new Date().toISOString()
+        });
+        localStorage.setItem('openhall_local_submitted_projects', JSON.stringify(localSubmittedProjects.slice(0, 50)));
+
         const state = getRewardsState();
         state.hallPoints = (state.hallPoints || 0) + 40;
         saveRewardsState(state);
