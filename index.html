@@ -500,21 +500,6 @@
     .btn-action:disabled { opacity: 0.55; cursor: not-allowed; }
     body:not(.light-theme) .btn-action { color: #051018; }
 
-    .already-rated-banner {
-      display: none;
-      margin-bottom: 12px;
-      padding: 11px 14px;
-      border-radius: 14px;
-      background: rgba(148, 163, 184, 0.12);
-      border: 1px solid rgba(148, 163, 184, 0.35);
-      font-size: 12px;
-      font-weight: 700;
-      color: var(--text-main);
-      line-height: 1.45;
-    }
-
-    .already-rated-banner.visible { display: block; }
-
     .tab-view { display: none; }
     .tab-view.active { display: block; animation: tabSpringIn 0.32s var(--smooth-ease); }
 
@@ -644,7 +629,6 @@
 
     .scoring-layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
 
-    /* ПЛАВНАЯ ФИКСАЦИЯ ПЛАШКИ ИТОГОВОГО БАЛЛА ПРИ СКРОЛЛЕ */
     .scoring-sticky-panel {
       position: sticky;
       top: 66px;
@@ -1134,7 +1118,6 @@
     .rank-cat { font-size: 12px; color: var(--text-sub); }
     .rank-score { font-size: 18px; font-weight: 800; color: var(--emerald); }
 
-    /* КНОПКА МГНОВЕННОГО СКРОЛЛА НАВЕРХ */
     .scroll-top-btn {
       position: fixed;
       right: max(16px, env(safe-area-inset-right, 16px));
@@ -1491,7 +1474,6 @@
           <textarea id="comment" maxlength="280" placeholder="What stands out, and what could be improved?" oninput="updateCommentCounter()"></textarea>
         </div>
 
-        <div id="alreadyRatedBanner" class="already-rated-banner"></div>
         <button type="button" class="btn-action ios-btn-tap" id="submitBtn">Submit Rating</button>
         <div id="shareActionsRow" class="share-actions-row">
           <button type="button" class="share-copy-btn ios-btn-tap" id="shareBtn">
@@ -1652,7 +1634,7 @@
           <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px; flex-wrap:wrap;">
             <div>
               <h3 style="margin-bottom:2px;">Reviews Studio</h3>
-              <p style="margin-bottom:0; font-size:12px;">Counted reviews remain locked against re-rating once submitted</p>
+              <p style="margin-bottom:0; font-size:12px;">Detailed 4-criteria breakdowns for your ratings and submitted ideas</p>
             </div>
             <button type="button" class="share-icon-btn" onclick="refreshCabinetData()" title="Refresh reviews">↻</button>
           </div>
@@ -1904,7 +1886,6 @@
   let cabinetIncomingReviewsMap = {};
   let lastServerSyncMeta = 'Not synced yet';
 
-  // Кнопка мгновенного скролла наверх
   const scrollTopBtn = document.getElementById('scrollTopBtn');
   window.addEventListener('scroll', () => {
     if (!scrollTopBtn) return;
@@ -2105,7 +2086,7 @@
             ${commentHtml}
             <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
               <button type="button" class="read-reviews-btn ios-btn-tap" onclick="openReviews(${JSON.stringify(projName)})">All Reviews →</button>
-              <span class="status-chip">🔒 Counted</span>
+              <span class="status-chip">✓ Counted</span>
             </div>
           </div>
         `;
@@ -2896,7 +2877,7 @@
 
       const screens = getProjectScreenshotsList(p);
       const carouselHtml = buildCarouselHtml(screens, safeDisplayName);
-      const rateBtnLabel = alreadyRated ? `🔒 ${ratedProjectsMap[p.name].score}` : 'Rate';
+      const rateBtnLabel = alreadyRated ? `✓ ${ratedProjectsMap[p.name].score}` : 'Rate';
 
       return `
         <article class="card ${isBoosted ? 'boosted-card' : ''}" data-project-idx="${originalIdx}" style="animation-delay:${delay}ms">
@@ -3368,19 +3349,12 @@
   }
 
   function syncAlreadyRatedUi(projName) {
-    const banner = document.getElementById('alreadyRatedBanner');
     const existing = ratedProjectsMap[projName];
-    if (!banner) return;
-
     if (existing) {
-      banner.textContent = `🔒 "${projName}" is already rated (${existing.score}/10). Submitting another rating for this project is locked.`;
-      banner.classList.add('visible');
       submitBtn.disabled = true;
       submitBtn.textContent = `Rated (${existing.score}/10)`;
       configureShareActions(projName, existing.score);
     } else {
-      banner.textContent = '';
-      banner.classList.remove('visible');
       submitBtn.disabled = false;
       submitBtn.textContent = `Submit Rating for "${projName}"`;
       document.getElementById('shareActionsRow')?.classList.remove('visible');
@@ -3468,7 +3442,7 @@
     if (isSubmitting) return;
 
     if (ratedProjectsMap[activeProject]) {
-      showToast(`"${activeProject}" is already rated.`);
+      showToast(`"${activeProject}" already rated (${ratedProjectsMap[activeProject].score}/10)`);
       syncAlreadyRatedUi(activeProject);
       return;
     }
@@ -3531,7 +3505,7 @@
           ts: Date.now()
         };
         localStorage.setItem('openhall_rated_projects_map', JSON.stringify(ratedProjectsMap));
-        showToast(`Already rated "${activeProject}".`);
+        showToast(`"${activeProject}" already rated (${scoreVal}/10)`);
         syncAlreadyRatedUi(activeProject);
         fetchProfile();
         return;
