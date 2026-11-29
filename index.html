@@ -550,22 +550,120 @@
     .feed-controls-right { display: flex; align-items: center; gap: 8px; width: 100%; }
     @media (min-width: 720px) { .feed-controls-right { width: auto; flex: 1; justify-content: flex-end; } }
 
-    .sort-select {
-      height: 42px;
-      padding: 0 12px;
-      border-radius: 14px;
-      background: var(--input-bg);
-      border: 1px solid var(--glass-border);
-      color: var(--text-main);
-      font-size: 13px;
-      font-weight: 700;
-      outline: none;
-      cursor: pointer;
+    /* КАСТОМНЫЙ ВЫПАДАЮЩИЙ СПИСОК В СТИЛЕ LIQUID GLASS */
+    .glass-select {
+      position: relative;
+      min-width: 172px;
       flex-shrink: 0;
     }
 
-    .sort-select option { background: #0f172a; color: #ffffff; }
-    body.light-theme .sort-select option { background: #e2e8f0; color: #0f172a; }
+    .boost-select-row .glass-select {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .glass-select-trigger {
+      width: 100%;
+      height: 42px;
+      padding: 0 12px;
+      border-radius: 14px;
+      background: var(--glass-bg-elevated);
+      border: 1px solid var(--glass-border);
+      border-top-color: var(--glass-border-top);
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease, transform 0.18s var(--spring-ease);
+    }
+
+    .glass-select.compact .glass-select-trigger {
+      height: 40px;
+      border-radius: 13px;
+    }
+
+    .glass-select-trigger:hover,
+    .glass-select.open .glass-select-trigger {
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(0, 229, 153, 0.12);
+    }
+
+    .glass-select-chevron {
+      width: 14px;
+      height: 14px;
+      color: var(--text-sub);
+      flex-shrink: 0;
+      transition: transform 0.22s var(--smooth-ease), color 0.2s ease;
+    }
+
+    .glass-select.open .glass-select-chevron {
+      transform: rotate(180deg);
+      color: var(--emerald);
+    }
+
+    .glass-select-menu {
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      right: 0;
+      min-width: 200px;
+      background: var(--modal-bg);
+      backdrop-filter: blur(22px) saturate(165%);
+      -webkit-backdrop-filter: blur(22px) saturate(165%);
+      border: 1px solid var(--glass-border);
+      border-top-color: var(--glass-border-top);
+      border-radius: 16px;
+      padding: 5px;
+      z-index: 1200;
+      box-shadow: 0 14px 32px var(--shadow-color), inset 0 1px 1px var(--glass-highlight);
+      display: none;
+      flex-direction: column;
+      gap: 2px;
+      max-height: 240px;
+      overflow-y: auto;
+    }
+
+    .glass-select.open .glass-select-menu {
+      display: flex;
+      animation: tabSpringIn 0.2s var(--smooth-ease);
+    }
+
+    .glass-select-option {
+      width: 100%;
+      text-align: left;
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 11px;
+      padding: 9px 11px;
+      color: var(--text-main);
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transition: background 0.16s ease, color 0.16s ease, border-color 0.16s ease;
+    }
+
+    .glass-select-option:hover {
+      background: rgba(255, 255, 255, 0.08);
+      color: var(--emerald);
+    }
+
+    body.light-theme .glass-select-option:hover {
+      background: rgba(15, 23, 42, 0.06);
+    }
+
+    .glass-select-option.selected {
+      background: rgba(0, 229, 153, 0.14);
+      border-color: rgba(0, 229, 153, 0.35);
+      color: var(--emerald);
+    }
 
     .feed-search-wrap {
       display: flex;
@@ -947,21 +1045,7 @@
     .avatar-style-preview svg { width: 100%; height: 100%; display: block; }
     .avatar-style-name { font-size: 11px; font-weight: 800; color: var(--text-main); }
 
-    .boost-select-row { display: flex; gap: 8px; margin-top: 10px; }
-
-    .boost-select-row select {
-      flex: 1;
-      min-width: 0;
-      height: 40px;
-      padding: 0 12px;
-      border-radius: 13px;
-      background: var(--input-bg);
-      border: 1px solid var(--glass-border);
-      color: var(--text-main);
-      font-size: 13px;
-      font-weight: 700;
-      outline: none;
-    }
+    .boost-select-row { display: flex; gap: 8px; margin-top: 10px; align-items: center; }
 
     .tier-road-item {
       display: flex;
@@ -2237,6 +2321,20 @@
   let cabinetIncomingReviewsMap = {};
   let lastServerSyncMeta = 'Ready';
 
+  // Никнейм автора поста вместо «Рецензент»
+  function getPostAuthorNickname(item, projectName = '') {
+    const projName = projectName || item?.project || item?.project_name || item?.name || '';
+    const projObj = allProjectsData.find(p => p.name === projName);
+    return (
+      projObj?.author_name ||
+      item?.post_author_name ||
+      item?.project_author ||
+      item?.author_name ||
+      item?.guestName ||
+      guestUser.guestName
+    );
+  }
+
   function openRulesModal() {
     document.getElementById('infoModalTitle').textContent = 'Community Rules';
     document.getElementById('info-modal-body').innerHTML = `
@@ -2597,7 +2695,7 @@
       if (incomingList.length > 0) {
         reviewsListHtml = incomingList.map(rev => {
           const revCrit = resolveReviewCriteria(rev);
-          const author = rev.author_name || rev.guestName || 'Reviewer';
+          const author = getPostAuthorNickname(rev, pName);
           return `
             <div class="incoming-review-item">
               <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:6px; flex-wrap:wrap;">
@@ -2870,6 +2968,85 @@
     showToast(`+${rewardPoints} HALL • +10 XP`);
   }
 
+  // Кастомный выпадающий список под дизайн сайта
+  function initCustomGlassSelects() {
+    const configs = [
+      {
+        selectId: 'feedSortSelect',
+        wrapperId: 'customFeedSortSelect',
+        compact: false,
+        onChange: () => renderFeedList()
+      },
+      {
+        selectId: 'boostProjectSelect',
+        wrapperId: 'customBoostProjectSelect',
+        compact: true,
+        onChange: null
+      }
+    ];
+
+    configs.forEach(({ selectId, wrapperId, compact, onChange }) => {
+      const nativeSelect = document.getElementById(selectId);
+      if (!nativeSelect) return;
+      nativeSelect.style.display = 'none';
+
+      let wrap = document.getElementById(wrapperId);
+      if (!wrap) {
+        wrap = document.createElement('div');
+        wrap.id = wrapperId;
+        wrap.className = `glass-select ${compact ? 'compact' : ''}`;
+        nativeSelect.parentNode.insertBefore(wrap, nativeSelect.nextSibling);
+      }
+
+      const rebuildMenu = () => {
+        const options = Array.from(nativeSelect.options || []);
+        const currentVal = nativeSelect.value;
+        const activeOpt = options.find(o => o.value === currentVal) || options[0];
+        const activeLabel = activeOpt ? activeOpt.textContent : 'Select...';
+        const isOpen = wrap.classList.contains('open');
+
+        wrap.innerHTML = `
+          <button type="button" class="glass-select-trigger" aria-expanded="${isOpen}">
+            <span class="glass-select-label" style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${escapeHtml(activeLabel)}</span>
+            <svg class="glass-select-chevron" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></svg>
+          </button>
+          <div class="glass-select-menu" role="listbox">
+            ${options.map(opt => {
+              const selected = opt.value === currentVal;
+              return `<button type="button" class="glass-select-option ${selected ? 'selected' : ''}" data-val="${escapeHtml(opt.value)}"><span>${escapeHtml(opt.textContent)}</span>${selected ? '<span>✓</span>' : ''}</button>`;
+            }).join('')}
+          </div>
+        `;
+
+        const trigger = wrap.querySelector('.glass-select-trigger');
+        trigger?.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const nextOpen = !wrap.classList.contains('open');
+          document.querySelectorAll('.glass-select.open').forEach(el => el.classList.remove('open'));
+          if (nextOpen) wrap.classList.add('open');
+        });
+
+        wrap.querySelectorAll('.glass-select-option').forEach(btn => {
+          btn.addEventListener('click', (e) => {
+            e.stopPropagation();
+            nativeSelect.value = btn.dataset.val ?? '';
+            nativeSelect.dispatchEvent(new Event('change'));
+            wrap.classList.remove('open');
+            rebuildMenu();
+            if (typeof onChange === 'function') onChange();
+          });
+        });
+      };
+
+      wrap._rebuild = rebuildMenu;
+      rebuildMenu();
+    });
+  }
+
+  document.addEventListener('click', () => {
+    document.querySelectorAll('.glass-select.open').forEach(el => el.classList.remove('open'));
+  });
+
   function populateBoostDropdown() {
     const select = document.getElementById('boostProjectSelect');
     if (!select) return;
@@ -2877,6 +3054,8 @@
     select.innerHTML = `<option value="">Select a project...</option>` +
       allProjectsData.map(p => `<option value="${escapeHtml(p.name)}">${escapeHtml(p.name)}</option>`).join('');
     if (prevVal) select.value = prevVal;
+    if (!document.getElementById('customBoostProjectSelect')) initCustomGlassSelects();
+    else document.getElementById('customBoostProjectSelect')._rebuild?.();
   }
 
   function isProjectBoosted(projectName) {
@@ -3310,7 +3489,10 @@
     const searchEl = document.getElementById('feedSearchInput');
     if (searchEl) searchEl.value = '';
     const sortEl = document.getElementById('feedSortSelect');
-    if (sortEl) sortEl.value = 'default';
+    if (sortEl) {
+      sortEl.value = 'default';
+      document.getElementById('customFeedSortSelect')?._rebuild?.();
+    }
     renderFeedList();
   }
 
@@ -3381,7 +3563,7 @@
       const alreadyRated = Boolean(ratedProjectsMap[p.name]);
       const delay = Math.min(renderIdx * 50, 350);
       const stat = scoresMap[p.name];
-      const authorLabel = p.author_name || 'Creator';
+      const authorLabel = getPostAuthorNickname(p, p.name);
       const authorStyle = (p.submitted_by === guestUser.guestId) ? selectedAvatarStyle : 'sigil';
 
       const authorBadgeHtml = p.submitted_by ? `
@@ -3545,7 +3727,7 @@
         const pName = item.project_name || item.name || 'Project';
         const safeDisplayName = escapeHtml(pName);
         const projObj = allProjectsData.find(p => p.name === pName);
-        const authorName = projObj?.author_name || item.author_name || '';
+        const authorName = getPostAuthorNickname(item, pName);
         const authorId = projObj?.submitted_by || item.submitted_by || '';
         const delay = Math.min(index * 50, 360);
 
@@ -3737,7 +3919,7 @@
         const commentHtml = r.comment
           ? `<div class="review-comment-text" style="font-size:13px; color:var(--text-main); line-height:1.45; margin-bottom:8px;">${escapeHtml(r.comment)}</div>`
           : `<div style="font-size:13px; color:var(--text-sub); font-style:italic; margin-bottom:8px;">No comment</div>`;
-        const revAuthor = r.author_name || r.guestName || 'Member';
+        const revAuthor = getPostAuthorNickname(r, projectName);
         const revStyle = (revAuthor === guestUser.guestName) ? selectedAvatarStyle : 'sigil';
 
         return `
@@ -4357,11 +4539,25 @@
     });
   }
 
+  function replaceReviewerBadgeWithPostAuthor(root = document) {
+    root.querySelectorAll('.author-name-text').forEach((el) => {
+      const txt = (el.textContent || '').trim();
+      if (/^рецензент$/i.test(txt) || /^reviewer$/i.test(txt)) {
+        const card = el.closest('.card, .incoming-review-item, .rank-item');
+        const titleEl = card?.querySelector('h4, h3, .rank-title');
+        const projName = (titleEl?.textContent || '').trim();
+        el.textContent = getPostAuthorNickname({}, projName);
+      }
+    });
+  }
+
   const carouselObserver = new MutationObserver(() => {
     wrapCarouselsWithPcControls(document);
+    replaceReviewerBadgeWithPostAuthor(document);
   });
   carouselObserver.observe(document.body, { childList: true, subtree: true });
 
+  initCustomGlassSelects();
   calculate();
   updateCommentCounter();
   updateProjDescCounter();
