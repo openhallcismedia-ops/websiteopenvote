@@ -369,7 +369,6 @@
       flex-shrink: 0;
     }
 
-    /* ВТОРОСТЕПЕННЫЕ КНОПКИ (спокойный стиль с тонкой рамкой) */
     .btn-small {
       min-height: 38px;
       background: var(--glass-bg-elevated);
@@ -495,7 +494,6 @@
     .whatsapp-btn:hover { border-color: #34d399; }
     body.light-theme .whatsapp-btn { color: #15803d; }
 
-    /* ЕДИНЫЙ ГЛАВНЫЙ АКЦЕНТ ДЛЯ ЦЕЛЕВЫХ КНОПОК */
     .btn-action {
       width: 100%;
       min-height: 48px;
@@ -608,7 +606,6 @@
     @media (min-width: 768px) { h1 { font-size: 32px; } }
     p.subtitle { font-size: 14px; color: var(--text-sub); margin-top: 4px; }
 
-    /* EMPTY STATE КАРТОЧКИ */
     .empty-state-box {
       padding: 26px 20px;
       border-radius: 20px;
@@ -633,18 +630,8 @@
       justify-content: center;
     }
 
-    .empty-state-title {
-      font-size: 15px;
-      font-weight: 800;
-      color: var(--text-main);
-    }
-
-    .empty-state-desc {
-      font-size: 13px;
-      color: var(--text-sub);
-      max-width: 340px;
-      line-height: 1.45;
-    }
+    .empty-state-title { font-size: 15px; font-weight: 800; color: var(--text-main); }
+    .empty-state-desc { font-size: 13px; color: var(--text-sub); max-width: 340px; line-height: 1.45; }
 
     .presets-bar {
       display: flex;
@@ -1018,7 +1005,6 @@
     .card h3 { font-size: 17px; font-weight: 800; margin-bottom: 6px; }
     .card p { font-size: 14px; color: var(--text-sub); line-height: 1.5; margin-bottom: 14px; flex: 1; }
 
-    /* ЕДИНЫЙ 16:9 СТАНДАРТ ДЛЯ СКРИНШОТОВ И ГЕНЕРАТИВНЫХ ОБЛОЖЕК */
     .media-frame-16x9 {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -1035,6 +1021,59 @@
       height: 100%;
       object-fit: cover;
       display: block;
+    }
+
+    /* ОБЁРТКА И ЛИСТАНИЕ СКРИНШОТОВ НА ПК */
+    .carousel-wrapper {
+      position: relative;
+      margin-bottom: 14px;
+    }
+
+    .carousel-wrapper .screenshots-carousel {
+      margin-bottom: 0;
+      cursor: grab;
+    }
+
+    .carousel-wrapper .screenshots-carousel.dragging {
+      cursor: grabbing;
+      scroll-snap-type: none;
+    }
+
+    .carousel-nav-btn {
+      display: none;
+    }
+
+    @media (hover: hover) {
+      .carousel-nav-btn {
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        z-index: 4;
+        width: 34px;
+        height: 34px;
+        border-radius: 50%;
+        background: rgba(12, 17, 27, 0.82);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border: 1px solid rgba(255, 255, 255, 0.24);
+        color: #ffffff;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        cursor: pointer;
+        opacity: 0.88;
+        transition: opacity 0.2s ease, transform 0.2s ease, border-color 0.2s ease;
+      }
+
+      .carousel-nav-btn:hover {
+        opacity: 1;
+        border-color: var(--emerald);
+        color: var(--emerald);
+        transform: translateY(-50%) scale(1.06);
+      }
+
+      .carousel-nav-btn.prev { left: 10px; }
+      .carousel-nav-btn.next { right: 10px; }
     }
 
     .screenshots-carousel { display: flex; gap: 10px; overflow-x: auto; scroll-snap-type: x mandatory; -webkit-overflow-scrolling: touch; scrollbar-width: none; margin-bottom: 14px; padding-bottom: 2px; }
@@ -1104,6 +1143,7 @@
       border-radius: 50%;
       width: 24px;
       height: 24px;
+      font-size: 14px;
       display: flex;
       align-items: center;
       justify-content: center;
@@ -1252,7 +1292,6 @@
     .rank-cat { font-size: 12px; color: var(--text-sub); }
     .rank-score { font-size: 18px; font-weight: 800; color: var(--emerald); flex-shrink: 0; }
 
-    /* КОМПАКТНЫЙ ФУТЕР */
     .site-footer {
       margin-top: 32px;
       padding-top: 16px;
@@ -2051,7 +2090,6 @@
     return clean.slice(0, 2).toUpperCase();
   }
 
-  // Генеративная 16:9 обложка для карточек без загруженных скриншотов
   function renderProjectCoverSvg(projectName) {
     const h = hashSeed(projectName);
     const palette = AVATAR_PALETTES[h % AVATAR_PALETTES.length];
@@ -3712,7 +3750,6 @@
               <span style="font-size:15px; font-weight:800; color:var(--emerald);">${r.score} / 10</span>
               <span style="font-size:11px; color:var(--cyan); font-weight:700;">${escapeHtml(r.verdict || '')}</span>
             </div>
-            ${renderCriteriaBreakdownHtml(resolveReviewCriteria(r))}
             ${commentHtml}
             <div style="font-size:11px; color:var(--text-sub);">${formatReviewDate(r.created_at)}</div>
           </div>
@@ -4225,6 +4262,105 @@
     syncAlreadyRatedUi(activeProject);
     switchTab('scoring');
   }
+
+  // Листание карусели скриншотов на ПК (колёсико, drag мышью и стрелки)
+  function wrapCarouselsWithPcControls(root = document) {
+    root.querySelectorAll('.screenshots-carousel').forEach((carousel) => {
+      const slides = carousel.querySelectorAll('.carousel-slide');
+      if (slides.length <= 1) return;
+
+      let wrapper = carousel.parentElement;
+      if (!wrapper || !wrapper.classList.contains('carousel-wrapper')) {
+        wrapper = document.createElement('div');
+        wrapper.className = 'carousel-wrapper';
+        carousel.parentNode.insertBefore(wrapper, carousel);
+        wrapper.appendChild(carousel);
+      }
+
+      if (!wrapper.querySelector('.carousel-nav-btn.prev')) {
+        const prevBtn = document.createElement('button');
+        prevBtn.type = 'button';
+        prevBtn.className = 'carousel-nav-btn prev';
+        prevBtn.setAttribute('aria-label', 'Previous screenshot');
+        prevBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="15 18 9 12 15 6"/></svg>`;
+        prevBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const step = Math.max(240, carousel.clientWidth * 0.88);
+          carousel.scrollBy({ left: -step, behavior: 'smooth' });
+        });
+
+        const nextBtn = document.createElement('button');
+        nextBtn.type = 'button';
+        nextBtn.className = 'carousel-nav-btn next';
+        nextBtn.setAttribute('aria-label', 'Next screenshot');
+        nextBtn.innerHTML = `<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><polyline points="9 18 15 12 9 6"/></svg>`;
+        nextBtn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const step = Math.max(240, carousel.clientWidth * 0.88);
+          carousel.scrollBy({ left: step, behavior: 'smooth' });
+        });
+
+        wrapper.appendChild(prevBtn);
+        wrapper.appendChild(nextBtn);
+      }
+
+      if (carousel.dataset.pcScrollBound === '1') return;
+      carousel.dataset.pcScrollBound = '1';
+
+      carousel.addEventListener('wheel', (e) => {
+        if (carousel.scrollWidth <= carousel.clientWidth) return;
+        if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+          e.preventDefault();
+          carousel.scrollLeft += e.deltaY;
+        }
+      }, { passive: false });
+
+      let isDown = false;
+      let startX = 0;
+      let startScrollLeft = 0;
+      let movedDistance = 0;
+
+      carousel.addEventListener('mousedown', (e) => {
+        if (e.button !== 0 || e.target.closest('.carousel-nav-btn')) return;
+        isDown = true;
+        movedDistance = 0;
+        startX = e.pageX - carousel.offsetLeft;
+        startScrollLeft = carousel.scrollLeft;
+        carousel.classList.add('dragging');
+      });
+
+      window.addEventListener('mouseup', () => {
+        if (!isDown) return;
+        isDown = false;
+        carousel.classList.remove('dragging');
+        if (movedDistance > 6) {
+          carousel.dataset.suppressClickUntil = String(Date.now() + 180);
+        }
+      });
+
+      carousel.addEventListener('mousemove', (e) => {
+        if (!isDown) return;
+        e.preventDefault();
+        const x = e.pageX - carousel.offsetLeft;
+        const walk = (x - startX) * 1.25;
+        movedDistance = Math.max(movedDistance, Math.abs(walk));
+        carousel.scrollLeft = startScrollLeft - walk;
+      });
+
+      carousel.addEventListener('click', (e) => {
+        const suppressUntil = Number(carousel.dataset.suppressClickUntil || '0');
+        if (Date.now() < suppressUntil) {
+          e.preventDefault();
+          e.stopPropagation();
+        }
+      }, true);
+    });
+  }
+
+  const carouselObserver = new MutationObserver(() => {
+    wrapCarouselsWithPcControls(document);
+  });
+  carouselObserver.observe(document.body, { childList: true, subtree: true });
 
   calculate();
   updateCommentCounter();
